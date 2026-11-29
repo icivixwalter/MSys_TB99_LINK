@@ -31,6 +31,7 @@ REM  PASSO 0b - PROTEZIONE .gitignore     comando: git rm --cached .gitignore
 REM            - scrive in .git\info\exclude (regole SOLO locali, mai su
 REM              GitHub, salvate negli zip insieme a .git) le righe:
 REM                .gitignore  git_LOG.txt  AA_BACKUP_GITHUB/  AA_SALVATAGGI/
+REM                e i log: ZIP_7ZIP_INCREMENTALE_FILE_LOG.TXT  LOG_IMPORTA_TABELLE.TXT  LOG_IMPORTA_MODULI.TXT  Logs/
 REM            - se .gitignore manca lo ricrea dal modello (:crea_gitignore)
 REM            - se .gitignore e' ancora seguito da git lo toglie da git:
 REM              il FILE resta sul PC, su GitHub viene cancellato col
@@ -281,7 +282,7 @@ REM ------------------------------------------------------------
 call :scrivi ""
 call :scrivi "=== 0b) PROTEZIONE .gitignore - resta sul PC e negli zip, MAI su GitHub   [%time:~0,8%]"
 if not exist ".git\info\" mkdir ".git\info"
-for %%R in (".gitignore" "git_LOG.txt" "AA_BACKUP_GITHUB/" "AA_SALVATAGGI/") do call :regola_locale "%%~R"
+for %%R in (".gitignore" "git_LOG.txt" "AA_BACKUP_GITHUB/" "AA_SALVATAGGI/" "ZIP_7ZIP_INCREMENTALE_FILE_LOG.TXT" "LOG_IMPORTA_TABELLE.TXT" "LOG_IMPORTA_MODULI.TXT" "Logs/") do call :regola_locale "%%~R"
 if not exist ".gitignore" call :crea_gitignore
 git ls-files --error-unmatch .gitignore >nul 2>&1
 if errorlevel 1 goto :gi_non_seguito

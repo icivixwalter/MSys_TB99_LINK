@@ -15,6 +15,7 @@ REM  REGOLA: .git e .gitignore restano SOLO sul PC e negli zip 7-Zip,
 REM          NON vanno MAI su GitHub:
 REM  - le regole indispensabili sono scritte in .git\info\exclude
 REM    (locale, mai su GitHub): .gitignore git_LOG.txt AA_BACKUP_GITHUB/ AA_SALVATAGGI/
+REM    e i log: ZIP_7ZIP_INCREMENTALE_FILE_LOG.TXT LOG_IMPORTA_TABELLE.TXT LOG_IMPORTA_MODULI.TXT Logs/
 REM  - prima del pull .gitignore viene copiato in %TEMP% e, se il pull lo
 REM    cancella, viene rimesso; se manca del tutto (repository nuovo)
 REM    viene ricreato dal modello
@@ -159,7 +160,7 @@ REM  :regole_locali  -> regole in .git\info\exclude (mai su GitHub)
 REM =====================================================================
 :regole_locali
 if not exist ".git\info\" mkdir ".git\info"
-for %%R in (".gitignore" "git_LOG.txt" "AA_BACKUP_GITHUB/" "AA_SALVATAGGI/") do call :regola "%%~R"
+for %%R in (".gitignore" "git_LOG.txt" "AA_BACKUP_GITHUB/" "AA_SALVATAGGI/" "ZIP_7ZIP_INCREMENTALE_FILE_LOG.TXT" "LOG_IMPORTA_TABELLE.TXT" "LOG_IMPORTA_MODULI.TXT" "Logs/") do call :regola "%%~R"
 exit /b 0
 :regola
 findstr /x /l /c:"%~1" ".git\info\exclude" >nul 2>&1
