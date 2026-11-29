@@ -75,13 +75,13 @@ echo === PULL: scarico le modifiche da GitHub ===
 call :regole_locali
 del "%TEMP%\gitignore_git_PULL.bak" >nul 2>&1
 if exist ".gitignore" copy /y ".gitignore" "%TEMP%\gitignore_git_PULL.bak" >nul 2>&1
-git pull --no-edit --no-rebase origin %BRANCH%
+git pull --ff-only origin %BRANCH%
 set "RC_PULL=%errorlevel%"
 call :ripristina_gitignore
 if not "%RC_PULL%"=="0" (
     echo.
     echo *** ERRORE PULL: leggere i messaggi sopra ***
-    echo Se ci sono modifiche locali non salvate eseguire prima git_COMMIT.BAT
+    echo GitHub ha versioni piu' nuove di file modificati su questo PC ^(nessun merge eseguito^)
     echo oppure accantonarle con:  git stash   ^(poi git stash pop^)
     pause
     exit /b 1
