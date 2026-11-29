@@ -391,12 +391,12 @@
 @REM         BACKUP*, le toglie (7z d -r): l'aggiornamento u da solo non le cancellerebbe.
 @REM ------------------------------------------------------------------------------------------------
 @CALL :LOG "07.01b - Tolgo dallo zip del giorno (se esiste) le voci %ESCLUSI_7Z_S%"
-@CALL :LOG "07.02 - Eseguo: 7z u -tzip -r \"%OUT_ZIP%\" @%LISTA_FILE_S% escludendo %ESCLUSI_7Z_S%"
+@CALL :LOG "07.02 - Eseguo: 7z u -tzip -r \"%OUT_ZIP%\" @%LISTA_FILE_S% escludendo %ESCLUSI_7Z_S%, Logs, *_LOG.txt"
 @SETLOCAL DISABLEDELAYEDEXPANSION
 @SET "RC7ZD_TMP=-"
-@IF EXIST "%OUT_ZIP%.zip" "C:\Program Files\7-Zip\7z.exe" d "%OUT_ZIP%.zip" -r "%ESCLUSI_7Z_S%" >>"%ZIP_7ZIP_INCREMENTALE_FILE_LOG%" 2>&1
+@IF EXIST "%OUT_ZIP%.zip" "C:\Program Files\7-Zip\7z.exe" d "%OUT_ZIP%.zip" -r "%ESCLUSI_7Z_S%" Logs *_LOG.txt >>"%ZIP_7ZIP_INCREMENTALE_FILE_LOG%" 2>&1
 @IF EXIST "%OUT_ZIP%.zip" SET "RC7ZD_TMP=%ERRORLEVEL%"
-"C:\Program Files\7-Zip\7z.exe" u -tzip -r "%OUT_ZIP%" "@%LISTA_FILE_S%" "-xr!%ESCLUSI_7Z_S%" >>"%ZIP_7ZIP_INCREMENTALE_FILE_LOG%" 2>&1
+"C:\Program Files\7-Zip\7z.exe" u -tzip -r "%OUT_ZIP%" "@%LISTA_FILE_S%" "-xr!%ESCLUSI_7Z_S%" -xr!Logs -xr!*_LOG.txt >>"%ZIP_7ZIP_INCREMENTALE_FILE_LOG%" 2>&1
 @SET "RC7Z_TMP=%ERRORLEVEL%"
 @ENDLOCAL & SET "RC7Z=%RC7Z_TMP%" & SET "RC7ZD=%RC7ZD_TMP%"
 @CALL :LOG "07.01b - 7z d (pulizia %ESCLUSI_7Z_S%) ERRORLEVEL=%RC7ZD%  (- = zip del giorno non ancora presente)"

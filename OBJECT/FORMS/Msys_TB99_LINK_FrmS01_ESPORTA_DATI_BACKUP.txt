@@ -1,0 +1,655 @@
+Version =19
+VersionRequired =19
+Checksum =445005675
+Begin Form
+    RecordSelectors = NotDefault
+    NavigationButtons = NotDefault
+    DividingLines = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =0
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =6994
+    DatasheetFontHeight =11
+    ItemSuffix =6
+    Left =3312
+    Top =708
+    Right =8604
+    Bottom =6432
+    DatasheetGridlinesColor =15062992
+    RecSrcDt = Begin
+        0xe792f9e95057e640
+    End
+    GUID = Begin
+        0xd1abbea0ac909f45860b62c7f9eb01ac
+    End
+    NameMap = Begin
+        0x0acc0e5500000000000000000000000000000000000000000c00000005000000 ,
+        0x0000000000000000000000000000
+    End
+    DatasheetFontName ="Calibri"
+    PrtMip = Begin
+        0x6801000068010000680100006801000000000000201c0000e010000001000000 ,
+        0x010000006801000000000000a10700000100000001000000
+    End
+    PrtDevMode = Begin
+        0x000055849300000030e4e13a4d020000000000000000000080fe548493000000 ,
+        0x010403069c00581453ef8001010009009a0b3408640001000f00580202000100 ,
+        0x58020300010041340000000000000000f02e683a4d0200000d97e139fa7f0000 ,
+        0x30fbfffff0040000000000000000000000000000010000000000000001000000 ,
+        0x0200000001000000ffffffff4749533400000000000000000000000044494e55 ,
+        0x2200d0002c032c11e25e8d530000000000000000000000000000000000000000 ,
+        0x0000000000000000050000000000190001000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000100000000000000000000000000000000000000 ,
+        0x000000000000000000000000000000000000000000000000d0000000534d544a ,
+        0x000000001000c0007b00300038003400460030003100460041002d0045003600 ,
+        0x330034002d0034004400370037002d0038003300450045002d00300037003400 ,
+        0x3800310037004300300033003500380031007d000000524553444c4c00556e69 ,
+        0x726573444c4c00506170657253697a65004134004f7269656e746174696f6e00 ,
+        0x504f525452414954005265736f6c7574696f6e005265734f7074696f6e310043 ,
+        0x6f6c6f724d6f646500436f6c6f72000000000000000000000000000000000000 ,
+        0x00000000000000002c1100005634444d01000000000000009c0a70221c000000 ,
+        0xec00000003000000fa014f0834e6774d83ee074817c03581d00000004c000000 ,
+        0x0300000000080000000000000000000003000000000800002a00000000080000 ,
+        0x0300000040000000560000000010000044006f00630075006d0065006e007400 ,
+        0x5500730065007200500061007300730077006f0072006400000044006f006300 ,
+        0x75006d0065006e0074004f0077006e0065007200500061007300730077006f00 ,
+        0x72006400000044006f00630075006d0065006e00740043007200790070007400 ,
+        0x5300650063007500720069007400790000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+        0x0000000000000000000000000000000000000000
+    End
+    PrtDevNames = Begin
+        0x08001f0036000100000000000000000000000000000000000000000000000000 ,
+        0x00000000000000000000000000000000000000000000504f525450524f4d5054 ,
+        0x3a0000000000
+    End
+    NoSaveCTIWhenDisabled =1
+    Begin
+        Begin Label
+            BackStyle =0
+            TextFontFamily =0
+            FontSize =11
+            BorderColor =16777215
+            ForeColor =13598509
+            FontName ="Aptos"
+        End
+        Begin CommandButton
+            TextFontFamily =0
+            Width =1701
+            Height =283
+            FontSize =11
+            FontWeight =400
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            TextFontFamily =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontSize =11
+            BorderColor =13750737
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin Section
+            Height =5952
+            Name ="Corpo"
+            GUID = Begin
+                0x19952245dd552e4093ef5e2d4a7f197e
+            End
+            Begin
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =564
+                    Top =228
+                    Width =5052
+                    Height =1005
+                    FontWeight =700
+                    Name ="Cmd_ESPORTA_DATI"
+                    Caption ="ESPORTA TABELLE IN BACKUP"
+                    OnClick ="[Event Procedure]"
+                    GUID = Begin
+                        0x78fc1a06031b014fa0c646eab0e86867
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =564
+                    Top =3061
+                    Width =5052
+                    Height =1005
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Cmd_CANCELLA_TUTTE_LE_TABELLE_LINK"
+                    Caption ="CANCELLA_TUTTE_LE_TABELLE_LINK"
+                    OnClick ="[Event Procedure]"
+                    GUID = Begin
+                        0xd53680ea94ef6149b1204f5a297f2c4c
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =564
+                    Top =1353
+                    Width =5052
+                    Height =1005
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="cmd_RICOSTRUICI_LINK_TABELLE_pf"
+                    Caption ="RICOSTRUICI_LINK_TABELLE"
+                    OnClick ="[Event Procedure]"
+                    GUID = Begin
+                        0x2af04cec56d308439764dd729d3c0e54
+                    End
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = True
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Option Compare Database
+
+
+
+'//ESPORTO LA FORM DI GESTIONE OGGETTI
+Public Sub Cmd_ESPORTA_DATI_Click()
+On Error GoTo Err_Cmd_ESPORTA_DATI_Click
+
+   Call EsportaDati_Backup
+
+Exit_Cmd_ESPORTA_DATI_Click:
+    Exit Sub
+
+Err_Cmd_ESPORTA_DATI_Click:
+    MsgBox Err.Description
+    Resume Exit_Cmd_ESPORTA_DATI_Click
+End Sub
+
+
+
+'//CANCELLO TUTTE LE TABELLE LINK
+Public Sub Cmd_CANCELLA_TUTTE_LE_TABELLE_LINK_Click()
+On Error GoTo Err_Cmd_CANCELLA_TUTTE_LE_TABELLE_LINK_Click
+
+    Dim risposta As VbMsgBoxResult
+    
+    ' Conferma
+    risposta = MsgBox("Cancellare TUTTI i link tabelle?" & vbCrLf & vbCrLf & _
+                      "NON cancella le tabelle fisiche, solo i collegamenti.", _
+                      vbYesNo + vbExclamation, "CONFERMA")
+    
+    ' DISABILITA IL PULSANTE PER EVITARE DOPPI CLICK
+    '---------------------------------------------------------------------------------
+       
+       If risposta = vbYes Then
+           'Step 01 = imposto lo stato attivo sul comando precedente
+           Me.cmd_RICOSTRUICI_LINK_TABELLE_pf.SetFocus
+           
+           ' Step 02 = DISABILITO IL COMANDO CANCELLA TABELLE
+           Me.Cmd_CANCELLA_TUTTE_LE_TABELLE_LINK.Enabled = False
+           Me.Cmd_CANCELLA_TUTTE_LE_TABELLE_LINK.Caption = "ELABORAZIONE IN CORSO..."
+           DoEvents
+           
+           ' Step 03 =  Esegue la cancellazione - CHIAMO la funzione del modulo
+           '// 22/11/2026: TB99_CancellaLink_pf (modulo Mdl03) -> classe MSys_TB12_Cls03_DATABASE.CancellaCollegamenti
+           If TB99_CancellaLink_pf(False) Then
+               ' Step 03.01 =  Cancellazione completata ramo if
+               Me.Cmd_CANCELLA_TUTTE_LE_TABELLE_LINK.Caption = "CANCELLAZIONE COMPLETATA!"
+               MsgBox "Tutti i link sono stati cancellati!", vbInformation, "COMPLETATO"
+    
+           Else
+               ' Step 03.02 =  Cancellazione errore di elaborazione ramo else
+               Me.Cmd_CANCELLA_TUTTE_LE_TABELLE_LINK.Caption = "ERRORE DURANTE L'ELABORAZIONE"
+               MsgBox "Errore durante la cancellazione dei link.", vbCritical, "ERRORE"
+           End If
+           
+           
+            'Step 05 =  Riabilita il pulsante CANCELLA TUTTE LE TABELLE LINK
+            Me.Cmd_CANCELLA_TUTTE_LE_TABELLE_LINK.Enabled = True
+            'Step 06 = imposto lo stato attivo sul comando RICOSTRUISCI LINK TABELLE
+            Me.Cmd_CANCELLA_TUTTE_LE_TABELLE_LINK.SetFocus
+               
+           'Step 07 =  REQUERY CMANDO ATTIVATO
+            Me.Cmd_CANCELLA_TUTTE_LE_TABELLE_LINK.Requery
+       
+       End If
+    '---------------------------------------------------------------------------------
+    
+    
+
+
+Exit_Cmd_CANCELLA_TUTTE_LE_TABELLE_LINK_Click:
+    Exit Sub
+
+Err_Cmd_CANCELLA_TUTTE_LE_TABELLE_LINK_Click:
+    MsgBox Err.Description
+    Resume Exit_Cmd_CANCELLA_TUTTE_LE_TABELLE_LINK_Click
+End Sub
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+'//°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°
+'//   FUNZIONE DA UTILIZZARE ESPORTA OGGETTI FORM QUERY ECC... TODO: DA IMPLEMENTARE.
+'//
+'//********************************************************************************************************************//'
+'//*
+'//* FORM : UTILITA_Msys_Frm22_ESPORTA_LLPP_ATTI_Tb02_ALLEGATI
+'//*
+'//* Per ricapitolare, il modulo rimane così strutturato:
+'//* @01 GetPaths_ESPORTAZIONI_Sub        = LE PATH DELLE ESPORTAZIONI
+'//* @02 EsportaForms_LLPP_PFunct         = ESPORTA LE FORM
+'//*
+'//* Variazioni apportate:
+'//*
+'//*************************************************************************************************//'
+
+
+
+' ============================================================
+' @01 FUNZIONE GetPaths_ESPORTAZIONI_Sub
+' Restituisce la collection di tabelle e percorsi MDB da collegare
+' Non vengono salvate nella collection le riga nulle.
+' ============================================================
+' COLLECTION MODULARE
+' Un gruppo rappresenta un database di destinazione, ogni gruppo contiene una o più form da esportare.
+' In VBA possiamo farlo in due modi:
+'    Collection annidata (Collection di Collection)
+'    Array dinamico contenente più form per ogni database
+'
+'    Soluzione 1: Collection annidata
+'       Ogni elemento della collection principale contiene:
+'       Percorso del database
+'       Una collection secondaria con le form da esportare
+'
+'
+' Vantaggi
+'
+'    Ogni database di destinazione ha la sua lista di form.
+'    Puoi aggiungere form solo dentro la FormList senza duplicare righe di codice.
+'    Il codice di esportazione diventa più pulito e scalabile.
+' ============================================================
+
+
+Private Function GetPaths_ESPORTAZIONI_Sub() As Collection
+    On Error GoTo GestErrore
+    
+    ' ===========================================================
+    ' Funzione: GetPaths_ESPORTAZIONI_Sub
+    ' Scopo   : Restituisce una collection di "gruppi"
+    '           - Ogni gruppo contiene:
+    '               1. Percorso del database di destinazione
+    '               2. Collection con l'elenco delle form da esportare
+    ' ===========================================================
+    
+    Dim DbGroups As New Collection          ' Collection principale: contiene tutti i gruppi
+    Dim FormList As Collection              ' Collection secondaria: contiene le form di ogni gruppo
+    Dim PercorsoDatabase As String
+    
+    ' === Gruppo 1: Database CIG_GEST.mdb ===
+    PercorsoDatabase = "y:\LAVORI_PUBBLICI_FINO_AL_30_09_2019\Valter\OPERE_PUBBLICHE\96_ARCHIVI_LLPP_MDB\25_GESTIONE_LLPP_Y\ARCHIVI_ACCESS_LLPP_Y\CIG\MDB\CIG_GEST.mdb"
+    If Dir(PercorsoDatabase) <> "" Then
+        Set FormList = New Collection
+        FormList.Add "UTILITA_Msys_Frm22_}-------------------------------------------@"
+        FormList.Add "UTILITA_Msys_Frm22_IMPORTA_CANCELLA_Oggetti_Modello_MSYS"
+    DbGroups.Add Array(PercorsoDatabase, FormList)
+    End If
+    
+    
+    
+    ' === Gruppo 2: Database CUP_GEST.mdb ===
+    PercorsoDatabase = "y:\LAVORI_PUBBLICI_FINO_AL_30_09_2019\Valter\OPERE_PUBBLICHE\96_ARCHIVI_LLPP_MDB\25_GESTIONE_LLPP_Y\ARCHIVI_ACCESS_LLPP_Y\CUP\MDB\CUP_GEST.mdb"
+    If Dir(PercorsoDatabase) <> "" Then
+        Set FormList = New Collection
+        FormList.Add "UTILITA_Msys_Frm22_}-------------------------------------------@"
+        FormList.Add "UTILITA_Msys_Frm22_IMPORTA_CANCELLA_Oggetti_Modello_MSYS"
+        DbGroups.Add Array(PercorsoDatabase, FormList)
+    End If
+    
+    
+    ' === Gruppo 3: Database LLPP_ATTI_GE_ALLEGATI.mdb ===
+    PercorsoDatabase = "y:\LAVORI_PUBBLICI_FINO_AL_30_09_2019\Valter\OPERE_PUBBLICHE\96_ARCHIVI_LLPP_MDB\25_GESTIONE_LLPP_Y\ARCHIVI_ACCESS_LLPP_Y\LLPP_ATTI_Tb02_ALLEGATI\MDB\LLPP_ATTI_GE_ALLEGATI.mdb"
+    If Dir(PercorsoDatabase) <> "" Then
+        Set FormList = New Collection
+        FormList.Add "UTILITA_Msys_Frm22_}-------------------------------------------@"
+        FormList.Add "UTILITA_Msys_Frm22_IMPORTA_CANCELLA_Oggetti_Modello_MSYS"
+        DbGroups.Add Array(PercorsoDatabase, FormList)
+    End If
+    
+    
+    
+    
+    
+    
+  
+    ' Restituisce la collection principale con tutti i gruppi
+    Set GetPaths_ESPORTAZIONI_Sub = DbGroups
+    Exit Function
+
+GestErrore:
+    ' Gestione errori: restituisce Nothing in caso di errore
+    MsgBox "Errore in GetPaths_ESPORTAZIONI_Sub: " & Err.Number & " - " & Err.Description, vbExclamation, "Errore"
+    Set GetPaths_ESPORTAZIONI_Sub = Nothing
+End Function
+
+    
+
+' ============================================================
+' @02 FUNZIONE CollegaTabelle_LLPP_ATTI_Tb02_PFunct
+' Collega le tabelle del database corrente ai MDB esterni
+' ============================================================
+Public Function EsportaForms_LLPP_PFunct()
+    On Error GoTo EsportaForms_LLPP_PFunct_Err
+
+    ' ===========================================================
+    ' Funzione: EsportaForms_LLPP_PFunct
+    ' Scopo   : Esporta una o più form dal database corrente verso
+    '           uno o più database esterni (MDB), in base alla
+    '           configurazione restituita da GetPaths_ESPORTAZIONI_Sub.
+    ' Struttura:
+    '   - Ciclo sui gruppi (uno per ogni database di destinazione)
+    '   - Ciclo interno sulle form associate a quel database
+    ' ===========================================================
+
+    Dim DbGroups As Collection
+    Set DbGroups = GetPaths_ESPORTAZIONI_Sub()  ' Ottiene la lista di database e relative form
+    
+    Dim PercorsoDbDest As String
+    Dim FormList As Collection
+    Dim NomeForm As String
+    
+    Dim i As Long, j As Long
+    Dim LogFile As Integer
+    Dim logFileName As String
+    Dim ConteggioOk As Long
+    Dim ConteggioErr As Long
+
+    ' ============================
+    ' Controllo: nessun gruppo
+    ' ============================
+    If DbGroups.Count = 0 Then
+        MsgBox "La collection dei database è vuota. Nessuna operazione effettuata.", vbInformation
+        Exit Function
+    End If
+
+    ' ============================
+    ' Apertura file di log
+    ' ============================
+    logFileName = CurrentProject.Path & "\Msys_DF01_Mdl01_ESPORTA_FORM_LOG.txt"
+    LogFile = FreeFile
+    Open logFileName For Output As #LogFile
+
+    Print #LogFile, "Log esecuzione funzione: Msys_DF01_Mdl01_ESPORTA_FORM"
+    Print #LogFile, "Data/Ora: " & Now()
+    Print #LogFile, "--------------------------------------------"
+
+    ConteggioOk = 0
+    ConteggioErr = 0
+
+    ' ============================
+    ' Ciclo principale: database
+    ' ============================
+    For i = 1 To DbGroups.Count
+        Dim Item As Variant
+        Item = DbGroups(i)                  ' Array: [0] = percorso db, [1] = collection form
+        PercorsoDbDest = Item(0)            ' Percorso del database di destinazione
+        Set FormList = Item(1)              ' Elenco delle form da esportare
+
+        Print #LogFile, Now & " === INIZIO ESPORTAZIONE SU: " & PercorsoDbDest
+
+        ' ============================
+        ' Ciclo interno: form
+        ' ============================
+        For j = 1 To FormList.Count
+            NomeForm = FormList(j)          ' Nome della form da esportare
+
+            ' Controllo valori validi
+            If Len(NomeForm) = 0 Or Len(PercorsoDbDest) = 0 Then
+                Print #LogFile, Now & " - SKIPPED: Nome form o percorso vuoto"
+                ConteggioErr = ConteggioErr + 1
+                GoTo ProssimaForm
+            End If
+
+            ' Tentativo di esportazione
+            On Error Resume Next
+            DoCmd.TransferDatabase _
+                TransferType:=acExport, _
+                DatabaseType:="Microsoft Access", _
+                DatabaseName:=PercorsoDbDest, _
+                objectType:=acForm, _
+                Source:=NomeForm, _
+                Destination:=NomeForm, _
+                StructureOnly:=False
+
+            ' Verifica esito
+            If Err.Number = 0 Then
+                Print #LogFile, Now & " - OK: " & NomeForm & " -> " & PercorsoDbDest
+                ConteggioOk = ConteggioOk + 1
+            Else
+                Print #LogFile, Now & " - ERRORE: " & NomeForm & " -> " & Err.Description
+                ConteggioErr = ConteggioErr + 1
+                Err.Clear
+            End If
+ProssimaForm:
+            On Error GoTo 0
+        Next j
+
+        Print #LogFile, Now & " === FINE ESPORTAZIONE SU: " & PercorsoDbDest
+        Print #LogFile, "--------------------------------------------"
+    Next i
+
+    ' ============================
+    ' Scrittura riepilogo finale
+    ' ============================
+    Print #LogFile, "TOTALE FORM ESPORTATE: " & ConteggioOk
+    Print #LogFile, "TOTALE FORM NON ESPORTATE/ERRATE: " & ConteggioErr
+    Close #LogFile
+
+    ' ============================
+    ' Messaggio a video
+    ' ============================
+    MsgBox "Operazione completata!" & vbCrLf & _
+           "Form esportate: " & ConteggioOk & vbCrLf & _
+           "Errori/Skipped: " & ConteggioErr & vbCrLf & _
+           "Log salvato in: " & logFileName, vbInformation
+
+EsportaForms_LLPP_PFunct_Exit:
+    Exit Function
+
+EsportaForms_LLPP_PFunct_Err:
+    ' In caso di errore chiudo il log se rimasto aperto
+    If LogFile > 0 Then
+        Close #LogFile
+    End If
+    MsgBox "Errore: " & Err.Description, vbExclamation, "Errore di esportazione form"
+    Resume EsportaForms_LLPP_PFunct_Exit
+End Function
+
+
+
+
+'======================================================================
+' cmd_RICOSTRUICI_LINK_TABELLE_pf_Click - Pulsante Ricostruzione Link
+'======================================================================
+Private Sub cmd_RICOSTRUICI_LINK_TABELLE_pf_Click()
+    '// ricostruzione dei link dal catalogo TB99 (22/11/2026: ex modulo Mdl01, cancellato)
+    '// controlli, conferma e messaggi: TB99_RicostruisciLink_pf (modulo Mdl03)
+    '// lavoro: classe MSys_TB12_Cls03_DATABASE, metodo RicostruisciDaCatalogo
+    On Error GoTo ErrorHandler
+    Me.Cmd_CANCELLA_TUTTE_LE_TABELLE_LINK.SetFocus
+    Me.cmd_RICOSTRUICI_LINK_TABELLE_pf.Enabled = False
+    DoEvents
+    TB99_RicostruisciLink_pf
+USCITA:
+    Me.cmd_RICOSTRUICI_LINK_TABELLE_pf.Enabled = True
+    Me.cmd_RICOSTRUICI_LINK_TABELLE_pf.SetFocus
+    Exit Sub
+ErrorHandler:
+    MsgBox "Errore: " & Err.Description, vbCritical
+    Resume USCITA
+End Sub

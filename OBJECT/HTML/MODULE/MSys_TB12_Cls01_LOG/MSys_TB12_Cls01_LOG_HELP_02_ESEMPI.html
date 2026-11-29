@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PAGINA GENERATA da MSys_TB12_Cls01_LOG_HELP_02_ESEMPI.md con OBJECT\HTML\GENERA_HELP_HTML.bat: modificare il file .md, non questo -->
+<title>Classe LOG - come usarla - Guida della classe MSys_TB12_Cls01_LOG</title><link rel="stylesheet" href="HELP_stile.css"></head>
+<body><header><h1>Guida della classe MSys_TB12_Cls01_LOG</h1><p>Modulo di classe <b>MSys_TB12_Cls01_LOG</b> - mini-progetto TB12 - <a href="../../INDICE_MODULE.html" style="color:#fff">tutte le classi</a></p></header>
+<nav><a href="MSys_TB12_Cls01_LOG_HELP_00_INDICE.html">Indice</a><a href="MSys_TB12_Cls01_LOG_HELP_01_METODI.html">Metodi</a><a href="MSys_TB12_Cls01_LOG_HELP_02_ESEMPI.html" class="qui">Esempi</a></nav>
+<main>
+<h1 class="pagina">Classe LOG - come usarla</h1>
+<h2>In una procedura con gestione degli errori</h2>
+<pre><code>Private Sub Cmd_ESEGUI_Click()
+    Dim oLog As MSys_TB12_Cls01_LOG, sPos As String
+    Set oLog = New MSys_TB12_Cls01_LOG
+    oLog.NomeBase = "IMPORTAZIONE"          ' file: Logs\IMPORTAZIONE_INFO_AAAA_MM_GG.txt
+    oLog.Origine = Me.Name
+    On Error GoTo ERRORE
+
+    sPos = "01.01": oLog.Separatore "IMPORTAZIONE"
+    sPos = "01.02": oLog.Scrivi "Cmd_ESEGUI_Click", sPos, "INIZIO", "lettura del file"
+    ' ... lavoro ...
+    sPos = "01.03": oLog.Scrivi "Cmd_ESEGUI_Click", sPos, "OK", "120 righe importate"
+    Exit Sub
+ERRORE:
+    oLog.ScriviErrore "Cmd_ESEGUI_Click", sPos, Err.Number, Err.Description
+    MsgBox "Errore: " &amp; oLog.UltimoErrore, vbCritical
+End Sub</code></pre>
+<h2>Una sola istanza per tutta la form</h2>
+<pre><code>Private m_Log As MSys_TB12_Cls01_LOG
+
+Private Property Get oLog() As MSys_TB12_Cls01_LOG
+    If m_Log Is Nothing Then Set m_Log = New MSys_TB12_Cls01_LOG   ' sempre disponibile
+    Set oLog = m_Log
+End Property</code></pre>
+<h2>Manutenzione</h2>
+<pre><code>Dim oLog As New MSys_TB12_Cls01_LOG
+Debug.Print oLog.PulisciLog(60, "TUTTI") &amp; " file di log eliminati"
+Debug.Print oLog.DimensioneLog("ERRORI") &amp; " byte di log degli errori"
+oLog.VisualizzaLog "INFO"                    ' apre il log INFO di oggi</code></pre>
+</main>
+<footer>Guida della classe MSys_TB12_Cls01_LOG - versione 1.1 del 22/11/2026 - generata il 22/11/2026 da MSys_TB12_Cls01_LOG_HELP_02_ESEMPI.md - <a href="../../INDICE_HELP.html">indice di tutti gli help</a></footer></body></html>

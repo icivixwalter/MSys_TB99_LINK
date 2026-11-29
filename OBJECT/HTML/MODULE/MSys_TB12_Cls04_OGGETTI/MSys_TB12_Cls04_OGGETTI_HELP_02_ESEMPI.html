@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PAGINA GENERATA da MSys_TB12_Cls04_OGGETTI_HELP_02_ESEMPI.md con OBJECT\HTML\GENERA_HELP_HTML.bat: modificare il file .md, non questo -->
+<title>Classe OGGETTI - come usarla - Guida della classe MSys_TB12_Cls04_OGGETTI</title><link rel="stylesheet" href="HELP_stile.css"></head>
+<body><header><h1>Guida della classe MSys_TB12_Cls04_OGGETTI</h1><p>Modulo di classe <b>MSys_TB12_Cls04_OGGETTI</b> - mini-progetto TB12 - <a href="../../INDICE_MODULE.html" style="color:#fff">tutte le classi</a></p></header>
+<nav><a href="MSys_TB12_Cls04_OGGETTI_HELP_00_INDICE.html">Indice</a><a href="MSys_TB12_Cls04_OGGETTI_HELP_01_METODI.html">Metodi</a><a href="MSys_TB12_Cls04_OGGETTI_HELP_02_ESEMPI.html" class="qui">Esempi</a></nav>
+<main>
+<h1 class="pagina">Classe OGGETTI - come usarla</h1>
+<h2>Elenco delle form di un altro database</h2>
+<pre><code>Dim oOgg As New MSys_TB12_Cls04_OGGETTI, v As Variant
+For Each v In oOgg.ElencoOggetti("FORMS", "MSys_DF01_*", "C:\...\MSys_DF01.mdb")
+    Debug.Print Split(v, "|")(1)                 ' solo il nome
+Next v</code></pre>
+<h2>Importare le query di un mini-progetto</h2>
+<pre><code>Dim oOgg As New MSys_TB12_Cls04_OGGETTI, n As Long
+n = oOgg.AccodaOggetti("C:\...\MSys_DF01.mdb", "QUERY", "MSys_DF01_*", sovrascrivi:=True)
+If n &lt; 0 Then MsgBox oOgg.UltimoErrore, vbCritical Else MsgBox n &amp; " query importate"</code></pre>
+<h2>Una sola form, controllando prima se c'e'</h2>
+<pre><code>Dim oOgg As New MSys_TB12_Cls04_OGGETTI
+If Not oOgg.OggettoEsiste("MSys_DF01_FrmM01_COMANDI", "FORMS") Then
+    oOgg.ImportaOggetto "C:\...\MSys_DF01.mdb", "FORMS", "MSys_DF01_FrmM01_COMANDI"
+End If</code></pre>
+<h2>Inventario in una tabella diversa da quella predefinita</h2>
+<pre><code>Dim oOgg As New MSys_TB12_Cls04_OGGETTI
+oOgg.TabellaElenco = "MIO_INVENTARIO"
+oOgg.CampoProgetto = "PROGETTO": oOgg.CampoTipo = "TIPO": oOgg.CampoNome = "NOME": oOgg.CampoData = "DATA"
+Debug.Print oOgg.AccodaElencoInTabella("TB99", CurrentProject.FullName) &amp; " oggetti aggiunti"</code></pre>
+</main>
+<footer>Guida della classe MSys_TB12_Cls04_OGGETTI - versione 1.0 del 22/11/2026 - generata il 22/11/2026 da MSys_TB12_Cls04_OGGETTI_HELP_02_ESEMPI.md - <a href="../../INDICE_HELP.html">indice di tutti gli help</a></footer></body></html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PAGINA GENERATA da (indice MODULE) con OBJECT\HTML\GENERA_HELP_HTML.bat: modificare il file .md, non questo -->
+<title>Le classi MSys_TB12 (LOG, FILE, DATABASE, OGGETTI) - Help del progetto MSys_TB99_LINK</title><link rel="stylesheet" href="HELP_stile.css"></head>
+<body><header><h1>Help del progetto MSys_TB99_LINK</h1><p>Moduli e classi - 4 oggetti con help</p></header>
+<nav><a href="INDICE_HELP.html">Tutti gli help</a><a href="INDICE_FORM.html">Form</a><a href="INDICE_MODULE.html" class="qui">Moduli e classi</a></nav>
+<main>
+<h1 class="pagina">Le classi MSys_TB12 (LOG, FILE, DATABASE, OGGETTI)</h1>
+<div class="box"><p><b>Le 4 classi del mini-progetto TB12</b> sono gli attrezzi comuni dei progetti MSYS: si importano in
+qualsiasi database Access e si usano da form, moduli e altre classi. Ognuna fa un solo mestiere.</p></div>
+<table><tr><th>Classe</th><th>Mestiere</th><th>Usala per</th></tr>
+<tr><td><a href="MODULE/MSys_TB12_Cls01_LOG/MSys_TB12_Cls01_LOG_HELP_00_INDICE.html">MSys_TB12_Cls01_LOG</a></td><td>log del codice applicativo</td><td>scrivere errori e passi di una procedura in file di testo giornalieri</td></tr>
+<tr><td><a href="MODULE/MSys_TB12_Cls02_FILE/MSys_TB12_Cls02_FILE_HELP_00_INDICE.html">MSys_TB12_Cls02_FILE</a></td><td>file e cartelle</td><td>controllare, creare, copiare, spostare, elencare, aprire file e cartelle, anche oltre 260 caratteri</td></tr>
+<tr><td><a href="MODULE/MSys_TB12_Cls03_DATABASE/MSys_TB12_Cls03_DATABASE_HELP_00_INDICE.html">MSys_TB12_Cls03_DATABASE</a></td><td>database con DAO</td><td>recordset, SQL, query, transazioni, <b>tabelle collegate</b> e ricostruzione dei link dal catalogo TB99</td></tr>
+<tr><td><a href="MODULE/MSys_TB12_Cls04_OGGETTI/MSys_TB12_Cls04_OGGETTI_HELP_00_INDICE.html">MSys_TB12_Cls04_OGGETTI</a></td><td>oggetti Access tra database</td><td>elencare, importare, esportare form, query, report, macro e moduli</td></tr>
+</table>
+<h2>Regole comuni</h2>
+<pre><code>Dim oDb As MSys_TB12_Cls03_DATABASE
+Set oDb = New MSys_TB12_Cls03_DATABASE      ' pronta: nessuna inizializzazione obbligatoria</code></pre>
+<ul>
+<li>**Si creano con <code>New</code>** e non hanno bisogno di inizializzazioni: i valori predefiniti vanno gia' bene.</li>
+<li><b>Nessun messaggio a video</b> nei metodi di lavoro: restituiscono <code>True</code>/<code>False</code> o un numero (spesso <code>-1</code> = errore).
+Le conferme e i <code>MsgBox</code> li fa chi chiama (form o modulo).</li>
+<li>**<code>UltimoErrore</code>**: dopo un esito negativo contiene la posizione nel codice (es. <code>#09.01.02#</code>) e il testo dell'errore.</li>
+<li><b>Log</b>: ogni classe scrive in <code>&lt;cartella del database&gt;\Logs\&lt;NomeClasse&gt;_AAAA_MM_GG.txt</code>, una riga per operazione,
+identica in <code>Debug.Print</code>. <code>LogAttivo = False</code> lo spegne, <code>LogDettagliato = True</code> aggiunge i passi intermedi.
+La classe LOG ha in piu' il nome del file (<code>NomeBase</code>) e l'origine (<code>Origine</code>) scelti da chi la usa.</li>
+<li><b>Indice nel codice</b>: ogni classe ha in testa l'indice delle sezioni <code>#01#</code>, <code>#02#</code>... ; nel codice si cerca l'etichetta
+(es. <code>#11.01.03#</code>) per arrivare al punto esatto citato da un errore nel log.</li>
+</ul>
+<h2>Portare le classi in un altro progetto</h2>
+<ol>
+<li>Importare il modulo di classe (da Access o dal file in <code>OBJECT\MODULES</code>).</li>
+<li>LOG e FILE non hanno dipendenze. DATABASE e OGGETTI chiedono il riferimento <b>DAO</b>
+(<i>Microsoft Office Access database engine Object Library</i>), gia' presente nei database Access.</li>
+<li>Copiare anche la cartella del suo help: <code>OBJECT\HTML\MODULE\&lt;NomeClasse&gt;\</code>.</li>
+</ol>
+<div class="box"><p>Questo indice e' generato da <code>OBJECT\HTML\MODULE\_INDICE.md</code> e dai file <code>.md</code> delle classi:
+si modificano i <code>.md</code> e si lancia <code>OBJECT\HTML\GENERA_HELP_HTML.bat</code>.</p></div>
+<table><tr><th>Oggetto</th><th>A cosa serve</th><th>Pagine</th></tr>
+<tr><td><a href="MODULE/MSys_TB12_Cls01_LOG/MSys_TB12_Cls01_LOG_HELP_00_INDICE.html"><b>MSys_TB12_Cls01_LOG</b></a></td><td>log del codice applicativo in file di testo giornalieri (errori e passi con la posizione nel codice)</td><td><a href="MODULE/MSys_TB12_Cls01_LOG/MSys_TB12_Cls01_LOG_HELP_00_INDICE.html">Indice</a>, <a href="MODULE/MSys_TB12_Cls01_LOG/MSys_TB12_Cls01_LOG_HELP_01_METODI.html">Metodi</a>, <a href="MODULE/MSys_TB12_Cls01_LOG/MSys_TB12_Cls01_LOG_HELP_02_ESEMPI.html">Esempi</a></td></tr>
+<tr><td><a href="MODULE/MSys_TB12_Cls02_FILE/MSys_TB12_Cls02_FILE_HELP_00_INDICE.html"><b>MSys_TB12_Cls02_FILE</b></a></td><td>file e cartelle con le API Windows Unicode, anche oltre 260 caratteri; finestre di selezione</td><td><a href="MODULE/MSys_TB12_Cls02_FILE/MSys_TB12_Cls02_FILE_HELP_00_INDICE.html">Indice</a>, <a href="MODULE/MSys_TB12_Cls02_FILE/MSys_TB12_Cls02_FILE_HELP_01_METODI.html">Metodi</a>, <a href="MODULE/MSys_TB12_Cls02_FILE/MSys_TB12_Cls02_FILE_HELP_02_ESEMPI.html">Esempi</a></td></tr>
+<tr><td><a href="MODULE/MSys_TB12_Cls03_DATABASE/MSys_TB12_Cls03_DATABASE_HELP_00_INDICE.html"><b>MSys_TB12_Cls03_DATABASE</b></a></td><td>database corrente o esterno con DAO: recordset, SQL, query, transazioni, tabelle collegate e link dal catalogo TB99</td><td><a href="MODULE/MSys_TB12_Cls03_DATABASE/MSys_TB12_Cls03_DATABASE_HELP_00_INDICE.html">Indice</a>, <a href="MODULE/MSys_TB12_Cls03_DATABASE/MSys_TB12_Cls03_DATABASE_HELP_01_METODI.html">Metodi</a>, <a href="MODULE/MSys_TB12_Cls03_DATABASE/MSys_TB12_Cls03_DATABASE_HELP_02_CATALOGO_TB99.html">Link dal catalogo TB99</a>, <a href="MODULE/MSys_TB12_Cls03_DATABASE/MSys_TB12_Cls03_DATABASE_HELP_03_ESEMPI.html">Esempi</a></td></tr>
+<tr><td><a href="MODULE/MSys_TB12_Cls04_OGGETTI/MSys_TB12_Cls04_OGGETTI_HELP_00_INDICE.html"><b>MSys_TB12_Cls04_OGGETTI</b></a></td><td>oggetti Access tra database: elenco, esistenza, importazione, esportazione, inventario in tabella</td><td><a href="MODULE/MSys_TB12_Cls04_OGGETTI/MSys_TB12_Cls04_OGGETTI_HELP_00_INDICE.html">Indice</a>, <a href="MODULE/MSys_TB12_Cls04_OGGETTI/MSys_TB12_Cls04_OGGETTI_HELP_01_METODI.html">Metodi</a>, <a href="MODULE/MSys_TB12_Cls04_OGGETTI/MSys_TB12_Cls04_OGGETTI_HELP_02_ESEMPI.html">Esempi</a></td></tr>
+</table>
+</main>
+<footer>Help del progetto MSys_TB99_LINK - versione - - generata il 22/11/2026 da (indice MODULE) - <a href="INDICE_HELP.html">indice di tutti gli help</a></footer></body></html>

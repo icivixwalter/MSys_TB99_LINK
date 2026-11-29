@@ -18,3 +18,8 @@ versione: 1.1 del 22/11/2026 (testo ripreso da HELP_FrmM01_GE_SERVIZI_TB99_LINK.
 ## Da fare
 
 - sviluppare anche le esportazioni.
+
+## Il pulsante CLASSI
+
+Il pulsante **CLASSI** in alto a destra apre l'indice degli help delle classi del mini-progetto TB12
+(LOG, FILE, DATABASE, OGGETTI): cosa fanno, i metodi e gli esempi d'uso.

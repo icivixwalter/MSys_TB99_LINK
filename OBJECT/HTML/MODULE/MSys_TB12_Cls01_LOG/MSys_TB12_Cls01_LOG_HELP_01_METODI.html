@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PAGINA GENERATA da MSys_TB12_Cls01_LOG_HELP_01_METODI.md con OBJECT\HTML\GENERA_HELP_HTML.bat: modificare il file .md, non questo -->
+<title>Classe LOG - i metodi - Guida della classe MSys_TB12_Cls01_LOG</title><link rel="stylesheet" href="HELP_stile.css"></head>
+<body><header><h1>Guida della classe MSys_TB12_Cls01_LOG</h1><p>Modulo di classe <b>MSys_TB12_Cls01_LOG</b> - mini-progetto TB12 - <a href="../../INDICE_MODULE.html" style="color:#fff">tutte le classi</a></p></header>
+<nav><a href="MSys_TB12_Cls01_LOG_HELP_00_INDICE.html">Indice</a><a href="MSys_TB12_Cls01_LOG_HELP_01_METODI.html" class="qui">Metodi</a><a href="MSys_TB12_Cls01_LOG_HELP_02_ESEMPI.html">Esempi</a></nav>
+<main>
+<h1 class="pagina">Classe LOG - i metodi</h1>
+<h2>Scrittura  (sezione #03# del codice)</h2>
+<table><tr><th>Metodo</th><th>Cosa fa</th></tr>
+<tr><td><code>Scrivi funzione, posizione, esito, testo</code></td><td>riga generica; esito <code>INIZIO</code>, <code>OK</code>, <code>INFO</code>, <code>AVVISO</code>, <code>ERRORE</code>, <code>FINE</code>. <code>ERRORE</code> va nel file ERRORI (+ copia in INFO), gli altri nel file INFO</td></tr>
+<tr><td><code>ScriviErrore funzione, posizione, numero, descrizione</code></td><td>errore con la posizione nel codice del chiamante (es. <code>"18.06"</code>); aggiorna <code>UltimoErrore</code></td></tr>
+<tr><td><code>ScriviLogErrore funzione, numero, descrizione [, riga]</code></td><td>compatibile con le vecchie classi (la riga e' <code>Erl</code>)</td></tr>
+<tr><td><code>ScriviInfo funzione, messaggio</code></td><td>messaggio informativo nel file INFO</td></tr>
+<tr><td><code>ScriviLogEvento funzione, messaggio</code></td><td>come <code>ScriviInfo</code> (nome della vecchia classe)</td></tr>
+<tr><td><code>ScriviLogPersonalizzato funzione, messaggio, nomeFile</code></td><td>riga in un file scelto da chi chiama, dentro la cartella dei log</td></tr>
+<tr><td><code>Separatore [titolo]</code></td><td>riga di separazione, utile all'inizio di una procedura lunga</td></tr>
+</table>
+<h2>File di log  (sezione #04#)</h2>
+<table><tr><th>Metodo</th><th>Cosa fa</th></tr>
+<tr><td><code>CartellaLogs()</code></td><td>cartella dei log (creata se manca)</td></tr>
+<tr><td><code>PercorsoFile([tipo], [giorno])</code></td><td>percorso del file del giorno; tipo <code>ERRORI</code> o <code>INFO</code></td></tr>
+</table>
+<h2>Manutenzione  (sezione #05#)</h2>
+<p>Il parametro <code>filtro</code> accetta un filtro di file (es. <code>"*.txt"</code>) oppure i vecchi valori <code>"ERRORI"</code>, <code>"INFO"</code>, <code>"TUTTI"</code>.</p>
+<table><tr><th>Metodo</th><th>Cosa fa</th></tr>
+<tr><td><code>PulisciLog([giorni = 30], [filtro])</code></td><td>elimina i file piu' vecchi di N giorni; restituisce quanti ne ha eliminati</td></tr>
+<tr><td><code>DimensioneLog([filtro])</code></td><td>byte occupati dai file</td></tr>
+<tr><td><code>ContaRigheLog([filtro])</code></td><td>righe nei file (<code>ContaLinieLog</code> = stesso metodo, nome vecchio)</td></tr>
+<tr><td><code>VisualizzaLog([tipo = "ERRORI"])</code></td><td>apre il file di oggi con il Blocco note o l'applicazione predefinita</td></tr>
+</table>
+</main>
+<footer>Guida della classe MSys_TB12_Cls01_LOG - versione 1.1 del 22/11/2026 - generata il 22/11/2026 da MSys_TB12_Cls01_LOG_HELP_01_METODI.md - <a href="../../INDICE_HELP.html">indice di tutti gli help</a></footer></body></html>

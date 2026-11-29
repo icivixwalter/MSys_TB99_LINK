@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PAGINA GENERATA da MSys_TB12_Cls02_FILE_HELP_00_INDICE.md con OBJECT\HTML\GENERA_HELP_HTML.bat: modificare il file .md, non questo -->
+<title>Classe FILE - cosa fa - Guida della classe MSys_TB12_Cls02_FILE</title><link rel="stylesheet" href="HELP_stile.css"></head>
+<body><header><h1>Guida della classe MSys_TB12_Cls02_FILE</h1><p>Modulo di classe <b>MSys_TB12_Cls02_FILE</b> - mini-progetto TB12 - <a href="../../INDICE_MODULE.html" style="color:#fff">tutte le classi</a></p></header>
+<nav><a href="MSys_TB12_Cls02_FILE_HELP_00_INDICE.html" class="qui">Indice</a><a href="MSys_TB12_Cls02_FILE_HELP_01_METODI.html">Metodi</a><a href="MSys_TB12_Cls02_FILE_HELP_02_ESEMPI.html">Esempi</a></nav>
+<main>
+<h1 class="pagina">Classe FILE - cosa fa</h1>
+<div class="box"><p><b>A cosa serve.</b> Lavora su <b>file e cartelle</b>: esistenza, creazione (anche di piu' livelli), copia, spostamento,
+eliminazione, elenchi, attributi, date, dimensioni, apertura con l'applicazione predefinita e finestre di scelta
+di file e cartelle. Usa le API Windows <b>Unicode</b> a 32 e 64 bit, quindi funziona anche con percorsi oltre i
+<b>260 caratteri</b> (prefisso <code>\\?\</code>) e con nomi accentati.
+Sostituisce <code>Msys_TB12_FILES_CLASSE_clsFileSystem</code> e <code>CLASSE_clsFileSystem</code> (stessi nomi pubblici).</p></div>
+<h2>Quando usarla al posto delle istruzioni VBA</h2>
+<ul>
+<li><code>Dir</code>, <code>MkDir</code>, <code>FileCopy</code>, <code>Kill</code> si fermano a 260 caratteri e non creano cartelle intermedie: la classe si'.</li>
+<li><code>CreaCartella</code> crea tutti i livelli mancanti; <code>CopiaFile</code> crea anche la cartella di destinazione.</li>
+<li><code>ElencoFile</code> e <code>ElencoCartelle</code> restituiscono una <code>Collection</code> di percorsi completi, anche nelle sottocartelle.</li>
+</ul>
+<h2>Proprieta'</h2>
+<table><tr><th>Proprieta'</th><th>Valore predefinito</th><th>Significato</th></tr>
+<tr><td><code>CartellaLog</code></td><td><code>&lt;db&gt;\Logs</code></td><td>cartella del log <code>MSys_TB12_Cls02_FILE_AAAA_MM_GG.txt</code></td></tr>
+<tr><td><code>LogAttivo</code></td><td><code>True</code></td><td><code>False</code> = nessun log</td></tr>
+<tr><td><code>LogDettagliato</code></td><td><code>False</code></td><td><code>True</code> = anche i passi intermedi</td></tr>
+<tr><td><code>UltimoErrore</code></td><td>(sola lettura)</td><td>posizione e testo dell'ultimo errore</td></tr>
+</table>
+<h2>Le pagine della guida</h2>
+<div class="schede">
+<a href="MSys_TB12_Cls02_FILE_HELP_01_METODI.html"><b>Metodi</b><br>verifiche, percorsi, cartelle, file, attributi, apertura, finestre di dialogo</a>
+<a href="MSys_TB12_Cls02_FILE_HELP_02_ESEMPI.html"><b>Esempi</b><br>esempi pronti da copiare</a>
+</div>
+<h2>Dipendenze</h2>
+<p>Nessuna: la classe si importa da sola in qualsiasi progetto Access (Office 2007 e successivi, 32 o 64 bit).</p>
+</main>
+<footer>Guida della classe MSys_TB12_Cls02_FILE - versione 1.0 del 22/11/2026 - generata il 22/11/2026 da MSys_TB12_Cls02_FILE_HELP_00_INDICE.md - <a href="../../INDICE_HELP.html">indice di tutti gli help</a></footer></body></html>

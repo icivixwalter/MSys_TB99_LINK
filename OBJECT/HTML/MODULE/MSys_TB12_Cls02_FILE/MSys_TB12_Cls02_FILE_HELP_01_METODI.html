@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PAGINA GENERATA da MSys_TB12_Cls02_FILE_HELP_01_METODI.md con OBJECT\HTML\GENERA_HELP_HTML.bat: modificare il file .md, non questo -->
+<title>Classe FILE - i metodi - Guida della classe MSys_TB12_Cls02_FILE</title><link rel="stylesheet" href="HELP_stile.css"></head>
+<body><header><h1>Guida della classe MSys_TB12_Cls02_FILE</h1><p>Modulo di classe <b>MSys_TB12_Cls02_FILE</b> - mini-progetto TB12 - <a href="../../INDICE_MODULE.html" style="color:#fff">tutte le classi</a></p></header>
+<nav><a href="MSys_TB12_Cls02_FILE_HELP_00_INDICE.html">Indice</a><a href="MSys_TB12_Cls02_FILE_HELP_01_METODI.html" class="qui">Metodi</a><a href="MSys_TB12_Cls02_FILE_HELP_02_ESEMPI.html">Esempi</a></nav>
+<main>
+<h1 class="pagina">Classe FILE - i metodi</h1>
+<p>I metodi che fanno qualcosa restituiscono <code>True</code> se riusciti; in caso contrario <code>UltimoErrore</code> dice dove e perche'.</p>
+<h2>Verifiche  (#03#)</h2>
+<table><tr><th>Metodo</th><th>Cosa fa</th></tr>
+<tr><td><code>FileEsiste(percorso)</code></td><td><code>True</code> se il file esiste (anche oltre 260 caratteri)</td></tr>
+<tr><td><code>CartellaEsiste(percorso)</code></td><td><code>True</code> se la cartella esiste</td></tr>
+<tr><td><code>IsLongPath(percorso)</code></td><td><code>True</code> se il percorso supera 260 caratteri</td></tr>
+</table>
+<h2>Percorsi  (#04#)</h2>
+<table><tr><th>Metodo</th><th>Cosa fa</th></tr>
+<tr><td><code>NormalizzaPercorso(percorso)</code></td><td>percorso assoluto con prefisso <code>\\?\</code> (o <code>\\?\UNC\</code> per la rete)</td></tr>
+<tr><td><code>PercorsoSenzaPrefisso(percorso)</code></td><td>toglie il prefisso, per mostrarlo o passarlo a funzioni classiche</td></tr>
+<tr><td><code>PercorsoBreve(percorso)</code></td><td>percorso breve 8.3 (es. <code>C:\PROGRA~1\...</code>)</td></tr>
+<tr><td><code>GetFileName</code>, <code>GetFolderPath</code>, <code>GetFileExtension</code></td><td>nome del file, cartella, estensione (solo testo)</td></tr>
+<tr><td><code>UnisciPercorso(cartella, nome)</code></td><td>unisce cartella e nome, aggiungendo la <code>\</code> se la cartella non la ha</td></tr>
+</table>
+<h2>Cartelle  (#05#)</h2>
+<table><tr><th>Metodo</th><th>Cosa fa</th></tr>
+<tr><td><code>CreaCartella(percorso)</code></td><td>crea la cartella e tutti i livelli mancanti</td></tr>
+<tr><td><code>EliminaCartella(percorso, [forza = False])</code></td><td>elimina la cartella; con <code>forza = True</code> anche tutto il contenuto</td></tr>
+<tr><td><code>ElencoFile(cartella, [filtro = "*"], [ricorsivo = False])</code></td><td><code>Collection</code> dei percorsi dei file (filtro stile <code>Like</code>, es. <code>"*.mdb"</code>)</td></tr>
+<tr><td><code>ElencoCartelle(cartella, [filtro], [ricorsivo])</code></td><td><code>Collection</code> dei percorsi delle sottocartelle</td></tr>
+</table>
+<h2>File  (#06#)</h2>
+<table><tr><th>Metodo</th><th>Cosa fa</th></tr>
+<tr><td><code>CopiaFile(origine, destinazione, [sovrascrivi = True])</code></td><td>copia; se la destinazione e' una cartella mantiene il nome; crea le cartelle mancanti</td></tr>
+<tr><td><code>SpostaFile(origine, destinazione, [sovrascrivi = False])</code></td><td>sposta o rinomina, anche tra dischi diversi</td></tr>
+<tr><td><code>EliminaFile(percorso)</code></td><td>elimina, anche se in sola lettura</td></tr>
+</table>
+<h2>Attributi e proprieta'  (#07#)</h2>
+<table><tr><th>Metodo</th><th>Cosa fa</th></tr>
+<tr><td><code>AttributiFile</code>, <code>AttributiTesto</code></td><td>attributi come numero o testo (es. "Sola lettura, Archivio")</td></tr>
+<tr><td><code>DimensioneFile</code>, <code>GetFileSizeFormatted</code></td><td>dimensione in byte o in testo (KB, MB...)</td></tr>
+<tr><td><code>DataCreazione</code>, <code>DataModifica</code>, <code>DataUltimoAccesso</code></td><td>date del file</td></tr>
+<tr><td><code>ProprietaFile(percorso)</code> / <code>MostraProprietaFile(percorso)</code></td><td>scheda proprieta' in testo / in una finestra</td></tr>
+</table>
+<h2>Apertura  (#08#) e finestre di dialogo  (#09#)</h2>
+<table><tr><th>Metodo</th><th>Cosa fa</th></tr>
+<tr><td><code>ApriFile(percorso)</code></td><td>apre il file con l'applicazione associata</td></tr>
+<tr><td><code>ApriCartella(percorso)</code></td><td>apre la cartella in Esplora file</td></tr>
+<tr><td><code>SelezionaFile([descrizione], [estensione], [cartellaIniziale], [titolo])</code></td><td>un file; stringa vuota se annullato</td></tr>
+<tr><td><code>SelezionaFileMultipli(...)</code></td><td>piu' file; <code>Collection</code> vuota se annullato</td></tr>
+<tr><td><code>SelezionaCartella([cartellaIniziale], [titolo])</code></td><td>una cartella; stringa vuota se annullato</td></tr>
+<tr><td><code>SalvaFile(...)</code></td><td>percorso scelto per salvare</td></tr>
+</table>
+</main>
+<footer>Guida della classe MSys_TB12_Cls02_FILE - versione 1.0 del 22/11/2026 - generata il 22/11/2026 da MSys_TB12_Cls02_FILE_HELP_01_METODI.md - <a href="../../INDICE_HELP.html">indice di tutti gli help</a></footer></body></html>

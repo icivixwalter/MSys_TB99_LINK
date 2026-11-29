@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PAGINA GENERATA da MSys_TB12_Cls03_DATABASE_HELP_02_CATALOGO_TB99.md con OBJECT\HTML\GENERA_HELP_HTML.bat: modificare il file .md, non questo -->
+<title>Link dal catalogo TB99 (RicostruisciDaCatalogo) - Guida della classe MSys_TB12_Cls03_DATABASE</title><link rel="stylesheet" href="HELP_stile.css"></head>
+<body><header><h1>Guida della classe MSys_TB12_Cls03_DATABASE</h1><p>Modulo di classe <b>MSys_TB12_Cls03_DATABASE</b> - mini-progetto TB12 - <a href="../../INDICE_MODULE.html" style="color:#fff">tutte le classi</a></p></header>
+<nav><a href="MSys_TB12_Cls03_DATABASE_HELP_00_INDICE.html">Indice</a><a href="MSys_TB12_Cls03_DATABASE_HELP_01_METODI.html">Metodi</a><a href="MSys_TB12_Cls03_DATABASE_HELP_02_CATALOGO_TB99.html" class="qui">Link dal catalogo TB99</a><a href="MSys_TB12_Cls03_DATABASE_HELP_03_ESEMPI.html">Esempi</a></nav>
+<main>
+<h1 class="pagina">Link dal catalogo TB99 (RicostruisciDaCatalogo)</h1>
+<div class="box"><p><b>Cosa fa.</b> Per ogni riga di una query catalogo (in TB99: <code>Msys_TB99_LINK_Qry99_01_SELECT_Archivio</code>)
+controlla il database madre della tabella, ricrea il collegamento nel database in uso e scrive l'esito nella riga.
+Non mostra messaggi: le conferme e il riepilogo a video li fa chi chiama.</p></div>
+<pre><code>n = oDb.RicostruisciDaCatalogo(nomeQuery, [campoNome = "Name"], [campoPercorso = "DB_COMPLETO"], _
+                               [campoTipo = "Type"], [campoEsito = "Verifica_s"], [campoProgetto = "COD_SUB_PROGETTO_s"])</code></pre>
+<p>Restituisce quanti collegamenti sono <b>OK</b>; <code>-1</code> se la query non esiste o c'e' un errore. Il riepilogo (totali per
+esito e durata) e' in <code>UltimoReport</code>.</p>
+<h2>I passi per ogni riga  (#11.01.03#)</h2>
+<ol>
+<li><code>Type</code> diverso da 6 (non e' una tabella collegata) -> <b>NOT_REGISTERED</b>.</li>
+<li>Percorso vuoto o senza unita' (es. manca <code>C:\</code>) -> <b>INVALID_PATH</b>.</li>
+<li>Il file del database madre non esiste -> <b>MISSING</b>.</li>
+<li>La tabella non c'e' nel database madre (<code>TabellaEsisteInDb</code>) -> <b>NOT_REGISTERED</b>.</li>
+<li><code>CollegaTabella</code> cancella il vecchio collegamento e lo ricrea -> <b>OK</b>; se non riesce (es. tabella locale
+con lo stesso nome) -> <b>NOT_REGISTERED</b>.</li>
+</ol>
+<p>Poi (#11.01.04#) scrive l'esito nel campo <code>Verifica_s</code> e, se <code>COD_SUB_PROGETTO_s</code> e' vuoto, ci mette i primi
+9 caratteri del nome della tabella (i codici gia' presenti non vengono toccati).</p>
+<div class="box attenzione"><p>Gli esiti in <code>Verifica_s</code> sono letti anche dalla form di invio dei link
+(<code>Msys_TB99_LINK_FrmS06_INVIA_LINK</code>): una tabella con esito diverso da OK risulta <code>CATALOGO_NON_OK</code>.</p></div>
+<h2>Da Access (con conferma e messaggi)</h2>
+<table><tr><th>Dove</th><th>Cosa richiama</th></tr>
+<tr><td>form <code>Msys_TB99_LINK_FrmS01_ESPORTA_DATI_BACKUP</code>, pulsante di ricostruzione</td><td><code>TB99_RicostruisciLink_pf</code> (modulo Mdl03)</td></tr>
+<tr><td>form <code>Msys_TB99_LINK_FrmS02_IMPORTA_NOMI_OGGETTI</code></td><td><code>TB99_RicostruisciLink_pf</code></td></tr>
+<tr><td>macro <code>COLLEGA_Mcr01_Msys_TB99_LINK_ Mdl01_RICOSTRUICI_LINK_TABELLE</code></td><td><code>TB99_RicostruisciLink_pf()</code></td></tr>
+<tr><td>form S01, pulsante di cancellazione; macro <code>CANCELLA_Mcr01_MSys_TB99_UTIL_DeleteTuttiLinkTABLES</code></td><td><code>TB99_CancellaLink_pf</code> -> <code>CancellaCollegamenti</code></td></tr>
+</table>
+<h2>Dal codice</h2>
+<pre><code>Dim oDb As New MSys_TB12_Cls03_DATABASE, n As Long
+oDb.LogDettagliato = True                         ' nel log anche una riga per ogni tabella
+n = oDb.RicostruisciDaCatalogo("Msys_TB99_LINK_Qry99_01_SELECT_Archivio")
+If n &lt; 0 Then MsgBox oDb.UltimoErrore, vbCritical Else MsgBox oDb.UltimoReport, vbInformation</code></pre>
+<h2>Log</h2>
+<p><code>&lt;cartella del database&gt;\Logs\MSys_TB12_Cls03_DATABASE_AAAA_MM_GG.txt</code>: una riga di INIZIO, una per ogni collegamento
+ricreato, una di FINE con il riepilogo (con <code>LogDettagliato = True</code> anche l'esito di ogni riga del catalogo).</p>
+<h2>Differenze rispetto al vecchio modulo Mdl01</h2>
+<ul>
+<li>Il log non e' piu' un file per esecuzione (<code>..._TB99_Link_Rebuild_Log.txt</code>) ma il log giornaliero della classe.</li>
+<li>La tabella nel database madre si cerca tra le sue tabelle (<code>TableDefs</code>) aprendo il database in sola lettura.</li>
+<li>Gli esiti scritti nel catalogo sono gli stessi di prima.</li>
+</ul>
+</main>
+<footer>Guida della classe MSys_TB12_Cls03_DATABASE - versione 1.1 del 22/11/2026 (1.0 del 15/11/2026) - generata il 22/11/2026 da MSys_TB12_Cls03_DATABASE_HELP_02_CATALOGO_TB99.md - <a href="../../INDICE_HELP.html">indice di tutti gli help</a></footer></body></html>

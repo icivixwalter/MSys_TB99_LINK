@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PAGINA GENERATA da MSys_TB12_Cls03_DATABASE_HELP_01_METODI.md con OBJECT\HTML\GENERA_HELP_HTML.bat: modificare il file .md, non questo -->
+<title>Classe DATABASE - i metodi - Guida della classe MSys_TB12_Cls03_DATABASE</title><link rel="stylesheet" href="HELP_stile.css"></head>
+<body><header><h1>Guida della classe MSys_TB12_Cls03_DATABASE</h1><p>Modulo di classe <b>MSys_TB12_Cls03_DATABASE</b> - mini-progetto TB12 - <a href="../../INDICE_MODULE.html" style="color:#fff">tutte le classi</a></p></header>
+<nav><a href="MSys_TB12_Cls03_DATABASE_HELP_00_INDICE.html">Indice</a><a href="MSys_TB12_Cls03_DATABASE_HELP_01_METODI.html" class="qui">Metodi</a><a href="MSys_TB12_Cls03_DATABASE_HELP_02_CATALOGO_TB99.html">Link dal catalogo TB99</a><a href="MSys_TB12_Cls03_DATABASE_HELP_03_ESEMPI.html">Esempi</a></nav>
+<main>
+<h1 class="pagina">Classe DATABASE - i metodi</h1>
+<h2>Connessione  (#03#)</h2>
+<table><tr><th>Metodo</th><th>Cosa fa</th></tr>
+<tr><td><code>Apri([percorso], [solaLettura])</code></td><td>senza percorso usa il database corrente; con percorso apre un <code>.mdb</code>/<code>.accdb</code> esterno</td></tr>
+<tr><td><code>GetDatabase()</code></td><td>il database in uso (apre il corrente se serve)</td></tr>
+<tr><td><code>Chiudi</code></td><td>chiude il database esterno</td></tr>
+</table>
+<h2>Lettura  (#04#) e scrittura  (#05#)</h2>
+<table><tr><th>Metodo</th><th>Cosa fa</th></tr>
+<tr><td><code>ApriRecordset(sql, [db], [tipo])</code></td><td>recordset su SQL, tabella o query; <code>Nothing</code> in caso di errore</td></tr>
+<tr><td><code>ContaRecord(origine, [criterio])</code></td><td>numero di record di una tabella o query (criterio = WHERE senza la parola WHERE); <code>-1</code> se errore</td></tr>
+<tr><td><code>ValoreSQL(sql, [valoreSeVuoto])</code></td><td>primo campo del primo record (come <code>DLookup</code>, anche su database esterni)</td></tr>
+<tr><td><code>EseguiSQL(sql, [db])</code></td><td>INSERT, UPDATE, DELETE, CREATE...; righe toccate in <code>RecordInteressati</code></td></tr>
+<tr><td><code>EseguiQuery(nomeQuery, [usaDoCmd])</code></td><td>esegue una query di comando salvata</td></tr>
+</table>
+<h2>Controlli  (#06#)</h2>
+<table><tr><th>Metodo</th><th>Cosa fa</th></tr>
+<tr><td><code>QueryEsiste(nome)</code></td><td><code>True</code> se la query esiste</td></tr>
+<tr><td><code>TabellaEsiste(nome)</code></td><td><code>True</code> se la tabella (locale o collegata) esiste</td></tr>
+<tr><td><code>CampoEsiste(tabella, campo)</code></td><td><code>True</code> se il campo esiste</td></tr>
+<tr><td><code>TabellaEsisteInDb(percorsoDb, tabella)</code></td><td><b>nuovo 1.1</b> - <code>True</code> se la tabella esiste in un <b>altro</b> database (aperto in sola lettura e richiuso)</td></tr>
+</table>
+<h2>Elenco di query  (#07#) e transazioni  (#08#)</h2>
+<table><tr><th>Metodo</th><th>Cosa fa</th></tr>
+<tr><td><code>AggiungiQuery elenco, nomeQuery, [descrizione]</code></td><td>aggiunge una query all'elenco (crea la <code>Collection</code> se serve)</td></tr>
+<tr><td><code>EseguiElencoQuery(elenco, [mostraReport], [usaDoCmd])</code></td><td>esegue le query dell'elenco nell'ordine; <code>True</code> se tutte riuscite; report in <code>UltimoReport</code></td></tr>
+<tr><td><code>IniziaTransazione</code>, <code>ConfermaTransazione</code>, <code>AnnullaTransazione</code></td><td>transazione sul database in uso</td></tr>
+</table>
+<h2>Collegamenti  (#09#)</h2>
+<table><tr><th>Metodo</th><th>Cosa fa</th></tr>
+<tr><td><code>CollegaTabella(percorsoDb, tabella, [nomeLocale])</code></td><td>crea il collegamento; se c'e' gia' lo ricrea. Se esiste una tabella <b>locale</b> con lo stesso nome si ferma (<code>False</code>)</td></tr>
+<tr><td><code>RicollegaTabelle(nuovoPercorso, [filtroNome], [vecchioPercorso])</code></td><td>punta a un nuovo database i collegamenti che corrispondono al filtro; restituisce quanti</td></tr>
+<tr><td><code>ElencoCollegamenti([filtroNome])</code></td><td><code>Collection</code> di testi "nome" + barra verticale + "percorso del database"</td></tr>
+<tr><td><code>CancellaCollegamenti([filtroNome = "*"])</code></td><td><b>nuovo 1.1</b> - cancella i collegamenti (le tabelle vere restano); restituisce quanti, <code>-1</code> se errore; riepilogo in <code>UltimoReport</code></td></tr>
+</table>
+<h2>Manutenzione  (#10#)</h2>
+<table><tr><th>Metodo</th><th>Cosa fa</th></tr>
+<tr><td><code>CompattaDatabase(sorgente, destinazione)</code></td><td>compatta un database <b>chiuso</b> in un nuovo file</td></tr>
+</table>
+<h2>Link dal catalogo  (#11#) - nuovo 1.1</h2>
+<p>Vedi la pagina <a href="MSys_TB12_Cls03_DATABASE_HELP_02_CATALOGO_TB99.html">Link dal catalogo TB99</a>.</p>
+</main>
+<footer>Guida della classe MSys_TB12_Cls03_DATABASE - versione 1.1 del 22/11/2026 (1.0 del 15/11/2026) - generata il 22/11/2026 da MSys_TB12_Cls03_DATABASE_HELP_01_METODI.md - <a href="../../INDICE_HELP.html">indice di tutti gli help</a></footer></body></html>

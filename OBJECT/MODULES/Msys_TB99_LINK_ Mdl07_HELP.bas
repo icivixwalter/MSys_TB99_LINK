@@ -13,6 +13,7 @@ Option Explicit
 '     #02# HELP_Cartella_pf  cartella help di un oggetto
 '     #03# HELP_File_pf      percorso completo di una pagina
 '     #04# HELP_Apri_pf      apre la pagina (se manca, l'indice 00 dell'oggetto)
+'     #05# HELP_ApriIndice_pf indice degli help: di un tipo (es. "MODULE" = le classi) o di tutto il progetto
 '==================================================================================================
 
 Public Function HELP_Radice_pf() As String
@@ -48,4 +49,26 @@ Public Function HELP_Apri_pf(ByVal sTipo As String, ByVal sOggetto As String, Op
     Exit Function
 ERRORE:
     MsgBox "Impossibile aprire l'help:" & vbCrLf & f & vbCrLf & vbCrLf & Err.Description, vbExclamation, "Help - " & sOggetto
+End Function
+
+Public Function HELP_ApriIndice_pf(Optional ByVal sTipo As String = vbNullString) As Boolean
+    '#05# OBJECT\HTML\INDICE_<TIPO>.html (es. INDICE_MODULE.html = le classi); senza tipo o se manca: INDICE_HELP.html
+    Dim f As String
+    On Error GoTo ERRORE
+    If Len(sTipo) > 0 Then f = HELP_Radice_pf() & "INDICE_" & UCase$(sTipo) & ".html"
+    If Len(f) = 0 Then
+        f = HELP_Radice_pf() & "INDICE_HELP.html"
+    ElseIf Len(Dir$(f)) = 0 Then
+        f = HELP_Radice_pf() & "INDICE_HELP.html"
+    End If
+    If Len(Dir$(f)) = 0 Then
+        MsgBox "Indice degli help non trovato:" & vbCrLf & f & vbCrLf & vbCrLf & _
+               "Generare le pagine con OBJECT\HTML\GENERA_HELP_HTML.bat", vbExclamation, "Help"
+        Exit Function
+    End If
+    Application.FollowHyperlink f
+    HELP_ApriIndice_pf = True
+    Exit Function
+ERRORE:
+    MsgBox "Impossibile aprire l'indice degli help:" & vbCrLf & f & vbCrLf & vbCrLf & Err.Description, vbExclamation, "Help"
 End Function

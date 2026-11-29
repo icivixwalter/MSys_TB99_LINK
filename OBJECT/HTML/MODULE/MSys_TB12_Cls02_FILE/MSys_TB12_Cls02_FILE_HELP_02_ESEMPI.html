@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PAGINA GENERATA da MSys_TB12_Cls02_FILE_HELP_02_ESEMPI.md con OBJECT\HTML\GENERA_HELP_HTML.bat: modificare il file .md, non questo -->
+<title>Classe FILE - come usarla - Guida della classe MSys_TB12_Cls02_FILE</title><link rel="stylesheet" href="HELP_stile.css"></head>
+<body><header><h1>Guida della classe MSys_TB12_Cls02_FILE</h1><p>Modulo di classe <b>MSys_TB12_Cls02_FILE</b> - mini-progetto TB12 - <a href="../../INDICE_MODULE.html" style="color:#fff">tutte le classi</a></p></header>
+<nav><a href="MSys_TB12_Cls02_FILE_HELP_00_INDICE.html">Indice</a><a href="MSys_TB12_Cls02_FILE_HELP_01_METODI.html">Metodi</a><a href="MSys_TB12_Cls02_FILE_HELP_02_ESEMPI.html" class="qui">Esempi</a></nav>
+<main>
+<h1 class="pagina">Classe FILE - come usarla</h1>
+<h2>Copia di un database in una cartella di backup con la data</h2>
+<pre><code>Dim oFile As MSys_TB12_Cls02_FILE, sDest As String
+Set oFile = New MSys_TB12_Cls02_FILE
+sDest = oFile.UnisciPercorso(CurrentProject.Path, "BACKUP_" &amp; Format(Now, "yyyy_mm_dd_hh_nn_ss"))
+If oFile.CreaCartella(sDest) Then
+    If Not oFile.CopiaFile("C:\CASA\...\MSys_DF01.mdb", sDest) Then MsgBox oFile.UltimoErrore, vbCritical
+End If</code></pre>
+<h2>Tutti i database di un albero di cartelle</h2>
+<pre><code>Dim oFile As New MSys_TB12_Cls02_FILE, v As Variant
+For Each v In oFile.ElencoFile("C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\MSYS", "*.mdb", True)
+    Debug.Print oFile.GetFileName(v), oFile.GetFileSizeFormatted(v), oFile.DataModifica(v)
+Next v</code></pre>
+<h2>Scelta di un file da parte dell'utente</h2>
+<pre><code>Dim oFile As New MSys_TB12_Cls02_FILE, sFile As String
+sFile = oFile.SelezionaFile("Database Access", "*.mdb;*.accdb", CurrentProject.Path, "Scegli il database sorgente")
+If Len(sFile) = 0 Then Exit Sub            ' annullato
+Me.sourceDBPath_s_Txt = sFile</code></pre>
+<h2>Aprire un documento o una cartella</h2>
+<pre><code>Dim oFile As New MSys_TB12_Cls02_FILE
+oFile.ApriFile CurrentProject.Path &amp; "\Logs\MSys_TB12_Cls02_FILE_" &amp; Format(Date, "yyyy_mm_dd") &amp; ".txt"
+oFile.ApriCartella CurrentProject.Path</code></pre>
+</main>
+<footer>Guida della classe MSys_TB12_Cls02_FILE - versione 1.0 del 22/11/2026 - generata il 22/11/2026 da MSys_TB12_Cls02_FILE_HELP_02_ESEMPI.md - <a href="../../INDICE_HELP.html">indice di tutti gli help</a></footer></body></html>

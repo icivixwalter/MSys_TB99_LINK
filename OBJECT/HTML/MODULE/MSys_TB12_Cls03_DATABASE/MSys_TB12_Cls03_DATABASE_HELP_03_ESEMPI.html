@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PAGINA GENERATA da MSys_TB12_Cls03_DATABASE_HELP_03_ESEMPI.md con OBJECT\HTML\GENERA_HELP_HTML.bat: modificare il file .md, non questo -->
+<title>Classe DATABASE - come usarla - Guida della classe MSys_TB12_Cls03_DATABASE</title><link rel="stylesheet" href="HELP_stile.css"></head>
+<body><header><h1>Guida della classe MSys_TB12_Cls03_DATABASE</h1><p>Modulo di classe <b>MSys_TB12_Cls03_DATABASE</b> - mini-progetto TB12 - <a href="../../INDICE_MODULE.html" style="color:#fff">tutte le classi</a></p></header>
+<nav><a href="MSys_TB12_Cls03_DATABASE_HELP_00_INDICE.html">Indice</a><a href="MSys_TB12_Cls03_DATABASE_HELP_01_METODI.html">Metodi</a><a href="MSys_TB12_Cls03_DATABASE_HELP_02_CATALOGO_TB99.html">Link dal catalogo TB99</a><a href="MSys_TB12_Cls03_DATABASE_HELP_03_ESEMPI.html" class="qui">Esempi</a></nav>
+<main>
+<h1 class="pagina">Classe DATABASE - come usarla</h1>
+<h2>Conteggio e valore singolo</h2>
+<pre><code>Dim oDb As New MSys_TB12_Cls03_DATABASE
+Debug.Print oDb.ContaRecord("Msys_TB99_LINK", "Verifica_s &lt;&gt; 'OK'") &amp; " tabelle da controllare"
+Debug.Print oDb.ValoreSQL("SELECT Max(DATA_INVIO_d) FROM Msys_TB99_LINK_PATH_DB", "mai")</code></pre>
+<h2>Aggiornamento in una transazione</h2>
+<pre><code>Dim oDb As New MSys_TB12_Cls03_DATABASE
+oDb.IniziaTransazione
+If oDb.EseguiSQL("UPDATE Msys_TB99_LINK_PATH_DB SET Scel_b = False") Then
+    oDb.ConfermaTransazione
+    Debug.Print oDb.RecordInteressati &amp; " righe aggiornate"
+Else
+    oDb.AnnullaTransazione
+    MsgBox oDb.UltimoErrore, vbCritical
+End If</code></pre>
+<h2>Elenco di query da eseguire in ordine</h2>
+<pre><code>Dim oDb As New MSys_TB12_Cls03_DATABASE, elenco As Collection
+oDb.AggiungiQuery elenco, "Qry01_DELETE_TEMP", "svuota la tabella di appoggio"
+oDb.AggiungiQuery elenco, "Qry02_APPEND_DATI", "carica i dati"
+If Not oDb.EseguiElencoQuery(elenco) Then MsgBox oDb.UltimoReport, vbExclamation</code></pre>
+<h2>Lavorare su un database esterno</h2>
+<pre><code>Dim oDb As New MSys_TB12_Cls03_DATABASE
+If oDb.Apri("C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\MSYS\MSys_DF01\MDB\MSys_DF01.mdb", True) Then
+    Debug.Print oDb.TabellaEsiste("MSys_DF01_COMANDI")
+    oDb.Chiudi
+End If</code></pre>
+<h2>Collegamenti</h2>
+<pre><code>Dim oDb As New MSys_TB12_Cls03_DATABASE, v As Variant
+oDb.CollegaTabella "C:\...\MSys_DF01.mdb", "MSys_DF01_COMANDI"           ' crea o ricrea il link
+Debug.Print oDb.RicollegaTabelle("C:\NUOVA\MSys_DF01.mdb", "MSys_DF01_*") ' sposta i link su un nuovo file
+For Each v In oDb.ElencoCollegamenti("MSys_DF*")
+    Debug.Print v                                                         ' nome|percorso
+Next v</code></pre>
+</main>
+<footer>Guida della classe MSys_TB12_Cls03_DATABASE - versione 1.1 del 22/11/2026 (1.0 del 15/11/2026) - generata il 22/11/2026 da MSys_TB12_Cls03_DATABASE_HELP_03_ESEMPI.md - <a href="../../INDICE_HELP.html">indice di tutti gli help</a></footer></body></html>

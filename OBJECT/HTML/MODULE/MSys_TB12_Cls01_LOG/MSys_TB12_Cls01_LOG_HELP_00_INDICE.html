@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PAGINA GENERATA da MSys_TB12_Cls01_LOG_HELP_00_INDICE.md con OBJECT\HTML\GENERA_HELP_HTML.bat: modificare il file .md, non questo -->
+<title>Classe LOG - cosa fa - Guida della classe MSys_TB12_Cls01_LOG</title><link rel="stylesheet" href="HELP_stile.css"></head>
+<body><header><h1>Guida della classe MSys_TB12_Cls01_LOG</h1><p>Modulo di classe <b>MSys_TB12_Cls01_LOG</b> - mini-progetto TB12 - <a href="../../INDICE_MODULE.html" style="color:#fff">tutte le classi</a></p></header>
+<nav><a href="MSys_TB12_Cls01_LOG_HELP_00_INDICE.html" class="qui">Indice</a><a href="MSys_TB12_Cls01_LOG_HELP_01_METODI.html">Metodi</a><a href="MSys_TB12_Cls01_LOG_HELP_02_ESEMPI.html">Esempi</a></nav>
+<main>
+<h1 class="pagina">Classe LOG - cosa fa</h1>
+<div class="box"><p><b>A cosa serve.</b> Scrive il log del codice applicativo (form, moduli, altre classi): gli <b>errori</b> con la posizione
+esatta nel codice e i <b>passi</b> di una procedura. Ogni riga va identica nel file e in <code>Debug.Print</code>.
+Unifica le vecchie classi <code>Msys_TB12_FILES_CLASSE_clsLogger</code> e <code>CLASSE_clsLogger</code> (stessi nomi pubblici).</p></div>
+<h2>Dove scrive</h2>
+<ul>
+<li>Cartella: <code>&lt;cartella del database&gt;\Logs</code> (o quella impostata in <code>CartellaLog</code>, creata se manca).</li>
+<li>File del giorno: <code>&lt;NomeBase&gt;_ERRORI_AAAA_MM_GG.txt</code> e <code>&lt;NomeBase&gt;_INFO_AAAA_MM_GG.txt</code>.</li>
+<li>Riga: <code>data ora | Origine: ... | Funzione: ... | Pos: SS.PP.ss | Esito: ... | testo</code>.</li>
+<li>Un errore va nel file <b>ERRORI</b> e in copia nel file <b>INFO</b>, cosi' nel file INFO si legge tutta la sequenza.</li>
+<li>Se il file non e' scrivibile la riga va in <code>%TEMP%\MSys_TB12_Cls01_LOG_EMERGENZA.txt</code>, senza messaggi a video.</li>
+</ul>
+<h2>Proprieta'</h2>
+<table><tr><th>Proprieta'</th><th>Valore predefinito</th><th>Significato</th></tr>
+<tr><td><code>CartellaLog</code></td><td><code>&lt;db&gt;\Logs</code></td><td>cartella dei file</td></tr>
+<tr><td><code>NomeBase</code></td><td><code>MSys_TB12_Cls01_LOG</code></td><td>prima parte del nome dei file (es. il nome del modulo che scrive)</td></tr>
+<tr><td><code>Origine</code></td><td><code>MSys_TB12_Cls01_LOG</code></td><td>colonna "Origine" della riga (es. <code>Form_M02</code>)</td></tr>
+<tr><td><code>Attivo</code></td><td><code>True</code></td><td><code>False</code> = non scrive nulla</td></tr>
+<tr><td><code>ScriviAVideo</code></td><td><code>True</code></td><td><code>False</code> = niente <code>Debug.Print</code></td></tr>
+<tr><td><code>UltimoErrore</code></td><td>(sola lettura)</td><td>ultimo errore scritto, con la posizione</td></tr>
+</table>
+<h2>Le pagine della guida</h2>
+<div class="schede">
+<a href="MSys_TB12_Cls01_LOG_HELP_01_METODI.html"><b>Metodi</b><br>scrittura, percorsi dei file e manutenzione dei log</a>
+<a href="MSys_TB12_Cls01_LOG_HELP_02_ESEMPI.html"><b>Esempi</b><br>esempi pronti da copiare in una form o in un modulo</a>
+</div>
+<h2>Chi la usa in questo database</h2>
+<ul>
+<li>form <code>UTILITA_Msys_Frm21_IMPORTA_OGGETTI</code> (<code>ScriviErrore</code>, <code>ScriviLogEvento</code>).</li>
+</ul>
+</main>
+<footer>Guida della classe MSys_TB12_Cls01_LOG - versione 1.1 del 22/11/2026 - generata il 22/11/2026 da MSys_TB12_Cls01_LOG_HELP_00_INDICE.md - <a href="../../INDICE_HELP.html">indice di tutti gli help</a></footer></body></html>

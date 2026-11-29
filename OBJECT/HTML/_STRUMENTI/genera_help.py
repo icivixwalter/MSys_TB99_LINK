@@ -15,6 +15,9 @@ GENERA_HELP  -  trasforma gli help .md in pagine .html (solo libreria standard d
     **grassetto**  *corsivo*  `codice`  [testo](altra_pagina.md)  [[Pulsante]]  [[Pulsante|simula]]
     > [!NOTA] / > [!ATTENZIONE] / > [!OK]   riquadro (le righe seguenti iniziano con >)
     {{SCHEDE}}     schede con tutte le altre pagine (di solito nella pagina 00)
+    ```            blocco di codice (righe tra due ``` copiate cosi' come sono)
+  Indici: INDICE_HELP.html (tutto) e INDICE_<TIPO>.html (es. INDICE_MODULE.html); testo iniziale
+          facoltativo dell'indice di un tipo in OBJECT\\HTML\\<TIPO>\\_INDICE.md
     righe che iniziano con <   html scritto a mano, copiato cosi' com'e'
 
   Indice:  #01# impostazioni  #02# lettura .md  #03# testo in linea  #04# blocchi
@@ -34,7 +37,7 @@ RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))     # ...\O
 STRUMENTI = os.path.join(RADICE, "_STRUMENTI")
 CSS_NOME = "HELP_stile.css"
 TIPI = ["FORM", "QUERY", "REPORT", "MODULE", "TABLE", "MACRO"]
-NOMI_TIPO = {"FORM": "Form", "QUERY": "Query", "REPORT": "Report", "MODULE": "Moduli",
+NOMI_TIPO = {"FORM": "Form", "QUERY": "Query", "REPORT": "Report", "MODULE": "Moduli e classi",
              "TABLE": "Tabelle", "MACRO": "Macro"}
 RE_FILE = re.compile(r"^(?P<ogg>.+)_HELP_(?P<nn>\d{2})_(?P<chiave>[A-Za-z0-9_]+)\.md$")
 OGGI = datetime.date.today().strftime("%d/%m/%Y")
@@ -125,6 +128,15 @@ def blocchi(righe, schede_html=""):
         s = r.strip()
         if not s:
             chiudi_par(); i += 1; continue
+        if s.startswith("```"):
+            chiudi_par()
+            codice = []
+            i += 1
+            while i < len(righe) and not righe[i].strip().startswith("```"):
+                codice.append(righe[i].rstrip()); i += 1
+            i += 1
+            out.append("<pre><code>" + escape("\n".join(codice), quote=False) + "</code></pre>")
+            continue
         if s == "{{SCHEDE}}":
             chiudi_par(); out.append(schede_html); i += 1; continue
         m = re.match(r"^(#{2,4}) +(.*)$", s)
@@ -253,7 +265,7 @@ def genera_indice(oggetti):
         elenco = [o for o in oggetti if o["tipo"] == tipo]
         if not elenco:
             continue
-        corpo.append("<h2>%s</h2>" % NOMI_TIPO[tipo])
+        corpo.append('<h2>%s <a href="INDICE_%s.html" style="font-size:13px">(indice)</a></h2>' % (NOMI_TIPO[tipo], tipo))
         corpo.append('<table><tr><th>Oggetto</th><th>Guida</th><th>Pagine</th></tr>')
         for o in elenco:
             link = "%s/%s/%s" % (tipo, o["oggetto"], o["prima"])
@@ -266,6 +278,32 @@ def genera_indice(oggetti):
                           sottotitolo="cartella OBJECT\\HTML - %d oggetti con help" % len(oggetti), css=CSS_NOME,
                           nav="", corpo="\n".join(corpo), versione="-", oggi=OGGI, indice="INDICE_HELP.html")
     with open(os.path.join(RADICE, "INDICE_HELP.html"), "w", encoding="utf-8", newline="\r\n") as f:
+        f.write(html)
+
+
+def genera_indice_tipo(tipo, elenco):
+    # indice di un solo tipo: OBJECT\HTML\INDICE_<TIPO>.html (+ testo iniziale da <TIPO>\_INDICE.md)
+    corpo = []
+    intro = os.path.join(RADICE, tipo, "_INDICE.md")
+    titolo = "Indice: " + NOMI_TIPO[tipo]
+    if os.path.isfile(intro):
+        meta, testo = leggi_md(intro)
+        titolo = meta.get("titolo", titolo)
+        corpo.append(blocchi(testo.split("\n")))
+    corpo.append('<table><tr><th>Oggetto</th><th>A cosa serve</th><th>Pagine</th></tr>')
+    for o in elenco:
+        pag = ", ".join('<a href="%s/%s/%s">%s</a>' % (tipo, o["oggetto"], p["html"], in_linea(p["menu"])) for p in o["pagine"])
+        corpo.append('<tr><td><a href="%s/%s/%s"><b>%s</b></a></td><td>%s</td><td>%s</td></tr>'
+                     % (tipo, o["oggetto"], o["prima"], o["oggetto"], in_linea(o["descr"]), pag))
+    corpo.append("</table>")
+    progetto = os.path.basename(os.path.dirname(os.path.dirname(RADICE)))
+    nav = '<a href="INDICE_HELP.html">Tutti gli help</a>' + "".join(
+        '<a href="INDICE_%s.html"%s>%s</a>' % (t, ' class="qui"' if t == tipo else "", NOMI_TIPO[t]) for t in TIPI
+        if os.path.isfile(os.path.join(RADICE, "INDICE_%s.html" % t)) or t == tipo)
+    html = MODELLO.format(md="(indice " + tipo + ")", titolo=escape(titolo), guida="Help del progetto " + progetto,
+                          sottotitolo="%s - %d oggetti con help" % (NOMI_TIPO[tipo], len(elenco)), css=CSS_NOME,
+                          nav=nav, corpo="\n".join(corpo), versione="-", oggi=OGGI, indice="INDICE_HELP.html")
+    with open(os.path.join(RADICE, "INDICE_%s.html" % tipo), "w", encoding="utf-8", newline="\r\n") as f:
         f.write(html)
 
 
@@ -285,6 +323,10 @@ def main():
                 o = genera_oggetto(tipo, cartella)
                 if o:
                     oggetti.append(o)
+    for tipo in TIPI:
+        elenco = [o for o in oggetti if o["tipo"] == tipo]
+        if elenco:
+            genera_indice_tipo(tipo, elenco)
     genera_indice(oggetti)
     print("Fatto: %d oggetti, indice in %s" % (len(oggetti), os.path.join(RADICE, "INDICE_HELP.html")))
 

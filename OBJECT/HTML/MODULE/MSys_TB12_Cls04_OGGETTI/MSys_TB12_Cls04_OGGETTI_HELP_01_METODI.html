@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PAGINA GENERATA da MSys_TB12_Cls04_OGGETTI_HELP_01_METODI.md con OBJECT\HTML\GENERA_HELP_HTML.bat: modificare il file .md, non questo -->
+<title>Classe OGGETTI - i metodi - Guida della classe MSys_TB12_Cls04_OGGETTI</title><link rel="stylesheet" href="HELP_stile.css"></head>
+<body><header><h1>Guida della classe MSys_TB12_Cls04_OGGETTI</h1><p>Modulo di classe <b>MSys_TB12_Cls04_OGGETTI</b> - mini-progetto TB12 - <a href="../../INDICE_MODULE.html" style="color:#fff">tutte le classi</a></p></header>
+<nav><a href="MSys_TB12_Cls04_OGGETTI_HELP_00_INDICE.html">Indice</a><a href="MSys_TB12_Cls04_OGGETTI_HELP_01_METODI.html" class="qui">Metodi</a><a href="MSys_TB12_Cls04_OGGETTI_HELP_02_ESEMPI.html">Esempi</a></nav>
+<main>
+<h1 class="pagina">Classe OGGETTI - i metodi</h1>
+<p>Il parametro <code>percorsoDb</code> vuoto vuol dire <b>database corrente</b>.</p>
+<h2>Elenco ed esistenza  (#03#, #04#)</h2>
+<table><tr><th>Metodo</th><th>Cosa fa</th></tr>
+<tr><td><code>ElencoOggetti([tipo = "TUTTI"], [filtroNome = "*"], [percorsoDb], [escludiSistema = True])</code></td><td><code>Collection</code> di testi <code>TIPO</code> + barra verticale + <code>NOME</code></td></tr>
+<tr><td><code>ContaOggetti([tipo], [filtroNome], [percorsoDb])</code></td><td>quanti oggetti corrispondono</td></tr>
+<tr><td><code>OggettoEsiste(nome, tipo, [percorsoDb])</code></td><td><code>True</code> se esiste (confronto esatto: <code>#</code>, <code>?</code>, <code>[</code> nel nome non fanno da filtro)</td></tr>
+</table>
+<h2>Importazione ed esportazione  (#05#)</h2>
+<table><tr><th>Metodo</th><th>Cosa fa</th></tr>
+<tr><td><code>ImportaOggetto(sorgente, tipo, nome, [nomeDestinazione], [sovrascrivi = False])</code></td><td>copia un oggetto da un altro database nel database corrente</td></tr>
+<tr><td><code>EsportaOggetto(destinazione, tipo, nome, [nomeDestinazione])</code></td><td>copia un oggetto del database corrente in un altro database (che non deve essere aperto in modo esclusivo)</td></tr>
+<tr><td><code>AccodaOggetti(sorgente, [tipo], [filtroNome], [sovrascrivi])</code></td><td>importa tutti gli oggetti che corrispondono a tipo e filtro; restituisce quanti</td></tr>
+</table>
+<div class="box attenzione"><p>Le <b>tabelle</b> importate con <code>ImportaOggetto</code> diventano tabelle vere (copie). Per usare i dati di un
+altro database senza copiarli si <b>collegano</b> con la classe DATABASE (<code>CollegaTabella</code>).</p></div>
+<h2>Inventario  (#06#)</h2>
+<table><tr><th>Metodo</th><th>Cosa fa</th></tr>
+<tr><td><code>AccodaElencoInTabella(codiceProgetto, [percorsoDb], [tipo], [filtroNome])</code></td><td>scrive gli oggetti in <code>TabellaElenco</code> per il progetto, senza doppioni; restituisce quanti ne ha aggiunti</td></tr>
+<tr><td><code>AccodaTuttiGliOggetti(codiceProgetto, [mostraReport = True])</code></td><td>compatibile con la vecchia classe: tabelle, query e form del database corrente</td></tr>
+</table>
+<h2>Conversioni  (#07#)</h2>
+<table><tr><th>Metodo</th><th>Cosa fa</th></tr>
+<tr><td><code>TipoAccess(tipo)</code></td><td>costante di Access: TABLE 0, QUERY 1, FORMS 2, REPORTS 3, MACRO 4, MODULI 5; <code>-1</code> se sconosciuto</td></tr>
+<tr><td><code>TipoValido(tipo)</code></td><td><code>True</code> se il testo e' un tipo riconosciuto</td></tr>
+</table>
+</main>
+<footer>Guida della classe MSys_TB12_Cls04_OGGETTI - versione 1.0 del 22/11/2026 - generata il 22/11/2026 da MSys_TB12_Cls04_OGGETTI_HELP_01_METODI.md - <a href="../../INDICE_HELP.html">indice di tutti gli help</a></footer></body></html>

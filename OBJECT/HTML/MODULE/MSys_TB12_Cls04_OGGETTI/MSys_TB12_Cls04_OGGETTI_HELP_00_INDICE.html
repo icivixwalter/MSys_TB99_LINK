@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PAGINA GENERATA da MSys_TB12_Cls04_OGGETTI_HELP_00_INDICE.md con OBJECT\HTML\GENERA_HELP_HTML.bat: modificare il file .md, non questo -->
+<title>Classe OGGETTI - cosa fa - Guida della classe MSys_TB12_Cls04_OGGETTI</title><link rel="stylesheet" href="HELP_stile.css"></head>
+<body><header><h1>Guida della classe MSys_TB12_Cls04_OGGETTI</h1><p>Modulo di classe <b>MSys_TB12_Cls04_OGGETTI</b> - mini-progetto TB12 - <a href="../../INDICE_MODULE.html" style="color:#fff">tutte le classi</a></p></header>
+<nav><a href="MSys_TB12_Cls04_OGGETTI_HELP_00_INDICE.html" class="qui">Indice</a><a href="MSys_TB12_Cls04_OGGETTI_HELP_01_METODI.html">Metodi</a><a href="MSys_TB12_Cls04_OGGETTI_HELP_02_ESEMPI.html">Esempi</a></nav>
+<main>
+<h1 class="pagina">Classe OGGETTI - cosa fa</h1>
+<div class="box"><p><b>A cosa serve.</b> Lavora sugli <b>oggetti di Access</b> (tabelle, query, form, report, macro, moduli) del database
+corrente o di un database esterno: li <b>elenca</b>, controlla se <b>esistono</b>, li <b>importa</b> ed <b>esporta</b> uno per uno
+o a gruppi (filtro sul nome) e scrive l'elenco in una <b>tabella di inventario</b> senza doppioni.
+Sostituisce <code>Msys_TB12_FILES_CLASSE_clsDBInspector</code> e <code>CLASSE_CLASSE_clsDBInspector</code>.</p></div>
+<h2>I tipi di oggetto</h2>
+<p>Si indicano con un testo, come nella tabella <code>MSys_DF02_TIPO_OGGETTO</code>:</p>
+<table><tr><th>Tipo</th><th>Oggetto Access</th></tr>
+<tr><td><code>TABLE</code></td><td>tabelle</td></tr>
+<tr><td><code>QUERY</code></td><td>query</td></tr>
+<tr><td><code>FORMS</code></td><td>maschere</td></tr>
+<tr><td><code>REPORTS</code></td><td>report</td></tr>
+<tr><td><code>MACRO</code></td><td>macro</td></tr>
+<tr><td><code>MODULI</code></td><td>moduli (anche di classe)</td></tr>
+<tr><td><code>TUTTI</code></td><td>tutti i tipi insieme (dove ha senso)</td></tr>
+</table>
+<h2>Proprieta'</h2>
+<table><tr><th>Proprieta'</th><th>Valore predefinito</th><th>Significato</th></tr>
+<tr><td><code>TabellaElenco</code></td><td><code>Msys_TB03_ELENCO_ObjProgetti</code></td><td>tabella di inventario (locale o collegata)</td></tr>
+<tr><td><code>CampoProgetto</code></td><td><code>COD_PROGETTO_s</code></td><td>campo del codice progetto</td></tr>
+<tr><td><code>CampoTipo</code></td><td><code>TIPOGGETTO_s</code></td><td>campo del tipo</td></tr>
+<tr><td><code>CampoNome</code></td><td><code>NOMEOGGETTO_s</code></td><td>campo del nome</td></tr>
+<tr><td><code>CampoData</code></td><td><code>DATAINS_d</code></td><td>campo della data di inserimento</td></tr>
+<tr><td><code>CartellaLog</code>, <code>LogAttivo</code>, <code>LogDettagliato</code>, <code>UltimoErrore</code></td><td></td><td>log <code>MSys_TB12_Cls04_OGGETTI_AAAA_MM_GG.txt</code> ed ultimo errore</td></tr>
+</table>
+<h2>Le pagine della guida</h2>
+<div class="schede">
+<a href="MSys_TB12_Cls04_OGGETTI_HELP_01_METODI.html"><b>Metodi</b><br>elenco, esistenza, importazione ed esportazione, inventario, conversioni</a>
+<a href="MSys_TB12_Cls04_OGGETTI_HELP_02_ESEMPI.html"><b>Esempi</b><br>esempi pronti da copiare</a>
+</div>
+<h2>Chi la usa in questo database</h2>
+<ul>
+<li>form <code>UTILITA_Msys_Frm21_IMPORTA_OGGETTI</code> (importazione degli oggetti di un mini-progetto).</li>
+</ul>
+<h2>Dipendenze</h2>
+<p>Riferimento <b>DAO</b>. Nessuna classe.</p>
+</main>
+<footer>Guida della classe MSys_TB12_Cls04_OGGETTI - versione 1.0 del 22/11/2026 - generata il 22/11/2026 da MSys_TB12_Cls04_OGGETTI_HELP_00_INDICE.md - <a href="../../INDICE_HELP.html">indice di tutti gli help</a></footer></body></html>
