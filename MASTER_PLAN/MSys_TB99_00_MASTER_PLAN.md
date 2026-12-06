@@ -294,6 +294,13 @@ Chiudere i front-end, farne una copia, lanciare `VERIFICA_LINK_FRONTEND_pf` e po
 | Mini-progetto | Tabella | Database | Cartella (in `PROGETTI_MDB\MSYS\`) | Oggetti | Destinazioni dei suoi oggetti | Verifica |
 | --- | --- | --- | --- | --- | --- | --- |
 | `MSYS_ATTIVA_GEST` | `MSys_TAB40_}----------------------------------------@FORM_MASTER` | `MSYS_ATTIVA_GEST_OGGETTI.mdb` | `MSYS_ATTIVA_GEST\MDB\` | 0 | 0 | OK |
+
+**Livello superiore (top down)**: [Master plan generale MSYS](../../MSys_AA_PROJECT_E_MASTER_PLAN/MASTER_PLAN/MSYS_00_MASTER_PLAN.html) - regole valide per tutti i microprogetti · [Struttura delle cartelle e collegamenti](../../MSys_AA_PROJECT_E_MASTER_PLAN/MASTER_PLAN/MSYS_05_STRUTTURA_E_COLLEGAMENTI.html) · [Aggiornamenti](../../MSys_AA_PROJECT_E_MASTER_PLAN/MASTER_PLAN/MSYS_00_MASTER_PLAN.html#12-aggiornamenti-per-anno-e-data)
+
+**Promemoria R6 - Documentazione e navigazione**: il master plan generale da' la vista dall'alto e la macro struttura, questo master plan il dettaglio e la micro struttura del microprogetto (menu MSYS a sinistra > microprogetto > Struttura della cartella); ogni spiegazione sta in un solo posto, altrove solo il link. [Istruzioni e spiegazione](../../MSys_AA_PROJECT_E_MASTER_PLAN/MASTER_PLAN/MSYS_00_MASTER_PLAN.html#r6-documentazione-di-ogni-microprogetto)
+
+**Promemoria R8 - Servizi tra microprogetti**: per usare dati, classi o form di un altro microprogetto non si copia niente: dati collegati, classi TB12, oppure si apre il proprietario come programma separato con un parametro (es. navigare con TB99 dentro DF13); guida per il cliente e per il proprietario e catalogo dei servizi. [Istruzioni e spiegazione](../../MSys_AA_PROJECT_E_MASTER_PLAN/MASTER_PLAN/MSYS_00_MASTER_PLAN.html#01d-servizi-tra-microprogetti-come-si-offrono-e-come-si-usano)
+
 | `MSYS_ATTIVA_GEST` | `MSys_TAB40_FORM_MASTER` | `MSYS_ATTIVA_GEST_OGGETTI.mdb` | `MSYS_ATTIVA_GEST\MDB\` | 0 | 0 | OK |
 | `MSYS_ATTIVA_GEST` | `MSys_TAB40_FORM_MASTER_TMP` | `MSYS_ATTIVA_GEST_OGGETTI.mdb` | `MSYS_ATTIVA_GEST\MDB\` | 0 | 0 | OK |
 | `MSys_DF01` | `MSys_DF01_}----------------------------------------------------@` | `MSys_DF01.mdb` | `MSys_DF01\MDB\` | 0 | 0 | OK |
@@ -347,3 +354,9 @@ Chiudere i front-end, farne una copia, lanciare `VERIFICA_LINK_FRONTEND_pf` e po
 | `MSys_TB40N` | `MSys_TB40_Tb01_PROGETTI_TMP` | `MSys_TB40.mdb` | `MSys_TB40\MDB\` | 0 | 0 | OK |
 | `MSys_TB40N` | `MSys_TB40_Tb02_PAGINE` | `MSys_TB40.mdb` | `MSys_TB40\MDB\` | 0 | 0 | OK |
 | `MSys_TB40N` | `MSys_TB40_Tb02_PAGINE_TMP` | `MSys_TB40.mdb` | `MSys_TB40\MDB\` | 0 | 0 | OK |
+
+## Servizio offerto agli altri microprogetti (R8)
+
+TB99 offre la **navigazione di un microprogetto**: un altro microprogetto (es. DF13) apre TB99 come programma separato e gli passa il percorso del proprio database; TB99 lo apre **in sola lettura** e mostra con `Msys_TB99_LINK_FrmM02_GE_LINK` tabelle, query, form, moduli e collegamenti. La form **non si esporta** negli altri microprogetti.
+
+Come funziona, regole e codice del pulsante: [R8 nel master plan generale](../../MSys_AA_PROJECT_E_MASTER_PLAN/MASTER_PLAN/MSYS_00_MASTER_PLAN.html#r8-servizi-tra-microprogetti). Stato: **da realizzare** (lettura di `Command()` all'avvio e navigazione su un database esterno).

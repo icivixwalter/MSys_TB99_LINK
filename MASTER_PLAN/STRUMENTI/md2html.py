@@ -119,7 +119,7 @@ def pagina(titolo, corpo, menu, attuale):
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             '<title>%s</title>\n<style>%s</style>\n</head>\n<body>\n<div class="wrap">\n<nav>%s</nav>\n%s\n'
             '<footer>Pagina generata da STRUMENTI\\md2html.py a partire dal file .md con lo stesso nome: per modificarla cambia il .md e lancia GENERA_HTML.bat.</footer>\n'
-            '</div>\n</body>\n</html>\n') % (html.escape(titolo), CSS, voci, corpo)
+            '</div>\n<script src="../../MSys_AA_PROJECT_E_MASTER_PLAN/MASTER_PLAN/MSYS_MENU.js"></script>\n</body>\n</html>\n') % (html.escape(titolo), CSS, voci, corpo)
 
 # --- #05# CICLO ------------------------------------------------------------------------------------
 def main():
