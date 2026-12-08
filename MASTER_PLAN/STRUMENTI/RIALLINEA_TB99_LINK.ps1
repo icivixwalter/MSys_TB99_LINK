@@ -14,7 +14,7 @@
 $ErrorActionPreference = 'Stop'
 
 # #01# impostazioni
-$MDB    = 'C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\MSYS\MSys_TB99_LINK\MDB\MSys_TB99_LINK.mdb'
+$MDB    = 'C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\MSYS\03_ARCHIVI_TB\MSys_TB99_LINK\MDB\MSys_TB99_LINK.mdb'
 $RADICE = 'C:\CASA\LINGUAGGI\ACCESS\PROGETTI_MDB\MSYS\'
 $e  = New-Object -ComObject DAO.DBEngine.120
 $db = $e.OpenDatabase($MDB)
