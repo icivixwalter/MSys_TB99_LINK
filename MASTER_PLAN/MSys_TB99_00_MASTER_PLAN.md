@@ -1,5 +1,11 @@
 # MSys_TB99 – Master Plan dei collegamenti
 
+**Livello superiore (top down)**: [Master plan generale MSYS](../../../00_PROGETTO_MASTER_PLAN/MSys_DEF_MSYS_PROJECT/MASTER_PLAN/MSYS_00_MASTER_PLAN.html) - regole valide per tutti i microprogetti · [Struttura delle cartelle e collegamenti](../../../00_PROGETTO_MASTER_PLAN/MSys_DEF_MSYS_PROJECT/MASTER_PLAN/MSYS_05_STRUTTURA_E_COLLEGAMENTI.html) · [Aggiornamenti](../../../00_PROGETTO_MASTER_PLAN/MSys_DEF_MSYS_PROJECT/MASTER_PLAN/MSYS_00_MASTER_PLAN.html#12-aggiornamenti-per-anno-e-data)
+
+**Promemoria R6 - Documentazione e navigazione**: il master plan generale da' la vista dall'alto e la macro struttura, questo master plan il dettaglio e la micro struttura del microprogetto (menu MSYS a sinistra > microprogetto > Struttura della cartella); ogni spiegazione sta in un solo posto, altrove solo il link. [Istruzioni e spiegazione](../../../00_PROGETTO_MASTER_PLAN/MSys_DEF_MSYS_PROJECT/MASTER_PLAN/MSYS_00_MASTER_PLAN.html#r6-documentazione-di-ogni-microprogetto)
+
+**Promemoria R8 - Servizi tra microprogetti**: per usare dati, classi o form di un altro microprogetto non si copia niente: dati collegati, classi TB12, oppure si apre il proprietario come programma separato con un parametro (es. navigare con TB99 dentro DF13); guida per il cliente e per il proprietario e catalogo dei servizi. [Istruzioni e spiegazione](../../../00_PROGETTO_MASTER_PLAN/MSys_DEF_MSYS_PROJECT/MASTER_PLAN/MSYS_00_MASTER_PLAN.html#01d-servizi-tra-microprogetti-come-si-offrono-e-come-si-usano)
+
 Mini-progetto **TB99_LINK** del super-progetto MSys. Il database `MDB\MSys_TB99_LINK.mdb` (codice progetto `MSys_TB99_LINK`, codice `@SHADOW_SYSTEM_CATALOG`) **concentra tutte le tabelle collegate del progetto**.
 
 Per ogni tabella collegata sa tre cose:
@@ -295,11 +301,8 @@ Chiudere i front-end, farne una copia, lanciare `VERIFICA_LINK_FRONTEND_pf` e po
 | --- | --- | --- | --- | --- | --- | --- |
 | `MSYS_ATTIVA_GEST` | `MSys_TAB40_}----------------------------------------@FORM_MASTER` | `MSYS_ATTIVA_GEST_OGGETTI.mdb` | `MSYS_ATTIVA_GEST\MDB\` | 0 | 0 | OK |
 
-**Livello superiore (top down)**: [Master plan generale MSYS](../../../00_PROGETTO_MASTER_PLAN/MSys_DEF_MSYS_PROJECT/MASTER_PLAN/MSYS_00_MASTER_PLAN.html) - regole valide per tutti i microprogetti · [Struttura delle cartelle e collegamenti](../../../00_PROGETTO_MASTER_PLAN/MSys_DEF_MSYS_PROJECT/MASTER_PLAN/MSYS_05_STRUTTURA_E_COLLEGAMENTI.html) · [Aggiornamenti](../../../00_PROGETTO_MASTER_PLAN/MSys_DEF_MSYS_PROJECT/MASTER_PLAN/MSYS_00_MASTER_PLAN.html#12-aggiornamenti-per-anno-e-data)
 
-**Promemoria R6 - Documentazione e navigazione**: il master plan generale da' la vista dall'alto e la macro struttura, questo master plan il dettaglio e la micro struttura del microprogetto (menu MSYS a sinistra > microprogetto > Struttura della cartella); ogni spiegazione sta in un solo posto, altrove solo il link. [Istruzioni e spiegazione](../../../00_PROGETTO_MASTER_PLAN/MSys_DEF_MSYS_PROJECT/MASTER_PLAN/MSYS_00_MASTER_PLAN.html#r6-documentazione-di-ogni-microprogetto)
 
-**Promemoria R8 - Servizi tra microprogetti**: per usare dati, classi o form di un altro microprogetto non si copia niente: dati collegati, classi TB12, oppure si apre il proprietario come programma separato con un parametro (es. navigare con TB99 dentro DF13); guida per il cliente e per il proprietario e catalogo dei servizi. [Istruzioni e spiegazione](../../../00_PROGETTO_MASTER_PLAN/MSys_DEF_MSYS_PROJECT/MASTER_PLAN/MSYS_00_MASTER_PLAN.html#01d-servizi-tra-microprogetti-come-si-offrono-e-come-si-usano)
 
 | `MSYS_ATTIVA_GEST` | `MSys_TAB40_FORM_MASTER` | `MSYS_ATTIVA_GEST_OGGETTI.mdb` | `MSYS_ATTIVA_GEST\MDB\` | 0 | 0 | OK |
 | `MSYS_ATTIVA_GEST` | `MSys_TAB40_FORM_MASTER_TMP` | `MSYS_ATTIVA_GEST_OGGETTI.mdb` | `MSYS_ATTIVA_GEST\MDB\` | 0 | 0 | OK |
