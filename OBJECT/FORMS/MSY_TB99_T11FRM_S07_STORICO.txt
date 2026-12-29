@@ -1,0 +1,232 @@
+Version =19
+VersionRequired =19
+Checksum =-234827621
+Begin Form
+    AllowDeletions = NotDefault
+    DividingLines = NotDefault
+    AllowAdditions = NotDefault
+    AllowEdits = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =2
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =6994
+    DatasheetFontHeight =11
+    ItemSuffix =10
+    Top =480
+    Right =8784
+    Bottom =8484
+    DatasheetGridlinesColor =15062992
+    RecSrcDt = Begin
+        0xac418570b8a5e640
+    End
+    GUID = Begin
+        0x5c02237d501c4c45a2e0859da2a16001
+    End
+    NameMap = Begin
+        0x0acc0e5500000000d7676e764d103e48acce765188c4eb4b000000002f9052dc ,
+        0xb7a5e64000000000000000004d007300790073005f0054004200390039005f00 ,
+        0x540062006c00310035005f00530054004f005200490043004f00000000000000 ,
+        0x4c02b27ae94af749884ed694fec6ca3507000000d7676e764d103e48acce7651 ,
+        0x88c4eb4b490044005f00530054004f005200490043004f000000000000006bd8 ,
+        0xdfa62f3eaa45a2ce8a83070f276b07000000d7676e764d103e48acce765188c4 ,
+        0xeb4b44004100540041005f004f00520041005f0064000000000000006e050fc7 ,
+        0x7b710b4f85c913772912f6fe07000000d7676e764d103e48acce765188c4eb4b ,
+        0x4f0050004500520041005a0049004f004e0045005f0073000000000000001ad1 ,
+        0xffa80b1d564ba861497ffcf46f9a07000000d7676e764d103e48acce765188c4 ,
+        0xeb4b440041005400410042004100530045005f0073000000000000000b9baca4 ,
+        0x03f3b54094daac1b0f0d05ee07000000d7676e764d103e48acce765188c4eb4b ,
+        0x45005300490054004f005f006d000000000000003637903093c8dc4b976509b1 ,
+        0x6cdb4a1a07000000d7676e764d103e48acce765188c4eb4b4200410043004b00 ,
+        0x550050005f007300000000000000000000000000000000000000000000000c00 ,
+        0x0000050000000000000000000000000000000000
+    End
+    RecordSource ="SELECT * FROM Msys_TB99_Tbl15_STORICO ORDER BY ID_STORICO DESC; "
+    DatasheetFontName ="Calibri"
+    NoSaveCTIWhenDisabled =1
+    Begin
+        Begin Label
+            BackStyle =0
+            TextFontFamily =0
+            FontSize =11
+            BorderColor =16777215
+            ForeColor =13598509
+            FontName ="Aptos"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            TextFontFamily =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontSize =11
+            BorderColor =13750737
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin Section
+            Height =5952
+            Name ="Corpo"
+            GUID = Begin
+                0x15d473d4df720447b19800a03f4302e7
+            End
+            Begin
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2500
+                    Top =100
+                    Width =4000
+                    Height =300
+                    ColumnWidth =1800
+                    Name ="DATA_ORA_d"
+                    ControlSource ="DATA_ORA_d"
+                    OnDblClick ="=NAVHLP_Cella(\"subStorico\",\"DATA_ORA_d\")"
+                    OnGotFocus ="=NAVHLP_Campo(\"subStorico\",\"DATA_ORA_d\")"
+                    GUID = Begin
+                        0xd6a300c0e5429547a008057bdba3efe4
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =100
+                            Top =100
+                            Width =2300
+                            Height =300
+                            Name ="Etichetta1"
+                            Caption ="Data e ora"
+                            GUID = Begin
+                                0x737b5701cd1f184ea2bc20c001a52c27
+                            End
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2500
+                    Top =500
+                    Width =4000
+                    Height =300
+                    ColumnWidth =1700
+                    TabIndex =1
+                    Name ="OPERAZIONE_s"
+                    ControlSource ="OPERAZIONE_s"
+                    OnDblClick ="=NAVHLP_Cella(\"subStorico\",\"OPERAZIONE_s\")"
+                    OnGotFocus ="=NAVHLP_Campo(\"subStorico\",\"OPERAZIONE_s\")"
+                    GUID = Begin
+                        0x496d7781233dc14687d31fca982ec78c
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =100
+                            Top =500
+                            Width =2300
+                            Height =300
+                            Name ="Etichetta3"
+                            Caption ="Operazione"
+                            GUID = Begin
+                                0x60d90c6ebc890544a0f9c09c7ba8473f
+                            End
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2500
+                    Top =900
+                    Width =4000
+                    Height =300
+                    ColumnWidth =5000
+                    TabIndex =2
+                    Name ="DATABASE_s"
+                    ControlSource ="DATABASE_s"
+                    OnDblClick ="=NAVHLP_Cella(\"subStorico\",\"DATABASE_s\")"
+                    OnGotFocus ="=NAVHLP_Campo(\"subStorico\",\"DATABASE_s\")"
+                    GUID = Begin
+                        0xba0a94f19e419f4db47b029fdd742ac5
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =100
+                            Top =900
+                            Width =2300
+                            Height =300
+                            Name ="Etichetta5"
+                            Caption ="Database"
+                            GUID = Begin
+                                0x3ccefc6d1f01d74190caea7529a4aa29
+                            End
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2500
+                    Top =1300
+                    Width =4000
+                    Height =300
+                    ColumnWidth =5500
+                    TabIndex =3
+                    Name ="ESITO_m"
+                    ControlSource ="ESITO_m"
+                    OnDblClick ="=NAVHLP_Cella(\"subStorico\",\"ESITO_m\")"
+                    OnGotFocus ="=NAVHLP_Campo(\"subStorico\",\"ESITO_m\")"
+                    GUID = Begin
+                        0x2bc03a15c2767747906e2a5f7884cbfe
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =100
+                            Top =1300
+                            Width =2300
+                            Height =300
+                            Name ="Etichetta7"
+                            Caption ="Esito"
+                            GUID = Begin
+                                0x078731cf312ce245b173a8126caa4e28
+                            End
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2500
+                    Top =1700
+                    Width =4000
+                    Height =300
+                    ColumnWidth =5500
+                    TabIndex =4
+                    Name ="BACKUP_s"
+                    ControlSource ="BACKUP_s"
+                    OnDblClick ="=NAVHLP_Cella(\"subStorico\",\"BACKUP_s\")"
+                    OnGotFocus ="=NAVHLP_Campo(\"subStorico\",\"BACKUP_s\")"
+                    GUID = Begin
+                        0xdd0c902ad00365418f4f36a83b663393
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =100
+                            Top =1700
+                            Width =2300
+                            Height =300
+                            Name ="Etichetta9"
+                            Caption ="Backup"
+                            GUID = Begin
+                                0xf49cff8de5d14a4f8acdd1ebb3de8217
+                            End
+                        End
+                    End
+                End
+            End
+        End
+    End
+End

@@ -250,6 +250,78 @@ Esempio: portare i menu nel progetto master `MSYS_ATTIVA_GEST_OGGETTI.mdb`.
 - **Prova:** all'apertura, la 1 è su `MSys_DF01_COMANDI` (6 oggetti); la 2 mostra `Msys_DF01_Frm01_M01_GE_COMANDI` (`ID_OBJ` 1133); la 3 mostra `MSYS_ATTIVA_GEST_OGGETTI.mdb`.
 - **Backup:** `MDB\BACKUP_CLAUDE_2026_11_15_22_51_39_MASCHERA_TAB\` e `MDB\BACKUP_CLAUDE_2026_11_15_23_00_18_MASCHERA_PAG2\`, `MDB\BACKUP_CLAUDE_2026_11_15_23_05_02_MASCHERA_LINGUETTE\`, `MDB\BACKUP_CLAUDE_2026_11_15_23_24_06_RIDUZIONE_80\`.
 
+### 5.2 Navigatore del progetto (25/12/2026)
+
+Prima linguetta **PROGETTO** di `Msys_TB99_LINK_FrmM02_GE_LINK` (pagina `Pg_04`, spostata al primo posto). Seguono COLLEGAMENTI (`Pg_01`) e NAVIGA MICROPROGETTO (`Pg_03`). Il codice della maschera riconosce le pagine dal nome, non dal numero.
+
+| Oggetto | Cosa fa |
+| --- | --- |
+| `MSY_TB99_T11MDL_G01_ALBERO` | motore: cartella master, esplorazione, sistemazione, catalogo, ripristino |
+| `MSY_TB99_T11FRM_M02_ESPLORA`, `MSY_TB99_T11MDL_G03_ESPLORA` | finestra del pulsante `Esplora l'albero`: albero di cartelle e file, avanzamento in 5 passi, stato di ogni database, `Interrompi` |
+| `Msys_TB99_Tbl23_ESPLORA` | tabella di lavoro della finestra: si riscrive ogni volta |
+| `MSY_TB99_T11FRM_M03_HELP`, `MSY_TB99_T11MDL_G04_HELP` | punto `?`: spiega il campo e il valore scelti nelle griglie, con esempio e dati della riga (26/12/2026) |
+| `Msys_TB99_Tbl24_HELP` | testi del punto `?`: si scrivono in `STRUMENTI\TB99_HELP.txt`, mai nella tabella |
+| `MSY_TB99_T11MDL_G02_FORM_ALBERO` | comandi della maschera, con conferme |
+| `MSY_TB99_T11FRM_M01_ALBERO` e `S00`–`S12` | maschera e sottomaschere: Albero, Microprogetti, Proprietari, Clienti, Oggetti di servizio, Storico, Guida |
+| `Msys_TB99_Tbl10_PROGETTI` | cartella master (relativa per MSYS: `..\..\..`) e nomi da escludere |
+| `Msys_TB99_Tbl11_DATABASE` – `Tbl14_CLIENTI` | risultato dell'ultima esplorazione: si riscrive ogni volta |
+| `Msys_TB99_Tbl15_STORICO`, `Tbl16_FUNZIONI`, `Tbl17_GUIDA` | storico delle operazioni, voci del navigatore, testi della guida |
+
+Regole:
+- **Prima navigazione:** dalla cartella master scende in tutte le sottocartelle e trova i proprietari delle tabelle e i loro oggetti. **Seconda navigazione:** controlla ogni database e trova i clienti.
+- L'esplorazione legge i database senza modificarli. Le cartelle di backup e le copie sono escluse.
+- `Sistema` ricrea i collegamenti rotti dopo un backup in `BACKUP_TB99_<data>\` accanto al database.
+- I collegamenti e le query che mancano sono **proposte**: si creano solo se attivate. Un oggetto già presente non viene mai sovrascritto.
+- Maschere, report, macro e moduli sono solo elencati: il trasferimento resta a TB30 (R3).
+- **Punto `?`** (26/12/2026): clic su una casella e `? Spiega il campo`, oppure doppio clic. Un valore o una colonna nuovi vanno descritti in `TB99_HELP.txt`; l'installazione si ferma se a una colonna manca la spiegazione.
+- **Linguette** (26/12/2026): numerate, carattere 14 grassetto, blu scuro quella attiva. Sono etichette (`linPagina0`-`6`, `linTB990`-`2`): in un `.mdb` le linguette di Access non si possono colorare.
+- Per ora il navigatore riguarda solo MSYS. Per gli altri progetti si cambierà la cartella master, senza copiare TB99 (R8).
+- **Backup:** `MDB\BACKUP_CLAUDE_2026_12_25_17_55_04_NAVIGATORE_PROGETTO\`.
+### 5.3 Pagina Microprogetti (25/12/2026)
+```
+TB12 (microprogetto)
+ ├─ Tabelle fisiche: nome + percorso completo
+ ├─ Servizi: query, form, report, macro, moduli TB12
+ └─ Clienti: database con tabelle TB12 collegate
+             └─ servizi TB12 che hanno già / che mancano
+```
+
+```
+┌ Microprogetti ┐ ┌ Tabelle fisiche di TB12 ───────────────┐
+│ DF01          │ │ nome · database · percorso completo    │
+│ DF02          │ ├ Servizi di TB12 ───────────────────────┤
+│ ...           │ │ query · form · report · macro · moduli │
+│ TB12  ◄       │ ├ Clienti di TB12 ─┬ Servizi nel cliente ┤
+│ TB30          │ │ uso · link       │ presenti · mancanti │
+│ (senza)       │ └──────────────────┴─────────────────────┘
+└───────────────┘
+```
+
+Regola generale: [2.7 Codice identificativo](../../../00_PROGETTO_MASTER_PLAN/MSys_DEF_MSYS_PROJECT/MASTER_PLAN/MSYS_00_CLAUDE_REGOLE.html#2-7-codice-identificativo-tabelle-servizi-e-clienti).
+
+| Oggetto | Contenuto |
+| --- | --- |
+| `Msys_TB99_Tbl18_MICROPROGETTI` | codice, stato, proprietario, numero di tabelle, servizi e clienti |
+| `Msys_TB99_Tbl19_TABELLE` | tabelle fisiche con database e percorso completo |
+| `Msys_TB99_Tbl20_SCELTE` | codici e proprietari scelti a mano. **Non si riscrive** |
+| `Msys_TB99_Tbl21_CLIENTI_COD` | clienti di ogni codice: gestore, master, cliente o solo copie |
+| `Msys_TB99_Tbl22_SERVIZI_CLIENTE` | servizi presenti e mancanti in ogni cliente |
+| `MSY_TB99_T11FRM_S08`–`S12` | sottomaschere della pagina |
+
+| Stato | Significato | Che cosa fare |
+| --- | --- | --- |
+| A posto | un solo proprietario, collegamenti funzionanti | niente |
+| Da sistemare | un cliente ha collegamenti rotti | pagina Albero, `Sistema il selezionato` |
+| Da scegliere | tabelle con lo stesso codice in due database | seleziona la tabella, `Questo database è il proprietario` |
+| Link esterni | un cliente usa una tabella fuori dalla cartella master | da valutare a mano |
+| Senza tabelle | ci sono solo oggetti con quel codice | da valutare a mano |
+| Senza codice | tabelle senza codice nel nome | `Assegna il codice...` |
+
+- **Come si legge il codice:** nel nome, dopo uno dei prefissi di `PREFISSI_s` in `Msys_TB99_Tbl10_PROGETTI` (`MSYS;MSSYS;MSY`). Per un altro progetto si cambiano i prefissi.
+- **Righe ignorate:** separatori (`-----`, `=====`, `@@@@@`) e tabelle di errore o log create da Access.
+- **Servizi mancanti:** `MANCA` si può attivare; `CON_TB30` si trasferisce con TB30; `DA_DECIDERE` ha più versioni; `NON_INVIABILE` usa una tabella senza proprietario.
+- **Proposte attivate:** restano attive anche dopo una nuova esplorazione.
+- **Backup:** `MDB\BACKUP_CLAUDE_2026_12_25_18_20_13_MICROPROGETTI\`.
 ## 6. Strumenti (MASTER_PLAN\STRUMENTI\)
 
 | File | Cosa fa |
@@ -258,6 +330,8 @@ Esempio: portare i menu nel progetto master `MSYS_ATTIVA_GEST_OGGETTI.mdb`.
 | `RICOSTRUISCI_TB99_OGGETTI_1_ESPORTA.ps1` | esporta in testo query, maschere, report, macro e moduli di tutti i database di `MSYS\`, lavorando su copie |
 | `RICOSTRUISCI_TB99_OGGETTI_2_ANALIZZA.py` | trova quali tabelle del catalogo usa ogni oggetto, direttamente o attraverso query e sottomaschere, e **tiene solo gli oggetti che stanno nel database della tabella** |
 | `RICOSTRUISCI_TB99_OGGETTI_3_CARICA.ps1` | lancia l'analisi e ricarica `Msys_TB99_LINK_Object`; salva le destinazioni e le riaggancia ai nuovi `ID_OBJ` |
+| `CREA_TB99_ESPLORA.ps1` | crea la finestra Esplora e ricarica i moduli G01, G02 e G03 da `OBJECT\MODULES`; con `-File` lavora su una copia |
+| `CREA_TB99_HELP.ps1`, `TB99_HELP.txt` | punto `?` e linguette colorate; `-SoloTesti` ricarica solo le spiegazioni, `-File` lavora su una copia |
 | `GENERA_HTML.bat` | rigenera gli `.html` da questi `.md` |
 
 Per ricostruire gli oggetti dopo aver modificato i progetti, con `MSys_TB99_LINK.mdb` chiuso:

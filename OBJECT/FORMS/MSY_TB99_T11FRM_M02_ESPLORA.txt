@@ -1,0 +1,371 @@
+Version =19
+VersionRequired =19
+Checksum =-234827645
+Begin Form
+    PopUp = NotDefault
+    Modal = NotDefault
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    CloseButton = NotDefault
+    DividingLines = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =0
+    ScrollBars =0
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =15309
+    DatasheetFontHeight =11
+    ItemSuffix =16
+    DatasheetGridlinesColor =15062992
+    OnUnload ="=NAVESP_Scarica()"
+    RecSrcDt = Begin
+        0x5dfca8e8d6a5e640
+    End
+    GUID = Begin
+        0x432f3836d424b544a76f2584c77bf854
+    End
+    NameMap = Begin
+        0x0acc0e5500000000abda608ca50bbe49a23ead6db70cc802000000009302a9e8 ,
+        0xd6a5e64000000000000000004d007300790073005f0054004200390039005f00 ,
+        0x540062006c00320033005f004500530050004c004f0052004100000000000000 ,
+        0x9f09d73fe46a9a48b9343816b1764daf07000000abda608ca50bbe49a23ead6d ,
+        0xb70cc802490044005f004500530050000000000000008d6c28ac63ebc949a45a ,
+        0xdb8135432e3407000000abda608ca50bbe49a23ead6db70cc8024c0049005600 ,
+        0x45004c004c004f005f006e0000000000000043aed478227cd34d8ac96020dde1 ,
+        0x435d07000000abda608ca50bbe49a23ead6db70cc8025400490050004f005f00 ,
+        0x730000000000000027cdcfce31d49d4a9867fb5be734ee8c07000000abda608c ,
+        0xa50bbe49a23ead6db70cc8024100500045005200540041005f00620000000000 ,
+        0x00003c8fd64f66832743a0e2883dd9dc978207000000abda608ca50bbe49a23e ,
+        0xad6db70cc8024e004f004d0045005f00730000000000000074e689442886e34f ,
+        0xb0b6050a3f2ec18007000000abda608ca50bbe49a23ead6db70cc80253005400 ,
+        0x410054004f005f00730000000000000080998eb0f50b4c41a9f575d52af928c6 ,
+        0x07000000abda608ca50bbe49a23ead6db70cc80245005300490054004f005f00 ,
+        0x730000000000000012053239723e0041b92acf1b39e467a207000000abda608c ,
+        0xa50bbe49a23ead6db70cc802560049005300540041005f006200000000000000 ,
+        0x000000000000000000000000000000000c000000050000000000000000000000 ,
+        0x000000000000
+    End
+    Caption ="TB99 - Esplora l'albero"
+    DatasheetFontName ="Calibri"
+    OnTimer ="=NAVESP_Avvia()"
+    OnLoad ="=NAVESP_Carica()"
+    NoSaveCTIWhenDisabled =1
+    Begin
+        Begin Label
+            BackStyle =0
+            FontSize =11
+            BorderColor =16777215
+            ForeColor =13598509
+            FontName ="Aptos"
+        End
+        Begin Rectangle
+            SpecialEffect =3
+            BackStyle =0
+            BorderLineStyle =0
+            Width =850
+            Height =850
+            BorderColor =13750737
+        End
+        Begin CommandButton
+            Width =1701
+            Height =283
+            FontSize =11
+            FontWeight =400
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin CheckBox
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+            BorderColor =13750737
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontSize =11
+            BorderColor =13750737
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin ListBox
+            BorderLineStyle =0
+            Width =1701
+            Height =1417
+            LabelX =-1701
+            FontSize =11
+            ForeColor =2102279
+            BorderColor =13750737
+            FontName ="Aptos"
+        End
+        Begin FormHeader
+            Height =624
+            BackColor =8210719
+            Name ="IntestazioneMaschera"
+            GUID = Begin
+                0xbd7feb31733e274c857e55e585907475
+            End
+            Begin
+                Begin Label
+                    OverlapFlags =85
+                    Left =170
+                    Top =113
+                    Width =7371
+                    Height =397
+                    FontSize =14
+                    FontWeight =700
+                    ForeColor =16777215
+                    Name ="lblTitolo"
+                    Caption ="ESPLORA L'ALBERO DEL PROGETTO"
+                    GUID = Begin
+                        0x9e94b5ee805ac244b66e589e6993f215
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =9299
+                    Top =113
+                    Width =2041
+                    Height =397
+                    FontSize =9
+                    Name ="cmdDiNuovo"
+                    Caption ="Esplora di nuovo"
+                    OnClick ="=NAVESP_Avvia()"
+                    GUID = Begin
+                        0x27bd304508a63448b568b9a2e3c53cc6
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =11453
+                    Top =113
+                    Height =397
+                    FontSize =9
+                    TabIndex =1
+                    Name ="cmdInterrompi"
+                    Caption ="Interrompi"
+                    OnClick ="=NAVESP_Interrompi()"
+                    GUID = Begin
+                        0x1af65eccbfe9834abeb95ab409cedb54
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =13268
+                    Top =113
+                    Height =397
+                    FontSize =9
+                    TabIndex =2
+                    Name ="cmdChiudi"
+                    Caption ="Chiudi"
+                    OnClick ="=NAVESP_Chiudi()"
+                    GUID = Begin
+                        0x59771bc046e8d14ea516e2a893358173
+                    End
+                End
+            End
+        End
+        Begin Section
+            Height =8618
+            BackColor =15921906
+            Name ="Corpo"
+            GUID = Begin
+                0x5cf6e89b0d0d1045bc152862cb1aeb0f
+            End
+            Begin
+                Begin Label
+                    OverlapFlags =85
+                    Left =170
+                    Top =142
+                    Width =1021
+                    Height =312
+                    FontSize =10
+                    FontWeight =700
+                    Name ="lblRadice"
+                    Caption ="Cartella:"
+                    GUID = Begin
+                        0x2a8ad96a7d4ce3419930ccf0e0645177
+                    End
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    BackStyle =0
+                    IMESentenceMode =3
+                    Left =1247
+                    Top =113
+                    Width =10773
+                    Height =340
+                    FontSize =10
+                    Name ="txtRadice"
+                    GUID = Begin
+                        0x0d43fb0fd3dab048a3dab471c8608be8
+                    End
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =12361
+                    Top =170
+                    Width =284
+                    Height =255
+                    TabIndex =1
+                    Name ="chkSoloDb"
+                    AfterUpdate ="=NAVESP_SoloDb()"
+                    DefaultValue ="False"
+                    GUID = Begin
+                        0xe09f1f201d175f4798bbffca0fdd68e8
+                    End
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =12701
+                    Top =142
+                    Width =2268
+                    Height =312
+                    FontSize =10
+                    Name ="lblSoloDb"
+                    Caption ="Solo i database"
+                    GUID = Begin
+                        0x2a24b0e1786aa347a2fbe155b3b434dd
+                    End
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =170
+                    Top =539
+                    Width =13608
+                    Height =340
+                    FontWeight =700
+                    ForeColor =8210719
+                    Name ="lblPasso"
+                    Caption =" "
+                    GUID = Begin
+                        0x4e6c5787d61a5940be631e66ba8f3a18
+                    End
+                End
+                Begin Rectangle
+                    SpecialEffect =0
+                    BackStyle =1
+                    OverlapFlags =85
+                    Left =170
+                    Top =907
+                    Width =13948
+                    Height =312
+                    Name ="boxFondo"
+                    GUID = Begin
+                        0xa33bc99c13abff41ab05436784bee8d6
+                    End
+                End
+                Begin Rectangle
+                    SpecialEffect =0
+                    BackStyle =1
+                    OldBorderStyle =0
+                    OverlapFlags =87
+                    Left =170
+                    Top =907
+                    Width =0
+                    Height =312
+                    BackColor =5287936
+                    Name ="boxBarra"
+                    GUID = Begin
+                        0x6b575090fa720b48a9f1ebcf011b7366
+                    End
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =14232
+                    Top =879
+                    Width =964
+                    Height =369
+                    FontSize =12
+                    FontWeight =700
+                    Name ="lblPerc"
+                    Caption ="0%"
+                    GUID = Begin
+                        0x902e04228394564b8c1198b3eb6703ea
+                    End
+                End
+                Begin Label
+                    OverlapFlags =93
+                    Left =170
+                    Top =1276
+                    Width =14969
+                    Height =284
+                    FontSize =9
+                    Name ="lblCorrente"
+                    Caption =" "
+                    GUID = Begin
+                        0x35a5225773980a4caa2ee8ebdcfa43a9
+                    End
+                End
+                Begin Label
+                    OverlapFlags =87
+                    Left =170
+                    Top =1559
+                    Width =14969
+                    Height =284
+                    FontSize =10
+                    Name ="lblConta"
+                    Caption =" "
+                    GUID = Begin
+                        0x456e51de5d22184a822cdf09a778045c
+                    End
+                End
+                Begin ListBox
+                    ColumnHeads = NotDefault
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    ColumnCount =4
+                    Left =170
+                    Top =1899
+                    Width =14969
+                    Height =5500
+                    FontSize =9
+                    TabIndex =2
+                    Name ="lstAlbero"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT ID_ESP, Space(5*LIVELLO_n) & IIf(TIPO_s='C',IIf(APERTA_b,ChrW(9660),ChrW("
+                        "9654)),IIf(TIPO_s='D',ChrW(9632),'  ')) & ' ' & NOME_s AS [Cartelle e file], STA"
+                        "TO_s AS Stato, ESITO_s AS [Che cosa contiene] FROM Msys_TB99_Tbl23_ESPLORA WHERE"
+                        " VISTA_b=True ORDER BY ID_ESP; "
+                    ColumnWidths ="0;7484;1701;5330"
+                    OnDblClick ="=NAVESP_ApriCartella()"
+                    GUID = Begin
+                        0xdadf9e9e9dd30843953ddfc66e1e36de
+                    End
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    ScrollBars =2
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =170
+                    Top =7484
+                    Width =14969
+                    Height =1021
+                    FontSize =10
+                    TabIndex =3
+                    Name ="txtEsito"
+                    GUID = Begin
+                        0x9c9159699925e044a60cef3098c8a734
+                    End
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            Name ="PièDiPaginaMaschera"
+            GUID = Begin
+                0x61d419ab5e98ee4d9867e6e7fbbf6758
+            End
+        End
+    End
+End

@@ -1,0 +1,271 @@
+Version =19
+VersionRequired =19
+Checksum =-234827621
+Begin Form
+    PopUp = NotDefault
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    DividingLines = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =0
+    ScrollBars =0
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =15309
+    DatasheetFontHeight =11
+    ItemSuffix =9
+    DatasheetGridlinesColor =15062992
+    RecSrcDt = Begin
+        0x12f758a2daa5e640
+    End
+    GUID = Begin
+        0x03a678edb233c342b278953d5ca01782
+    End
+    NameMap = Begin
+        0x0acc0e55000000005f71fef3bc490a4aa33e76f448eb4ec700000000930d6a2a ,
+        0xdaa5e64000000000000000004d007300790073005f0054004200390039005f00 ,
+        0x540062006c00320034005f00480045004c00500000000000000073a53b81c790 ,
+        0xaf4096f38232fab11384070000005f71fef3bc490a4aa33e76f448eb4ec74700 ,
+        0x5200490047004c00490041005f0073000000000000004271f60e83f3c442bcb7 ,
+        0x87af26752d55070000005f71fef3bc490a4aa33e76f448eb4ec7540049005400 ,
+        0x4f004c004f005f0073000000000000000567cd63ea6acf439922ff3b8133960f ,
+        0x070000005f71fef3bc490a4aa33e76f448eb4ec7490044005f00480045004c00 ,
+        0x5000000000000000afd32cc654c30043863dfa22368272f2070000005f71fef3 ,
+        0xbc490a4aa33e76f448eb4ec7430041004d0050004f005f007300000000000000 ,
+        0xdfbd584964716f41a20f55ad649e7c42070000005f71fef3bc490a4aa33e76f4 ,
+        0x48eb4ec7560041004c004f00520045005f007300000000000000000000000000 ,
+        0x0000000000000000000001000000000000000000000000000000000000004d00 ,
+        0x530059005f0054004200390039005f00540031003100460052004d005f004d00 ,
+        0x300033005f00480045004c005000000000000000000000000000000000000000 ,
+        0x000000000c000000050000000000000000000000000000000000
+    End
+    Caption ="TB99 - Spiega il campo"
+    DatasheetFontName ="Calibri"
+    NoSaveCTIWhenDisabled =1
+    Begin
+        Begin Label
+            BackStyle =0
+            FontSize =11
+            BorderColor =16777215
+            ForeColor =13598509
+            FontName ="Aptos"
+        End
+        Begin CommandButton
+            Width =1701
+            Height =283
+            FontSize =11
+            FontWeight =400
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontSize =11
+            BorderColor =13750737
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin ListBox
+            BorderLineStyle =0
+            Width =1701
+            Height =1417
+            LabelX =-1701
+            FontSize =11
+            ForeColor =2102279
+            BorderColor =13750737
+            FontName ="Aptos"
+        End
+        Begin ComboBox
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontSize =11
+            BorderColor =13750737
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin FormHeader
+            Height =737
+            BackColor =8210719
+            Name ="IntestazioneMaschera"
+            GUID = Begin
+                0x70056be01d43274c9cde2ac5632f1bf3
+            End
+            Begin
+                Begin Label
+                    OverlapFlags =85
+                    Left =170
+                    Top =142
+                    Width =12758
+                    Height =482
+                    FontSize =16
+                    FontWeight =700
+                    ForeColor =16777215
+                    Name ="lblCampo"
+                    Caption =" "
+                    GUID = Begin
+                        0x0375d5179218d247a5cd65ebf4fd85ff
+                    End
+                End
+                Begin CommandButton
+                    Cancel = NotDefault
+                    OverlapFlags =85
+                    Left =13381
+                    Top =142
+                    Height =454
+                    Name ="cmdChiudi"
+                    Caption ="Chiudi"
+                    OnClick ="=NAVHLP_Chiudi()"
+                    GUID = Begin
+                        0x85340098af56fc4dbb15f31a30b14a8e
+                    End
+                End
+            End
+        End
+        Begin Section
+            Height =8335
+            BackColor =15921906
+            Name ="Corpo"
+            GUID = Begin
+                0x8910b5fc13bf8546a22ccc642c8784b8
+            End
+            Begin
+                Begin Label
+                    OverlapFlags =85
+                    Left =170
+                    Top =142
+                    Width =4423
+                    Height =312
+                    FontWeight =700
+                    ForeColor =8210719
+                    Name ="lblGriglia"
+                    Caption ="Pagina e griglia"
+                    GUID = Begin
+                        0x5a11d644071b554a93767d6d9da80535
+                    End
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    ColumnCount =2
+                    ListRows =13
+                    ListWidth =6237
+                    Left =170
+                    Top =482
+                    Width =4876
+                    Height =369
+                    FontSize =10
+                    ColumnInfo ="\"\";\"\";\"\";\"\";\"10\";\"200\""
+                    GUID = Begin
+                        0x5d0830ae45a3dd4ab8a4713fae487a8b
+                    End
+                    Name ="cboGriglia"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT GRIGLIA_s, TITOLO_s FROM Msys_TB99_Tbl24_HELP WHERE CAMPO_s Is Null ORDER"
+                        " BY TITOLO_s, ID_HELP; "
+                    ColumnWidths ="0;6237"
+                    AfterUpdate ="=NAVHLP_Griglia()"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =170
+                    Top =964
+                    Width =4876
+                    Height =312
+                    FontWeight =700
+                    ForeColor =8210719
+                    Name ="lblVoci"
+                    Caption ="Campi e codici"
+                    GUID = Begin
+                        0x8a3a3bffc9042a49b490e83b2b9da22a
+                    End
+                End
+                Begin ListBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    ColumnCount =2
+                    Left =170
+                    Top =1304
+                    Width =4876
+                    Height =6861
+                    TabIndex =1
+                    Name ="lstVoci"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT ID_HELP, IIf(CAMPO_s Is Null,'Che cos''è questa griglia',IIf(VALORE_s Is "
+                        "Null,TITOLO_s,'        ' & VALORE_s)) AS V FROM Msys_TB99_Tbl24_HELP WHERE GRIGL"
+                        "IA_s=Forms!MSY_TB99_T11FRM_M03_HELP!cboGriglia ORDER BY ID_HELP; "
+                    ColumnWidths ="0;4536"
+                    AfterUpdate ="=NAVHLP_Mostra()"
+                    GUID = Begin
+                        0x880576ee4db1f94d9a6e4b01de8c3821
+                    End
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    EnterKeyBehavior = NotDefault
+                    ScrollBars =2
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =5216
+                    Top =142
+                    Width =9866
+                    Height =5557
+                    FontSize =12
+                    TabIndex =2
+                    ForeColor =2105376
+                    Name ="txtTesto"
+                    GUID = Begin
+                        0x9529ddca67122f4d9e805eef1ec90646
+                    End
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =5216
+                    Top =5812
+                    Width =9866
+                    Height =312
+                    FontWeight =700
+                    ForeColor =8210719
+                    Name ="lblRiga"
+                    Caption ="NELLA RIGA CHE HAI SCELTO"
+                    GUID = Begin
+                        0xa6a0783adb030845b393d7032c66d15b
+                    End
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    EnterKeyBehavior = NotDefault
+                    ScrollBars =2
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =5216
+                    Top =6152
+                    Width =9866
+                    Height =2013
+                    TabIndex =3
+                    BackColor =14745599
+                    ForeColor =2105376
+                    Name ="txtRiga"
+                    GUID = Begin
+                        0x74e029fc453ee142a6d42f8d4ea69f9e
+                    End
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            Name ="PièDiPaginaMaschera"
+            GUID = Begin
+                0xb1e08175757615478251420210511604
+            End
+        End
+    End
+End

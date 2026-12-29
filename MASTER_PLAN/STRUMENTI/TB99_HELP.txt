@@ -1,0 +1,950 @@
+# TB99_HELP.txt - testi del punto ? di TB99 (UTF-8). Qui si scrive e si corregge; CREA_TB99_HELP.ps1 li carica in Msys_TB99_Tbl24_HELP.
+# Una voce:  @@ griglia[,griglia] | campo | valore | titolo      poi il testo, poi (facoltativo) @RIGA e la frase sulla riga scelta.
+#   senza campo = che cos'e' la griglia; senza valore = che cos'e' la colonna; (vuoto) = casella vuota; T<NN> = T01, T11, ...
+#   {CAMPO} = valore della riga scelta; {LINK:ESITO} e {QUERY:ESITO} = i primi casi di quel database con quell'esito.
+
+@@ subDatabase | | | Pagina 1 - Albero: i database
+Una riga per ogni database Access trovato nella cartella del progetto.
+
+COME SI LEGGE
+Guarda prima la colonna Stato: dice se c'è qualcosa da fare. Le altre colonne contano i casi, uno per tipo.
+
+CHE COSA FARE
+1. Esplora l'albero aggiorna l'elenco. È una lettura: non modifica niente.
+2. Seleziona un database e premi Che cosa cambia: vedi i casi uno per uno.
+3. Sistema il selezionato fa le modifiche, dopo un backup.
+@RIGA
+{Database_s}: stato {STATO_s}. Da ricreare {DA_RICREARE_n}, link proposti {DA_CREARE_n}, query proposte {QUERY_n}, da decidere {DA_DECIDERE_n}.
+
+@@ subDatabase | STATO_s | | Stato
+Il riassunto di tutto il database in due parole. TB99 guarda i casi in quest'ordine e si ferma al primo che trova:
+
+1. Da sistemare: c'è un collegamento rotto, oppure una proposta che hai attivato.
+2. Da decidere: c'è un collegamento per cui devi scegliere tu.
+3. Con proposte: niente di rotto, solo suggerimenti.
+4. A posto: niente da fare.
+
+Con errori compare solo dopo Sistema, se qualcosa non è riuscito.
+
+ATTENZIONE
+Lo stato mostra solo il caso più importante. Un database Da sistemare può avere anche delle proposte: guarda le altre colonne.
+@RIGA
+{Database_s} è {STATO_s}.
+
+@@ subDatabase | STATO_s | Con proposte | Stato = Con proposte
+CHE COSA VUOL DIRE
+Non c'è niente di rotto. TB99 ha trovato una query, una form o un report che nomina una tabella o una query che in questo database non c'è, e sa dove prenderla. Ti propone di aggiungerla.
+
+PERCHÉ NON LO FA DA SOLO
+Spesso non serve. Molti database contengono form modello copiate e mai usate: nominano tabelle di altri, ma nessuno le apre.
+
+CHE COSA FARE
+Se il programma funziona: niente. Lo stato può restare così.
+Se una form o una query dà errore perché manca una tabella:
+1. premi Che cosa cambia: si apre la pagina 4 Clienti con le righe DA_CREARE; le query stanno nella pagina 5;
+2. seleziona la riga che serve e premi Attiva / disattiva la proposta;
+3. torna nella pagina 1 e premi Sistema il selezionato.
+
+ESEMPIO
+In Msys_DEF_FORM_MASTER la query MSSys_DF02_Qry01_01_SELECT_TIPO_OGGETTO usa la tabella MSys_DF02_TIPO_OGGETTO, che lì non è collegata. TB99 sa che la tabella sta in MSys_DF02.mdb e propone il collegamento. Se quella query non la apri mai, lasci tutto com'è.
+@RIGA
+{Database_s} ha {DA_CREARE_n} collegamenti proposti e {QUERY_n} query proposte. Attivati da te: {ATTIVI_n}.
+{LINK:DA_CREARE}{QUERY:DA_INVIARE}
+
+@@ subDatabase | STATO_s | Da sistemare | Stato = Da sistemare
+CHE COSA VUOL DIRE
+C'è del lavoro che TB99 sa fare da solo: almeno un collegamento rotto (colonna Da ricreare) oppure una proposta che hai attivato (colonna Attivati).
+
+CHE COSA FARE
+1. Premi Che cosa cambia e leggi l'elenco.
+2. Chiudi il database, se è aperto.
+3. Premi Sistema il selezionato: TB99 crea un backup, poi rifà i collegamenti.
+4. Apri il database e prova una form.
+
+I dati non cambiano: si corregge solo l'indirizzo delle tabelle collegate.
+
+ESEMPIO
+La cartella MSys_DF02 è stata spostata dentro 02_MODELLO_DF. Chi usava la sua tabella punta ancora alla vecchia cartella: TB99 ha ritrovato il file e propone l'indirizzo nuovo.
+@RIGA
+{Database_s}: {DA_RICREARE_n} collegamenti da ricreare, {ATTIVI_n} proposte attivate.
+{LINK:DA_RICREARE}
+
+@@ subDatabase | STATO_s | Da decidere | Stato = Da decidere
+CHE COSA VUOL DIRE
+Niente si può sistemare da solo: per almeno un collegamento TB99 ha trovato più proprietari possibili, oppure nessuno.
+
+CHE COSA FARE
+1. Premi Che cosa cambia.
+2. Nella pagina 4 seleziona la riga DA_DECIDERE o SENZA_PROPRIETARIO e leggi la Nota: elenca i possibili proprietari.
+3. Premi Scegli il proprietario e indica il database giusto. La riga diventa DA_RICREARE.
+4. Torna nella pagina 1 e premi Sistema il selezionato.
+
+ESEMPIO
+La tabella Clienti sta sia in ARCHIVIO_2025.mdb sia in ARCHIVIO_2026.mdb: solo tu sai quale serve.
+@RIGA
+{Database_s}: {DA_DECIDERE_n} da decidere, {SENZA_PROPR_n} senza proprietario.
+{LINK:DA_DECIDERE}{LINK:SENZA_PROPRIETARIO}
+
+@@ subDatabase | STATO_s | A posto | Stato = A posto
+CHE COSA VUOL DIRE
+Tutti i collegamenti verso il progetto funzionano e non ci sono proposte in attesa.
+
+CHE COSA FARE
+Niente.
+
+ATTENZIONE
+A posto riguarda i collegamenti e le query, non i dati né il funzionamento delle form. Un collegamento Esterno (pagina 4) funziona, quindi non toglie lo stato A posto.
+@RIGA
+{Database_s}: {LINK_OK_n} collegamenti a posto, {ALTRI_n} esterni.
+
+@@ subDatabase | STATO_s | Con errori | Stato = Con errori
+CHE COSA VUOL DIRE
+Hai premuto Sistema e almeno una operazione non è riuscita. Quelle riuscite restano valide.
+
+CHE COSA FARE
+1. Pagina 4 Clienti, casella Mostra = Errori: la Nota dice il motivo.
+2. I motivi più comuni: il proprietario non si trova più; nel cliente c'è già una tabella vera con lo stesso nome.
+3. Se vuoi tornare indietro: pagina 6 Storico, Ripristina il backup della riga.
+@RIGA
+{LINK:ERRORE}{QUERY:ERRORE}
+
+@@ subDatabase | CARTELLA_s | | Cartella
+La cartella del database, contata dalla cartella master del progetto. La parte iniziale, uguale per tutti, non è scritta: la vedi in alto, accanto a Cartella master.
+@RIGA
+{Database_s} sta in {CARTELLA_s}
+
+@@ subDatabase | Database_s | | Database
+Il nome del file Access. Se due righe hanno lo stesso nome, guarda la Cartella: sono due file diversi, per esempio uno a casa di un microprogetto e una sua copia.
+@RIGA
+{PERCORSO_s}
+
+@@ subDatabase | RUOLO_s | | Ruolo
+Che parte ha questo database nel progetto. TB99 lo capisce dal nome del file e dai collegamenti trovati: non si scrive a mano.
+@RIGA
+{Database_s} è {RUOLO_s}.
+
+@@ subDatabase | RUOLO_s | PROPRIETARIO | Ruolo = PROPRIETARIO
+CHE COSA VUOL DIRE
+Contiene almeno una tabella vera, con i dati dentro, e un altro database la usa collegandosi.
+
+CHE COSA FARE
+Trattalo con cura: se lo sposti o lo rinomini, i collegamenti degli altri si rompono. Dopo uno spostamento premi Esplora l'albero e poi Sistema.
+
+ESEMPIO
+MSys_DF02.mdb possiede la tabella MSys_DF02_TIPO_OGGETTO, usata da altri database.
+@RIGA
+{Database_s} contiene {TABELLE_n} tabelle vere. Chi le usa: pagina 3 Proprietari.
+
+@@ subDatabase | RUOLO_s | GESTORE | Ruolo = GESTORE
+CHE COSA VUOL DIRE
+È il programma con cui si lavora: form, query e report. I dati stanno nel proprietario, a cui è collegato.
+TB99 lo riconosce dal nome: comincia con GE_, oppure finisce con _GE o _GESTIONE.
+
+ESEMPIO
+GE_MSys_DF02.mdb è il gestore, MSys_DF02.mdb è l'archivio con i dati.
+@RIGA
+{Database_s}: {LINK_OK_n} collegamenti a posto, {TABELLE_n} tabelle sue.
+
+@@ subDatabase | RUOLO_s | GESTORE+PROPRIETARIO | Ruolo = GESTORE+PROPRIETARIO
+CHE COSA VUOL DIRE
+È un gestore, ma contiene anche tabelle vere usate da altri database.
+
+DA SAPERE
+Funziona, ma mescola programma e dati: se sostituisci il gestore con una versione nuova, perdi anche quelle tabelle. Di solito conviene tenere i dati nell'archivio.
+@RIGA
+{Database_s} contiene {TABELLE_n} tabelle sue.
+
+@@ subDatabase | RUOLO_s | MASTER | Ruolo = MASTER
+CHE COSA VUOL DIRE
+È il database con le form modello, da cui si copiano gli oggetti negli altri. Il suo nome è scritto nella scheda del progetto.
+
+DA SAPERE
+Ha quasi sempre delle proposte, perché le sue form modello nominano tabelle di molti microprogetti. È normale.
+@RIGA
+{Database_s}: stato {STATO_s}.
+
+@@ subDatabase | RUOLO_s | CLIENTE | Ruolo = CLIENTE
+CHE COSA VUOL DIRE
+Usa tabelle di altri database e nessuno usa le sue. Il nome non è quello di un gestore.
+@RIGA
+{Database_s}: {LINK_OK_n} collegamenti a posto, {DA_RICREARE_n} da ricreare.
+
+@@ subDatabase | RUOLO_s | SENZA COLLEGAMENTI | Ruolo = SENZA COLLEGAMENTI
+CHE COSA VUOL DIRE
+Non ha tabelle collegate e nessuno è collegato a lui: lavora da solo.
+
+DA SAPERE
+Può avere lo stesso delle proposte: le sue query nominano tabelle che stanno altrove.
+@RIGA
+{Database_s}: {TABELLE_n} tabelle sue, {DA_CREARE_n} link proposti.
+
+@@ subDatabase | TABELLE_n | | Tabelle
+Quante tabelle vere ci sono nel database, con i dati dentro. Quelle solo collegate non si contano. Entrano nel numero anche le tabelle di lavoro e i separatori (-----).
+@RIGA
+{Database_s}: {TABELLE_n} tabelle.
+
+@@ subDatabase | LINK_OK_n | | Link a posto
+Quanti collegamenti funzionano: l'indirizzo è giusto e in fondo c'è davvero la tabella.
+@RIGA
+{Database_s}: {LINK_OK_n} collegamenti a posto.
+
+@@ subDatabase | DA_RICREARE_n | | Da ricreare
+CHE COSA VUOL DIRE
+Quanti collegamenti sono rotti ma riparabili: l'indirizzo non è più buono, e TB99 ha ritrovato il proprietario in un'altra cartella.
+
+CHE COSA FARE
+Se è maggiore di zero: Che cosa cambia, poi Sistema il selezionato.
+@RIGA
+{Database_s}: {DA_RICREARE_n} da ricreare.
+{LINK:DA_RICREARE}
+
+@@ subDatabase | ATTIVI_n | | Attivati
+Quante proposte hai attivato tu, tra collegamenti e query. Solo queste vengono create da Sistema. Le tue scelte restano anche dopo una nuova lettura.
+@RIGA
+{Database_s}: attivate {ATTIVI_n} su {DA_CREARE_n} link e {QUERY_n} query proposte.
+
+@@ subDatabase | DA_CREARE_n | | Link proposti
+CHE COSA VUOL DIRE
+Quanti collegamenti mancano a qualche query, form o report. Sono suggerimenti, non errori.
+
+ESEMPIO
+Una query legge la tabella Msys_DLL_LIBRERIE, ma nel database la tabella non è collegata: è una proposta.
+
+CHE COSA FARE
+Attiva solo quelli che servono, nella pagina 4 Clienti.
+@RIGA
+{LINK:DA_CREARE}
+
+@@ subDatabase | QUERY_n | | Query proposte
+Quante query di altri database mancano qui e sono nominate da una form, da un report o da un'altra query. TB99 le può copiare, se le attivi nella pagina 5 Oggetti di servizio.
+@RIGA
+{Database_s}: {QUERY_n} query proposte.
+{QUERY:DA_INVIARE}
+
+@@ subDatabase | DA_DECIDERE_n | | Da decidere
+Quanti collegamenti rotti aspettano una tua scelta, perché i proprietari possibili sono più di uno o il file ha cambiato nome. Le query con più versioni non sono contate qui: stanno nella pagina 5, con esito DA_DECIDERE.
+@RIGA
+{Database_s}: {DA_DECIDERE_n} da decidere.
+{LINK:DA_DECIDERE}
+
+@@ subDatabase | SENZA_PROPR_n | | Senza proprietario
+Quanti collegamenti cercano una tabella che nessun altro database del progetto contiene. Forse il file è stato cancellato, oppure sta fuori dalla cartella master.
+@RIGA
+{Database_s}: {SENZA_PROPR_n} senza proprietario.
+{LINK:SENZA_PROPRIETARIO}
+
+@@ subDatabase | ALTRI_n | | Esterni
+Quanti collegamenti vanno fuori dal progetto: tabelle Access in un'altra cartella, oppure Excel, testo e altri tipi. Funzionano o non riguardano TB99, quindi non vengono toccati.
+@RIGA
+{Database_s}: {ALTRI_n} esterni.
+{LINK:ESTERNO}{LINK:ALTRO_TIPO}
+
+@@ subDatabase | DIVERSI_n | | Query diverse
+Quante query hanno lo stesso nome di quella del proprietario ma un testo diverso. TB99 non le tocca: la differenza può essere voluta. L'elenco è nella pagina 5, Mostra = Diversi dal proprietario.
+@RIGA
+{Database_s}: {DIVERSI_n} query diverse.
+{QUERY:DIVERSO}
+
+@@ subDatabase | MB_n | | MB
+La grandezza del file in megabyte. Serve a capire quanto spazio occupa il backup che Sistema crea prima di lavorare.
+@RIGA
+{Database_s}: {MB_n} MB.
+
+@@ subDatabase | PERCORSO_s | | Percorso
+L'indirizzo completo del file: disco, cartelle e nome.
+@RIGA
+{PERCORSO_s}
+
+@@ subMicro | | | Pagina 2 - Microprogetti: l'elenco
+Una riga per ogni codice trovato nei nomi delle tabelle e degli oggetti: DF02, TB12, 08_AMB...
+Seleziona un codice: a destra vedi che cosa possiede, quali servizi offre e chi lo usa.
+@RIGA
+{COD_s}: {STATO_s}, {TABELLE_n} tabelle, {SERVIZI_n} servizi, {CLIENTI_n} clienti.
+
+@@ subMicro | COD_s | | Codice
+Il nome breve del microprogetto. TB99 lo legge nel nome della tabella: MSys_TB12_FILES ha codice TB12; P08_AMB_TB01_... ha codice 08_AMB.
+La riga (senza) raccoglie le tabelle che non hanno un codice nel nome.
+@RIGA
+{COD_s}, proprietario: {PROPR_DB_s}
+
+@@ subMicro | COD_s | (senza) | Codice = (senza)
+CHE COSA VUOL DIRE
+Queste tabelle non hanno un codice nel nome, quindi TB99 non sa a quale microprogetto appartengono.
+
+CHE COSA FARE
+Seleziona la tabella nella griglia Tabelle fisiche e premi Assegna il codice. La tabella non viene rinominata: TB99 si ricorda solo la tua scelta. Se la tabella non serve a nessuno, puoi lasciarla così.
+
+@@ subMicro | STATO_s | | Stato del microprogetto
+Il riassunto del microprogetto: A posto, Da sistemare, Link esterni, Da scegliere, Senza tabelle, Senza codice.
+@RIGA
+{COD_s} è {STATO_s}.
+
+@@ subMicro | STATO_s | A posto | Stato = A posto
+Il codice ha un solo proprietario e tutti i suoi clienti sono collegati bene. Niente da fare.
+@RIGA
+{COD_s}: proprietario {PROPR_DB_s}, {CLIENTI_n} clienti.
+
+@@ subMicro | STATO_s | Da sistemare | Stato = Da sistemare
+CHE COSA VUOL DIRE
+Almeno un cliente ha un collegamento rotto verso le tabelle di questo codice, e TB99 sa come rifarlo.
+
+CHE COSA FARE
+Guarda in basso la griglia Clienti, colonna Da ricreare. Poi nella pagina 1 seleziona quel cliente e premi Sistema il selezionato.
+@RIGA
+{COD_s}: {CLIENTI_n} clienti, proprietario {PROPR_DB_s}.
+
+@@ subMicro | STATO_s | Link esterni | Stato = Link esterni
+CHE COSA VUOL DIRE
+I collegamenti funzionano, ma almeno un cliente usa una tabella che sta fuori dalla cartella master.
+
+DA SAPERE
+Se copi il progetto su un altro PC, quella tabella non parte insieme al resto.
+
+ESEMPIO
+MSYS_TB04_DB_ESTERNO sta nella cartella MSYS_OGGETTI, fuori da MSYS.
+@RIGA
+{COD_s}: guarda i clienti con Fuori albero maggiore di zero.
+
+@@ subMicro | STATO_s | Da scegliere | Stato = Da scegliere
+CHE COSA VUOL DIRE
+Più database contengono tabelle vere con questo codice: TB99 non sa quale è il proprietario.
+
+CHE COSA FARE
+Nella griglia Tabelle fisiche seleziona una tabella del database giusto e premi Questo database è il proprietario.
+@RIGA
+{COD_s}: {TABELLE_n} tabelle vere trovate.
+
+@@ subMicro | STATO_s | Senza tabelle | Stato = Senza tabelle
+CHE COSA VUOL DIRE
+Ci sono query, form o moduli con questo codice nel nome, ma nel progetto nessuna tabella vera.
+
+È NORMALE?
+Sì, se il microprogetto offre solo codice o form, oppure se le sue tabelle stanno fuori dalla cartella master.
+
+ESEMPIO
+DF10: le sue form ci sono, ma la tabella MSys_DF10_DATABASE sta nella cartella MSYS_OGGETTI.
+@RIGA
+{COD_s}: {SERVIZI_n} servizi, {CLIENTI_n} clienti.
+
+@@ subMicro | STATO_s | Senza codice | Stato = Senza codice
+È la riga (senza): tabelle senza un codice nel nome. Si assegna con Assegna il codice, se serve.
+@RIGA
+{TABELLE_n} tabelle senza codice.
+
+@@ subMicro | TABELLE_n | | Tabelle
+Quante tabelle vere hanno questo codice, in tutti i database del progetto. I separatori non si contano.
+@RIGA
+{COD_s}: {TABELLE_n} tabelle.
+
+@@ subMicro | SERVIZI_n | | Servizi
+Quanti oggetti offre il microprogetto: query, form, report, macro e moduli con il suo codice. Un oggetto senza codice nel nome prende quello della sua tabella.
+@RIGA
+{COD_s}: {SERVIZI_n} servizi.
+
+@@ subMicro | CLIENTI_n | | Clienti
+Quanti database sono collegati alle tabelle di questo codice. TB99 non si conta come cliente. Chi ha solo copie degli oggetti compare nella griglia Clienti, ma non in questo numero.
+@RIGA
+{COD_s}: {CLIENTI_n} clienti.
+
+@@ subMicro | PROPR_DB_s | | Proprietario
+Il database che contiene le tabelle vere di questo codice. Se la casella è vuota, il proprietario va scelto oppure non ci sono tabelle.
+@RIGA
+{COD_s}: {PROPRIETARIO_s}
+
+@@ subMicroTab | | | Pagina 2 - Tabelle fisiche
+Le tabelle vere del microprogetto scelto a sinistra, con il database che le contiene. Fisica vuol dire che i dati sono proprio lì, non collegati.
+@RIGA
+{TABELLA_s} sta in {PROPR_DB_s}.
+
+@@ subMicroTab | TABELLA_s | | Tabella
+Il nome della tabella vera.
+@RIGA
+{TABELLA_s}
+
+@@ subMicroTab | PROPR_DB_s | | Database
+Il file che contiene la tabella. Se la stessa tabella compare in due database, solo uno è il proprietario; l'altra di solito è una copia.
+@RIGA
+{PROPRIETARIO_s}
+
+@@ subMicroTab | PROPR_b | | Proprietario (Sì o No)
+Sì: questo database è il proprietario del codice.
+No: il proprietario è un altro, oppure non è ancora stato scelto.
+
+Per cambiarlo: seleziona la tabella giusta e premi Questo database è il proprietario.
+@RIGA
+{PROPR_DB_s}: proprietario = {PROPR_b}
+
+@@ subMicroTab,subMicroSer | COD_DA_s | | Codice da
+Da dove TB99 ha preso il codice del microprogetto: NOME, TABELLA, A MANO.
+
+@@ subMicroTab,subMicroSer | COD_DA_s | NOME | Codice da = NOME
+Il codice è scritto nel nome.
+
+ESEMPIO
+MSys_TB12_FILES: dopo MSys_ c'è TB12.
+
+@@ subMicroSer | COD_DA_s | TABELLA | Codice da = TABELLA
+Nel nome dell'oggetto il codice non c'è: TB99 ha usato quello della tabella con cui l'oggetto lavora.
+
+ESEMPIO
+La query ELENCO_FILE legge MSys_TB12_FILES, quindi conta tra i servizi di TB12.
+@RIGA
+{NOME_OGGETTO_s} lavora con {TABELLA_s}.
+
+@@ subMicroTab | COD_DA_s | A MANO | Codice da = A MANO
+Il codice lo hai assegnato tu con Assegna il codice. Per toglierlo: stesso pulsante, scrivi - (trattino).
+
+@@ subMicroTab | COD_DA_s | (vuoto) | Codice da = vuoto
+La tabella non ha un codice nel nome e non ne hai assegnato uno. Se serve, premi Assegna il codice.
+
+@@ subMicroTab | PROPRIETARIO_s | | Percorso completo
+L'indirizzo completo del database che contiene la tabella.
+@RIGA
+{PROPRIETARIO_s}
+
+@@ subMicroSer | | | Pagina 2 - Servizi
+Gli oggetti che il microprogetto scelto offre agli altri: query, form, report, macro e moduli.
+@RIGA
+{TIPO_OGGETTO_s} {NOME_OGGETTO_s}, in {PROPR_DB_s}.
+
+@@ subMicroSer,subMicroCliSer,subOggetti,subOggettiTab | TIPO_OGGETTO_s | | Tipo
+Che oggetto di Access è:
+QUERY: una interrogazione. È il solo tipo che TB99 può copiare.
+FORMS: una maschera, cioè una finestra.
+REPORTS: una stampa.
+MODULES: codice VBA.
+MACRO: una macro.
+
+Form, report, moduli e macro si trasferiscono con TB30.
+@RIGA
+{NOME_OGGETTO_s} è di tipo {TIPO_OGGETTO_s}.
+
+@@ subMicroSer,subMicroCliSer,subOggetti,subOggettiTab | NOME_OGGETTO_s | | Oggetto
+Il nome della query, della form, del report, della macro o del modulo, come lo vedi in Access.
+@RIGA
+{NOME_OGGETTO_s}
+
+@@ subMicroSer | TABELLA_s | | Tabella
+La tabella con cui l'oggetto lavora. Se è vuota, TB99 non l'ha trovata: succede spesso con macro e moduli, che non hanno una tabella propria.
+@RIGA
+{NOME_OGGETTO_s}: {TABELLA_s}
+
+@@ subMicroSer | PROPR_DB_s | | Sta in
+Il database che possiede l'oggetto: la versione da considerare originale. Di regola è lo stesso che possiede le tabelle del codice.
+@RIGA
+{NOME_OGGETTO_s}: originale in {PROPR_DB_s}
+
+@@ subMicroSer,subOggettiTab | VERSIONI_n | | Versioni
+Quanti testi diversi esistono di questa query nel progetto.
+
+1: tutte le copie sono uguali. TB99 può inviarla.
+2 o più: ci sono copie modificate. TB99 non la invia finché non decidi quale è quella buona.
+
+Per form, report, macro e moduli è sempre 1: di questi TB99 controlla solo il nome.
+@RIGA
+{NOME_OGGETTO_s}: {VERSIONI_n}
+
+@@ subMicroCli | | | Pagina 2 - Clienti del microprogetto
+I database che usano le tabelle del codice scelto a sinistra, o che ne hanno copiato gli oggetti.
+@RIGA
+{CLIENTE_DB_s}: {USO_s}, {LINK_n} collegamenti.
+
+@@ subMicroCli | CLIENTE_DB_s | | Cliente
+Il database che usa il microprogetto. Selezionalo: a destra vedi quali servizi ha già e quali no.
+@RIGA
+{CLIENTE_s}
+
+@@ subMicroCli | USO_s | | Uso
+In che modo il database usa il microprogetto: GESTORE, CLIENTE, MASTER, SOLO COPIE.
+@RIGA
+{CLIENTE_DB_s}: {USO_s}
+
+@@ subMicroCli | USO_s | GESTORE | Uso = GESTORE
+Ha tabelle collegate e il suo nome è da gestore (GE_..., ..._GE, ..._GESTIONE): è un programma con cui si lavora su questi dati.
+@RIGA
+{CLIENTE_DB_s}: {LINK_n} collegamenti.
+
+@@ subMicroCli | USO_s | CLIENTE | Uso = CLIENTE
+Ha tabelle collegate a questo microprogetto, ma non è un gestore: di solito è l'archivio di un altro microprogetto.
+@RIGA
+{CLIENTE_DB_s}: {LINK_n} collegamenti.
+
+@@ subMicroCli | USO_s | MASTER | Uso = MASTER
+È il database delle form modello, collegato alle tabelle di questo microprogetto.
+@RIGA
+{CLIENTE_DB_s}: {LINK_n} collegamenti.
+
+@@ subMicroCli | USO_s | SOLO COPIE | Uso = SOLO COPIE
+CHE COSA VUOL DIRE
+Il database non è collegato alle tabelle del microprogetto, ma contiene copie dei suoi oggetti.
+
+CHE COSA FARE
+Di solito niente. Se quegli oggetti non servono, sono candidati alla pulizia; decidi tu.
+@RIGA
+{CLIENTE_DB_s}: {PRESENTI_n} oggetti copiati, 0 collegamenti.
+
+@@ subMicroCli | LINK_n | | Link
+Quante tabelle di questo microprogetto sono collegate nel cliente, funzionanti o no. 0 vuol dire SOLO COPIE.
+@RIGA
+{CLIENTE_DB_s}: {LINK_n}
+
+@@ subMicroCli | DA_RICREARE_n | | Da ricreare
+Quanti di quei collegamenti sono rotti, ma TB99 sa rifarli. Si sistemano dalla pagina 1, selezionando questo cliente.
+@RIGA
+{CLIENTE_DB_s}: {DA_RICREARE_n} su {LINK_n}
+
+@@ subMicroCli | FUORI_n | | Fuori albero
+Quanti collegamenti vanno a un database fuori dalla cartella master. Funzionano, ma non seguono il progetto se lo sposti.
+@RIGA
+{CLIENTE_DB_s}: {FUORI_n} su {LINK_n}
+
+@@ subMicroCli | PRESENTI_n | | Servizi presenti
+Quanti servizi del microprogetto il cliente ha già, uguali o diversi dall'originale.
+@RIGA
+{CLIENTE_DB_s}: {PRESENTI_n} presenti, {MANCANTI_n} mancanti.
+
+@@ subMicroCli | MANCANTI_n | | Mancanti
+Quanti servizi il cliente non ha. NON È UN ERRORE: usare una tabella non vuol dire avere bisogno di tutte le query e le form del suo proprietario.
+@RIGA
+{CLIENTE_DB_s}: {MANCANTI_n} mancanti, {PRESENTI_n} presenti.
+
+@@ subMicroCli | CLIENTE_s | | Percorso
+L'indirizzo completo del database cliente.
+@RIGA
+{CLIENTE_s}
+
+@@ subMicroCliSer | | | Pagina 2 - Servizi nel cliente
+Per il cliente scelto a sinistra, ogni servizio del microprogetto: se c'è, se è diverso, se manca.
+@RIGA
+{NOME_OGGETTO_s}: {ESITO_s}
+
+@@ subMicroCliSer | SCEL_b | | Attivo
+Sì: hai chiesto di inviare questo servizio al cliente. Parte quando premi Sistema il selezionato nella pagina 1.
+No: non succede niente.
+Si cambia con Attiva / disattiva il servizio, e solo per le righe MANCA.
+@RIGA
+{NOME_OGGETTO_s}: attivo = {SCEL_b}
+
+@@ subMicroCliSer | ESITO_s | | Esito del servizio
+Il confronto tra il cliente e il proprietario, per questo oggetto: PRESENTE, DIVERSO, MANCA, CON_TB30, DA_DECIDERE, NON_INVIABILE.
+@RIGA
+{NOME_OGGETTO_s}: {ESITO_s}
+
+@@ subMicroCliSer | ESITO_s | MANCA | Esito = MANCA
+CHE COSA VUOL DIRE
+Il cliente non ha questa query. Non è un errore.
+
+CHE COSA FARE
+Se non gli serve: niente.
+Se gli serve: seleziona la riga, premi Attiva / disattiva il servizio, poi nella pagina 1 seleziona il cliente e premi Sistema il selezionato. TB99 copia la query e crea anche i collegamenti che le servono.
+
+ESEMPIO
+Un gestore usa solo la tabella dei tipi oggetto per riempire una casella: le altre query di DF02 non gli servono, e resta MANCA.
+@RIGA
+{NOME_OGGETTO_s} sta in {PROPRIETARIO_s}
+
+@@ subMicroCliSer | ESITO_s | CON_TB30 | Esito = CON_TB30
+Il cliente non ha questa form, report, macro o modulo. TB99 copia solo collegamenti e query: per questi oggetti si usa TB30. Se al cliente non serve, non fare niente.
+@RIGA
+{TIPO_OGGETTO_s} {NOME_OGGETTO_s}
+
+@@ subOggetti,subMicroCliSer | ESITO_s | PRESENTE | Esito = PRESENTE
+CHE COSA VUOL DIRE
+Il cliente ha già l'oggetto.
+Per una query il testo è uguale a quello del proprietario.
+Per form, report, macro e moduli TB99 controlla solo il nome: il contenuto potrebbe essere diverso.
+
+CHE COSA FARE
+Niente.
+@RIGA
+{TIPO_OGGETTO_s} {NOME_OGGETTO_s}
+
+@@ subOggetti,subMicroCliSer | ESITO_s | DIVERSO | Esito = DIVERSO
+CHE COSA VUOL DIRE
+Il cliente ha una query con lo stesso nome, ma il testo è diverso da quello del proprietario. Spazi, a capo e maiuscole non contano.
+
+CHE COSA FARE
+TB99 non la tocca: la differenza può essere voluta. Se vuoi l'originale, aprile tutte e due in Visualizzazione SQL, confrontale, poi cancella a mano quella del cliente e ripeti la lettura.
+
+ESEMPIO
+Nel gestore la query ha un filtro in più per l'anno corrente.
+@RIGA
+{NOME_OGGETTO_s}: l'originale sta in {PROPRIETARIO_s}
+
+@@ subOggetti,subMicroCliSer | ESITO_s | DA_DECIDERE | Esito = DA_DECIDERE
+CHE COSA VUOL DIRE
+Al cliente manca la query, ma nel progetto ne esistono versioni con testi diversi: TB99 non sa quale mandare.
+
+CHE COSA FARE
+Se il cliente funziona: niente.
+Altrimenti scegli la versione buona e rendi uguali le altre. Alla lettura successiva l'esito diventa DA_INVIARE o MANCA e si può attivare.
+
+ESEMPIO
+TreeView_Tb01Qry02_01_TRONCO esiste in due versioni: serve sapere quale è quella giusta.
+@RIGA
+{NOME_OGGETTO_s}. {NOTA_s}
+
+@@ subOggetti,subMicroCliSer | ESITO_s | NON_INVIABILE | Esito = NON_INVIABILE
+CHE COSA VUOL DIRE
+Al cliente manca la query, ma non si può copiare: usa una tabella che nessun database del progetto possiede. Arriverebbe già rotta.
+
+CHE COSA FARE
+Se non serve, niente. Se serve, ritrova prima il database con la tabella e mettilo nella cartella del progetto.
+@RIGA
+{NOME_OGGETTO_s}. {NOTA_s}
+
+@@ subProprietari | | | Pagina 3 - Proprietari: chi possiede
+Una riga per ogni tabella vera che qualcuno usa, con il database che la contiene. Seleziona una riga: sotto vedi chi la usa e quali oggetti offre il proprietario.
+@RIGA
+{TABELLA_ORIGINE_s} sta in {PROPR_DB_s}; {CLIENTI} collegamenti.
+
+@@ subProprietari | PROPR_DB_s | | Proprietario
+Il database che contiene la tabella vera, con i dati. I dati si cambiano in un posto solo: qui. Chi è collegato vede subito la modifica.
+@RIGA
+{PROPRIETARIO_s}
+
+@@ subProprietari | TABELLA_ORIGINE_s | | Tabella
+Il nome della tabella dentro il proprietario. Nel cliente il collegamento può avere un altro nome: lo vedi sotto, in Nome del link.
+@RIGA
+{TABELLA_ORIGINE_s}
+
+@@ subProprietari | CLIENTI | | Clienti
+Quanti collegamenti riguardano questa tabella, compresi quelli rotti e quelli solo proposti. È anche il numero di righe della griglia sotto.
+@RIGA
+{TABELLA_ORIGINE_s}: {CLIENTI}
+
+@@ subProprietari | NON_OK | | Da sistemare
+CHE COSA VUOL DIRE
+Quanti collegamenti a questa tabella NON hanno esito LINK_OK.
+
+ATTENZIONE
+Nel numero ci sono casi diversi, e non tutti sono guasti:
+DA_RICREARE: rotto, TB99 sa rifarlo;
+DA_CREARE: solo una proposta, non è un guasto;
+ESTERNO: funziona, ma sta fuori dal progetto;
+ERRORE: l'ultima sistemazione non è riuscita.
+
+CHE COSA FARE
+Guarda la colonna Esito nella griglia sotto, Chi usa la tabella selezionata.
+@RIGA
+{TABELLA_ORIGINE_s}: {NON_OK} su {CLIENTI}
+
+@@ subProprietari | PROPRIETARIO_s | | Percorso
+L'indirizzo completo del database proprietario.
+@RIGA
+{PROPRIETARIO_s}
+
+@@ subClientiTab | | | Pagina 3 - Chi usa la tabella selezionata
+I database collegati alla tabella scelta sopra, con l'esito di ogni collegamento.
+@RIGA
+{CLIENTE_DB_s} usa {TABELLA_ORIGINE_s}: {ESITO_s}
+
+@@ subLink | | | Pagina 4 - Clienti: chi usa
+Tutti i collegamenti di tutti i database, uno per riga. La casella Mostra sceglie quali vedere. Che cosa cambia (pagina 1) porta qui e mostra un solo database.
+@RIGA
+{CLIENTE_DB_s} usa {NOME_LINK_s}: {ESITO_s}
+
+@@ subLink,subClientiTab | CLIENTE_DB_s | | Cliente
+Il database che usa la tabella di un altro. Il collegamento da controllare sta qui dentro, non nel proprietario.
+@RIGA
+{CLIENTE_s}
+
+@@ subLink,subClientiTab | NOME_LINK_s | | Collegamento (nome del link)
+Il nome con cui la tabella si vede nel cliente, tra le tabelle con la freccia. Di solito è uguale al nome nel proprietario, ma può essere diverso.
+@RIGA
+{NOME_LINK_s} nel cliente = tabella {TABELLA_ORIGINE_s} nel proprietario.
+
+@@ subLink,subClientiTab | ESITO_s | | Esito del collegamento
+Il risultato del controllo su un collegamento, cioè sulla strada che porta dal cliente alla tabella vera:
+
+LINK_OK: funziona.
+DA_RICREARE: rotto, TB99 sa rifarlo.
+DA_CREARE: manca; è solo una proposta.
+DA_DECIDERE: rotto, devi scegliere tu il proprietario.
+SENZA_PROPRIETARIO: rotto, la tabella non si trova.
+ESTERNO: funziona, ma va fuori dal progetto.
+ALTRO_TIPO: non è un collegamento ad Access.
+ERRORE: la sistemazione non è riuscita.
+@RIGA
+{NOME_LINK_s}: {ESITO_s}
+
+@@ subLink,subClientiTab | ESITO_s | DA_RICREARE | Esito = DA_RICREARE
+CHE COSA VUOL DIRE
+Il collegamento è rotto: punta a una cartella dove il database proprietario non c'è più. TB99 ha però ritrovato lo stesso file, con la stessa tabella dentro, in un'altra cartella. Sa quindi rifare il collegamento.
+
+CHE COSA SUCCEDE ADESSO
+Finché non si sistema, nel cliente quella tabella non si apre: Access risponde che non trova il file. I dati non sono persi, stanno nel proprietario.
+
+CHE COSA FARE
+1. Vai nella pagina 1 Albero e seleziona il database cliente.
+2. Chiudilo, se è aperto.
+3. Premi Sistema il selezionato.
+TB99 fa un backup, crea il collegamento nuovo e solo dopo toglie il vecchio. L'esito diventa LINK_OK.
+
+ESEMPIO
+La cartella MSys_DF02 è stata spostata dentro 02_MODELLO_DF:
+prima:  ...\MSYS\MSys_DF02\MDB\MSys_DF02.mdb
+adesso: ...\MSYS\02_MODELLO_DF\MSys_DF02\MDB\MSys_DF02.mdb
+È come una rubrica con il vecchio indirizzo di un amico che ha traslocato: si corregge l'indirizzo, l'amico è lo stesso.
+@RIGA
+Cliente: {CLIENTE_DB_s}
+Collegamento: {NOME_LINK_s}
+Oggi punta a: {PRIMA_s}
+Punterà a: {PROPRIETARIO_s}
+
+@@ subLink,subClientiTab | ESITO_s | LINK_OK | Esito = LINK_OK
+CHE COSA VUOL DIRE
+Il collegamento funziona: il proprietario è dove deve essere e contiene la tabella.
+
+CHE COSA FARE
+Niente.
+@RIGA
+{NOME_LINK_s} punta a {PROPRIETARIO_s}
+
+@@ subLink,subClientiTab | ESITO_s | DA_CREARE | Esito = DA_CREARE
+CHE COSA VUOL DIRE
+Il collegamento non esiste. Una query, una form o un report del cliente nomina questa tabella, che lì non c'è. TB99 sa dove sta e propone di collegarla. Non è un guasto.
+
+CHE COSA FARE
+Se nel cliente funziona tutto: niente.
+Se una form o una query dà errore: seleziona la riga nella pagina 4, premi Attiva / disattiva la proposta, poi Sistema il selezionato nella pagina 1.
+
+COME CAPIRE SE SERVE
+La Nota dice chi la usa. Se c'è il nome di una query, prova ad aprirla. Se c'è scritto form o report, spesso è una form modello copiata e mai usata.
+
+ESEMPIO
+In Msys_DEF_FORM_MASTER la query Msys_GRUPPO_DLL_Correnti usa Msys_DLL_LIBRERIE, che sta in MSys_DF13.mdb.
+@RIGA
+Cliente: {CLIENTE_DB_s}
+Tabella che manca: {NOME_LINK_s}, che sta in {PROPRIETARIO_s}
+{NOTA_s}
+
+@@ subLink,subClientiTab | ESITO_s | DA_DECIDERE | Esito = DA_DECIDERE
+CHE COSA VUOL DIRE
+Il collegamento è rotto. La tabella esiste nel progetto, ma TB99 non può scegliere da solo: il file con quel nome non c'è più, oppure ce ne sono più copie ugualmente probabili.
+
+CHE COSA FARE
+1. Leggi la Nota: elenca i database che contengono la tabella.
+2. Nella pagina 4 seleziona la riga e premi Scegli il proprietario.
+3. Indica il file giusto: l'esito diventa DA_RICREARE.
+4. Pagina 1, Sistema il selezionato.
+
+ESEMPIO
+Il file ARCHIVIO.mdb è stato rinominato ARCHIVIO_2026.mdb: la tabella c'è, il nome del file no.
+@RIGA
+{NOME_LINK_s} puntava a: {PRIMA_s}
+{NOTA_s}
+
+@@ subLink,subClientiTab | ESITO_s | SENZA_PROPRIETARIO | Esito = SENZA_PROPRIETARIO
+CHE COSA VUOL DIRE
+Il collegamento è rotto e nessun altro database del progetto contiene la tabella.
+
+LE CAUSE POSSIBILI
+Il file è stato cancellato; la tabella ha cambiato nome; il file sta in una cartella esclusa, per esempio un BACKUP; il file è fuori dalla cartella master.
+
+CHE COSA FARE
+Se trovi il database: Scegli il proprietario, nella pagina 4.
+Se la tabella non serve più: togli il collegamento a mano, dentro il cliente.
+@RIGA
+{NOME_LINK_s} puntava a: {PRIMA_s}
+{NOTA_s}
+
+@@ subLink,subClientiTab | ESITO_s | ESTERNO | Esito = ESTERNO
+CHE COSA VUOL DIRE
+Il collegamento funziona, ma la tabella vera sta in un database fuori dalla cartella master del progetto.
+
+IL RISCHIO
+Se porti il progetto su un altro PC o sposti quella cartella, il collegamento si rompe.
+
+CHE COSA FARE
+TB99 non lo tocca. Se vuoi il progetto completo, porta la tabella in un suo database e rifai il collegamento.
+
+ESEMPIO
+MSys_DF10_DATABASE sta in MSYS_OGGETTI, non in MSYS.
+@RIGA
+{NOME_LINK_s} punta a: {PRIMA_s}
+{NOTA_s}
+
+@@ subLink | ESITO_s | ALTRO_TIPO | Esito = ALTRO_TIPO
+Il collegamento non va verso un database Access: è un foglio Excel, un file di testo o un altro archivio. TB99 non lo controlla e non lo modifica.
+@RIGA
+{NOME_LINK_s}: {PRIMA_s}
+
+@@ subLink,subClientiTab | ESITO_s | ERRORE | Esito = ERRORE
+CHE COSA VUOL DIRE
+Hai premuto Sistema, ma questo collegamento non è stato creato.
+
+I MOTIVI PIÙ COMUNI
+Il proprietario non si trova più: ripeti Esplora l'albero.
+Nel cliente c'è una tabella vera con lo stesso nome: TB99 non la sostituisce mai, per non perdere i dati.
+
+CHE COSA FARE
+Leggi la Nota, correggi la causa, poi Esplora l'albero e di nuovo Sistema.
+@RIGA
+{NOME_LINK_s}: {NOTA_s}
+
+@@ subLink | SCEL_b | | Attivo
+Sì: Sistema lavorerà su questa riga.
+No: la riga resta com'è.
+
+Le righe DA_RICREARE nascono già attive, perché sono guasti. Le DA_CREARE nascono spente, perché sono proposte: si accendono con Attiva / disattiva la proposta.
+@RIGA
+{NOME_LINK_s}: attivo = {SCEL_b}, esito {ESITO_s}
+
+@@ subLink,subOggetti | PROPR_DB_s | | Proprietario
+Il database che contiene la tabella o l'oggetto originale. Se è vuoto, TB99 non l'ha trovato o devi sceglierlo tu.
+@RIGA
+{PROPRIETARIO_s}
+
+@@ subLink,subOggetti | NOTA_s | | Nota
+La spiegazione dell'esito: perché il collegamento è rotto, chi ha bisogno della tabella o della query, quali sono i proprietari possibili, che errore c'è stato.
+
+"serve a: form o report" vuol dire che la usa una form o un report, senza sapere quale.
+@RIGA
+{ESITO_s}: {NOTA_s}
+
+@@ subLink | PRIMA_s | | Punta a
+L'indirizzo scritto adesso nel collegamento, giusto o sbagliato. Se l'esito è DA_RICREARE, confrontalo con Percorso del proprietario: vedi che cosa è cambiato. Se è vuoto, il collegamento non esiste ancora.
+@RIGA
+Punta a: {PRIMA_s}
+Proprietario: {PROPRIETARIO_s}
+
+@@ subLink | PROPRIETARIO_s | | Percorso del proprietario
+L'indirizzo dove TB99 ha trovato davvero la tabella. Sistema scrive questo indirizzo nel collegamento.
+@RIGA
+{PROPRIETARIO_s}
+
+@@ subClientiTab | CLIENTE_s | | Percorso
+L'indirizzo completo del database cliente.
+@RIGA
+{CLIENTE_s}
+
+@@ subOggettiTab | | | Pagina 3 - Oggetti di servizio del proprietario
+Query, form, report e altri oggetti che lavorano con la tabella scelta sopra e che stanno nel suo stesso database.
+@RIGA
+{TIPO_OGGETTO_s} {NOME_OGGETTO_s}
+
+@@ subOggettiTab | LEGAME_s | | Trovato da
+Come TB99 ha capito che l'oggetto lavora con questa tabella: SQL, NOME, T01.
+@RIGA
+{NOME_OGGETTO_s}: {LEGAME_s}
+
+@@ subOggettiTab | LEGAME_s | SQL | Trovato da = SQL
+L'oggetto legge la tabella: il suo nome è scritto nella query o nell'origine della form. È il legame più sicuro.
+
+@@ subOggettiTab | LEGAME_s | NOME | Trovato da = NOME
+Il nome dell'oggetto contiene il nome della tabella. È un indizio buono, ma non una prova.
+
+ESEMPIO
+Il modulo MSys_TB12_FILES_COPIA prende la tabella MSys_TB12_FILES.
+
+@@ subOggettiTab | LEGAME_s | T<NN> | Trovato da = T e un numero
+Il nome segue la regola del progetto: T01 in un oggetto indica la tabella Tbl01 dello stesso microprogetto.
+
+ESEMPIO
+MSY_TB99_T11MDL_G01_ALBERO lavora con la tabella Tbl11 di TB99.
+
+@@ subOggetti | | | Pagina 5 - Oggetti di servizio
+Per ogni cliente, gli oggetti che appartengono a un altro database: quelli che ha già e le query che gli mancano. La casella Mostra sceglie quali vedere.
+@RIGA
+{CLIENTE_DB_s}, {NOME_OGGETTO_s}: {ESITO_s}
+
+@@ subOggetti | SCEL_b | | Attivo
+Sì: Sistema copierà questa query nel cliente.
+No: non succede niente.
+Si cambia con Attiva / disattiva la proposta, e solo per le righe DA_INVIARE.
+@RIGA
+{NOME_OGGETTO_s}: attivo = {SCEL_b}
+
+@@ subOggetti | ESITO_s | | Esito dell'oggetto
+Il confronto tra il cliente e il proprietario: PRESENTE, DIVERSO, DA_INVIARE, DA_DECIDERE, NON_INVIABILE, INVIATO, ERRORE.
+@RIGA
+{NOME_OGGETTO_s}: {ESITO_s}
+
+@@ subOggetti | ESITO_s | DA_INVIARE | Esito = DA_INVIARE
+CHE COSA VUOL DIRE
+Una form, un report o una query del cliente nomina questa query, che lì non c'è. Nel progetto ne esiste una sola versione: TB99 la può copiare. È una proposta, non un guasto.
+
+CHE COSA FARE
+Se il cliente funziona: niente.
+Se una form dà errore: seleziona la riga, premi Attiva / disattiva la proposta, poi nella pagina 1 Sistema il selezionato. TB99 aggiunge anche le tabelle e le query che servono alla query copiata.
+
+ESEMPIO
+In Msys_TB30_UTIL una form usa la query Msys_DF01Qry01_01_COMANDI_TUTTI, che sta in GE_MSys_DF01_COMANDI.mdb.
+@RIGA
+{CLIENTE_DB_s}: manca {NOME_OGGETTO_s}, che sta in {PROPR_DB_s}.
+{NOTA_s}
+
+@@ subOggetti | ESITO_s | INVIATO | Esito = INVIATO
+La query è stata copiata nel cliente con l'ultimo Sistema. Alla prossima lettura diventa PRESENTE.
+@RIGA
+{NOME_OGGETTO_s} in {CLIENTE_DB_s}
+
+@@ subOggetti | ESITO_s | ERRORE | Esito = ERRORE
+La copia della query non è riuscita: la Nota dice perché, di solito manca una tabella che la query usa. Correggi la causa, poi Esplora l'albero e di nuovo Sistema.
+@RIGA
+{NOME_OGGETTO_s}: {NOTA_s}
+
+@@ subOggetti | CLIENTE_DB_s | | Cliente
+Il database che ha l'oggetto, o a cui manca.
+@RIGA
+{CLIENTE_s}
+
+@@ subStorico | | | Pagina 6 - Storico
+Le modifiche fatte da TB99, dalla più recente. Le letture non compaiono, perché non modificano niente. Ogni riga ha il suo backup e si può annullare con Ripristina il backup della riga.
+@RIGA
+{DATA_ORA_d}: {OPERAZIONE_s}
+
+@@ subStorico | DATA_ORA_d | | Data e ora
+Quando è stata fatta l'operazione.
+@RIGA
+{DATA_ORA_d}
+
+@@ subStorico | OPERAZIONE_s | | Operazione
+Che cosa è stato fatto: Sistema, Aggiorna catalogo, Ripristina.
+@RIGA
+{OPERAZIONE_s} su {Database_s}
+
+@@ subStorico | OPERAZIONE_s | Sistema | Operazione = Sistema
+TB99 ha rifatto i collegamenti rotti e ha creato le proposte attivate, dopo aver salvato una copia del database.
+@RIGA
+{ESITO_m}
+
+@@ subStorico | OPERAZIONE_s | Aggiorna catalogo | Operazione = Aggiorna catalogo
+TB99 ha aggiornato il suo catalogo, usato nelle pagine COLLEGAMENTI e NAVIGA MICROPROGETTO: percorsi corretti e righe nuove, senza cancellarne.
+@RIGA
+{ESITO_m}
+
+@@ subStorico | OPERAZIONE_s | Ripristina | Operazione = Ripristina
+Il database è tornato com'era nel backup. Prima TB99 ha salvato anche la versione sostituita: puoi annullare il ripristino.
+@RIGA
+{ESITO_m}
+
+@@ subStorico | DATABASE_s | | Database
+Il database modificato, con l'indirizzo completo.
+@RIGA
+{Database_s}
+
+@@ subStorico | ESITO_m | | Esito
+Il risultato in parole: quante operazioni sono riuscite, quanti errori e quali.
+@RIGA
+{ESITO_m}
+
+@@ subStorico | BACKUP_s | | Backup
+Dove sta la copia salvata prima della modifica: una cartella BACKUP_TB99_ con data e ora, accanto al database.
+
+ATTENZIONE
+Ripristinare riporta indietro tutto il database, anche i dati inseriti dopo.
+@RIGA
+{BACKUP_s}
+
+@@ lstGuida | | | Pagina 7 - Guida, e come funziona il punto ?
+La Guida spiega il metodo: come si usa TB99, un passo alla volta. Il punto ? spiega quello che stai guardando.
+
+COME SI USA IL PUNTO ?
+1. Fai clic su una casella di una griglia, per esempio Esito.
+2. Premi ? Spiega il campo, in alto, oppure fai doppio clic sulla casella.
+3. Si apre questa finestra: che cosa vuol dire il valore, che cosa fare, un esempio, e che cosa succede nella riga scelta.
+
+A sinistra ci sono tutti i campi e tutti i codici della stessa griglia: scegline uno per leggerlo. In alto puoi cambiare griglia.
+La finestra può restare aperta mentre lavori.

@@ -1,0 +1,203 @@
+Version =19
+VersionRequired =19
+Checksum =-234827623
+Begin Form
+    AllowDeletions = NotDefault
+    DividingLines = NotDefault
+    AllowAdditions = NotDefault
+    AllowEdits = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =2
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =6994
+    DatasheetFontHeight =11
+    ItemSuffix =8
+    Top =480
+    Right =8784
+    Bottom =8484
+    DatasheetGridlinesColor =15062992
+    RecSrcDt = Begin
+        0x24b9fc6fb8a5e640
+    End
+    GUID = Begin
+        0xd014c2612c1e0d4487c5f18a607803d5
+    End
+    NameMap = Begin
+        0x0acc0e55000000001b1a366050b61647bc6591780b4eea1c0000000075e33fb1 ,
+        0xbba5e64000000000000000004d007300790073005f0054004200390039005f00 ,
+        0x540062006c00310033005f004f00470047004500540054004900000000000000 ,
+        0xcbdf874290c8a7439d8e099510fe9644070000001b1a366050b61647bc659178 ,
+        0x0b4eea1c5400490050004f005f004f00470047004500540054004f005f007300 ,
+        0x0000000000001abb7d8920353747ba749fe463c9052e070000001b1a366050b6 ,
+        0x1647bc6591780b4eea1c4e004f004d0045005f004f0047004700450054005400 ,
+        0x4f005f0073000000000000003161e2781530ec4893a969154183230a07000000 ,
+        0x1b1a366050b61647bc6591780b4eea1c560045005200530049004f004e004900 ,
+        0x5f006e00000000000000895b5d8a0135c14cba3460d8c06d4ecb070000001b1a ,
+        0x366050b61647bc6591780b4eea1c4c004500470041004d0045005f0073000000 ,
+        0x00000000ea8384241ee2ee45890d33355f709b8e070000001b1a366050b61647 ,
+        0xbc6591780b4eea1c500052004f00500052004900450054004100520049004f00 ,
+        0x5f0073000000000000003a2a3ced56d94a4c905c11f9059b05d0070000001b1a ,
+        0x366050b61647bc6591780b4eea1c54004100420045004c004c0041005f007300 ,
+        0x000000000000000000000000000000000000000000000c000000050000000000 ,
+        0x000000000000000000000000
+    End
+    RecordSource ="SELECT TIPO_OGGETTO_s, NOME_OGGETTO_s, VERSIONI_n, LEGAME_s, PROPRIETARIO_s, TAB"
+        "ELLA_s FROM Msys_TB99_Tbl13_OGGETTI ORDER BY TIPO_OGGETTO_s, NOME_OGGETTO_s; "
+    DatasheetFontName ="Calibri"
+    NoSaveCTIWhenDisabled =1
+    Begin
+        Begin Label
+            BackStyle =0
+            TextFontFamily =0
+            FontSize =11
+            BorderColor =16777215
+            ForeColor =13598509
+            FontName ="Aptos"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            TextFontFamily =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontSize =11
+            BorderColor =13750737
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin Section
+            Height =5952
+            Name ="Corpo"
+            GUID = Begin
+                0x9888bbbb2e4a844eb37cf6607d30ba6f
+            End
+            Begin
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2500
+                    Top =100
+                    Width =4000
+                    Height =300
+                    ColumnWidth =1100
+                    Name ="TIPO_OGGETTO_s"
+                    ControlSource ="TIPO_OGGETTO_s"
+                    OnDblClick ="=NAVHLP_Cella(\"subOggettiTab\",\"TIPO_OGGETTO_s\")"
+                    OnGotFocus ="=NAVHLP_Campo(\"subOggettiTab\",\"TIPO_OGGETTO_s\")"
+                    GUID = Begin
+                        0xd71986b4828991489482dd7a35c23b3c
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =100
+                            Top =100
+                            Width =2300
+                            Height =300
+                            Name ="Etichetta1"
+                            Caption ="Tipo"
+                            GUID = Begin
+                                0x7c051d5bcb82fd458a5916f81b098a95
+                            End
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2500
+                    Top =500
+                    Width =4000
+                    Height =300
+                    ColumnWidth =4300
+                    TabIndex =1
+                    Name ="NOME_OGGETTO_s"
+                    ControlSource ="NOME_OGGETTO_s"
+                    OnDblClick ="=NAVHLP_Cella(\"subOggettiTab\",\"NOME_OGGETTO_s\")"
+                    OnGotFocus ="=NAVHLP_Campo(\"subOggettiTab\",\"NOME_OGGETTO_s\")"
+                    GUID = Begin
+                        0xf3e37bb424e0ae44a725be1b2fe1cc60
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =100
+                            Top =500
+                            Width =2300
+                            Height =300
+                            Name ="Etichetta3"
+                            Caption ="Oggetto"
+                            GUID = Begin
+                                0x250a050d20457145886ead87c9158c86
+                            End
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2500
+                    Top =900
+                    Width =4000
+                    Height =300
+                    ColumnWidth =850
+                    TabIndex =2
+                    Name ="VERSIONI_n"
+                    ControlSource ="VERSIONI_n"
+                    OnDblClick ="=NAVHLP_Cella(\"subOggettiTab\",\"VERSIONI_n\")"
+                    OnGotFocus ="=NAVHLP_Campo(\"subOggettiTab\",\"VERSIONI_n\")"
+                    GUID = Begin
+                        0xa291ed7fd972414b8102b4aebd1c0d3b
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =100
+                            Top =900
+                            Width =2300
+                            Height =300
+                            Name ="Etichetta5"
+                            Caption ="Versioni"
+                            GUID = Begin
+                                0xc37fd62b97c7ad4cb39e042d29587c4a
+                            End
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2500
+                    Top =1300
+                    Width =4000
+                    Height =300
+                    ColumnWidth =1050
+                    TabIndex =3
+                    Name ="LEGAME_s"
+                    ControlSource ="LEGAME_s"
+                    OnDblClick ="=NAVHLP_Cella(\"subOggettiTab\",\"LEGAME_s\")"
+                    OnGotFocus ="=NAVHLP_Campo(\"subOggettiTab\",\"LEGAME_s\")"
+                    GUID = Begin
+                        0x24f870cea7693842b32502de60363956
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =100
+                            Top =1300
+                            Width =2300
+                            Height =300
+                            Name ="Etichetta7"
+                            Caption ="Trovato da"
+                            GUID = Begin
+                                0x52b3ccd4a946b347aaaca6862f4e1658
+                            End
+                        End
+                    End
+                End
+            End
+        End
+    End
+End

@@ -1,0 +1,270 @@
+Version =19
+VersionRequired =19
+Checksum =-234827621
+Begin Form
+    AllowDeletions = NotDefault
+    DividingLines = NotDefault
+    AllowAdditions = NotDefault
+    AllowEdits = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =2
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =6994
+    DatasheetFontHeight =11
+    ItemSuffix =12
+    Top =480
+    Right =8784
+    Bottom =8484
+    DatasheetGridlinesColor =15062992
+    RecSrcDt = Begin
+        0x924fa270b8a5e640
+    End
+    GUID = Begin
+        0xf9c9a550db73f94ca966b6878bee30c1
+    End
+    NameMap = Begin
+        0x0acc0e550000000031344014bccd6b47b8fdb84b35cdd626000000007ea4afa2 ,
+        0xdaa5e64000000000000000004d007300790073005f0054004200390039005f00 ,
+        0x540062006c00310038005f004d004900430052004f00500052004f0047004500 ,
+        0x540054004900000000000000991eadc7408ac14081cc1e5f0fdeb0d507000000 ,
+        0x31344014bccd6b47b8fdb84b35cdd62643004f0044005f007300000000000000 ,
+        0xa5e4c82c796e9f4dbd0e31fab1e8135407000000792f5c5f442a234aaea72e75 ,
+        0xcb559ad553005400410054004f005f007300000000000000ff10942c0e230749 ,
+        0x8f079a6a5707fc2a07000000792f5c5f442a234aaea72e75cb559ad554004100 ,
+        0x420045004c004c0045005f006e00000000000000fed7a09dc08e264fb4e24430 ,
+        0x4663e59007000000792f5c5f442a234aaea72e75cb559ad55300450052005600 ,
+        0x49005a0049005f006e0000000000000035f4df42c880ac4fb8b579bc0955d797 ,
+        0x07000000792f5c5f442a234aaea72e75cb559ad543004c00490045004e005400 ,
+        0x49005f006e000000000000002bc2f7e2b4e0f346a9988e498c91b43707000000 ,
+        0x792f5c5f442a234aaea72e75cb559ad5500052004f00500052005f0044004200 ,
+        0x5f007300000000000000000000000000000000000000000000000c0000000500 ,
+        0x00000000000000000000000000000000
+    End
+    RecordSource ="SELECT * FROM Msys_TB99_Tbl18_MICROPROGETTI ORDER BY COD_s; "
+    OnCurrent ="=NAVFRM_Micro()"
+    DatasheetFontName ="Calibri"
+    NoSaveCTIWhenDisabled =1
+    Begin
+        Begin Label
+            BackStyle =0
+            TextFontFamily =0
+            FontSize =11
+            BorderColor =16777215
+            ForeColor =13598509
+            FontName ="Aptos"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            TextFontFamily =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontSize =11
+            BorderColor =13750737
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin Section
+            Height =5952
+            Name ="Corpo"
+            GUID = Begin
+                0x8edaee27c59576488c9f68cfb6aec809
+            End
+            Begin
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2500
+                    Top =100
+                    Width =4000
+                    Height =300
+                    ColumnWidth =850
+                    Name ="COD_s"
+                    ControlSource ="COD_s"
+                    OnDblClick ="=NAVHLP_Cella(\"subMicro\",\"COD_s\")"
+                    OnGotFocus ="=NAVHLP_Campo(\"subMicro\",\"COD_s\")"
+                    GUID = Begin
+                        0x1a595ba594031b4caf164cd00f750e4f
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =100
+                            Top =100
+                            Width =2300
+                            Height =300
+                            Name ="Etichetta1"
+                            Caption ="Codice"
+                            GUID = Begin
+                                0xf416670ba4e90c4da4d22854a1ac5d2f
+                            End
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2500
+                    Top =500
+                    Width =4000
+                    Height =300
+                    ColumnWidth =1300
+                    TabIndex =1
+                    Name ="STATO_s"
+                    ControlSource ="STATO_s"
+                    OnDblClick ="=NAVHLP_Cella(\"subMicro\",\"STATO_s\")"
+                    OnGotFocus ="=NAVHLP_Campo(\"subMicro\",\"STATO_s\")"
+                    ConditionalFormat = Begin
+                        0x0100000078000000010000000000000003000000000000000a00000001000000 ,
+                        0xb45f0000ffffff00000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x22004100200070006f00730074006f002200000000000000
+                    End
+                    GUID = Begin
+                        0x969e3b52f9d5344d9c292871f7fd3e57
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =100
+                            Top =500
+                            Width =2300
+                            Height =300
+                            Name ="Etichetta3"
+                            Caption ="Stato"
+                            GUID = Begin
+                                0xec3c360d2bb33d4085d192fdd21d3d84
+                            End
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2500
+                    Top =900
+                    Width =4000
+                    Height =300
+                    ColumnWidth =780
+                    TabIndex =2
+                    Name ="TABELLE_n"
+                    ControlSource ="TABELLE_n"
+                    OnDblClick ="=NAVHLP_Cella(\"subMicro\",\"TABELLE_n\")"
+                    OnGotFocus ="=NAVHLP_Campo(\"subMicro\",\"TABELLE_n\")"
+                    GUID = Begin
+                        0xf95373750cf14543a93305e02986e39a
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =100
+                            Top =900
+                            Width =2300
+                            Height =300
+                            Name ="Etichetta5"
+                            Caption ="Tabelle"
+                            GUID = Begin
+                                0xe153d3655295404bb6f08086ceb4b2f1
+                            End
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2500
+                    Top =1300
+                    Width =4000
+                    Height =300
+                    ColumnWidth =780
+                    TabIndex =3
+                    Name ="SERVIZI_n"
+                    ControlSource ="SERVIZI_n"
+                    OnDblClick ="=NAVHLP_Cella(\"subMicro\",\"SERVIZI_n\")"
+                    OnGotFocus ="=NAVHLP_Campo(\"subMicro\",\"SERVIZI_n\")"
+                    GUID = Begin
+                        0x739a61f58d9dec42827ba2b67b81d269
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =100
+                            Top =1300
+                            Width =2300
+                            Height =300
+                            Name ="Etichetta7"
+                            Caption ="Servizi"
+                            GUID = Begin
+                                0x518c88104799074e8150923912cddd5d
+                            End
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2500
+                    Top =1700
+                    Width =4000
+                    Height =300
+                    ColumnWidth =750
+                    TabIndex =4
+                    Name ="CLIENTI_n"
+                    ControlSource ="CLIENTI_n"
+                    OnDblClick ="=NAVHLP_Cella(\"subMicro\",\"CLIENTI_n\")"
+                    OnGotFocus ="=NAVHLP_Campo(\"subMicro\",\"CLIENTI_n\")"
+                    GUID = Begin
+                        0x1a867d933303c54f8b6a59eb0fda7b2c
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =100
+                            Top =1700
+                            Width =2300
+                            Height =300
+                            Name ="Etichetta9"
+                            Caption ="Clienti"
+                            GUID = Begin
+                                0xcec30f44469a9d4fa90aec8e8210b683
+                            End
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2500
+                    Top =2100
+                    Width =4000
+                    Height =300
+                    ColumnWidth =3300
+                    TabIndex =5
+                    Name ="PROPR_DB_s"
+                    ControlSource ="PROPR_DB_s"
+                    OnDblClick ="=NAVHLP_Cella(\"subMicro\",\"PROPR_DB_s\")"
+                    OnGotFocus ="=NAVHLP_Campo(\"subMicro\",\"PROPR_DB_s\")"
+                    GUID = Begin
+                        0xe1fd350fa44fbe458c74449116c5c8c3
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =100
+                            Top =2100
+                            Width =2300
+                            Height =300
+                            Name ="Etichetta11"
+                            Caption ="Proprietario"
+                            GUID = Begin
+                                0xa7ec2a041e13d84c85c5c0e78d28dae1
+                            End
+                        End
+                    End
+                End
+            End
+        End
+    End
+End

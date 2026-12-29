@@ -1,0 +1,107 @@
+Version =19
+VersionRequired =19
+Checksum =-234827588
+Begin Form
+    NavigationButtons = NotDefault
+    AllowDeletions = NotDefault
+    DividingLines = NotDefault
+    AllowAdditions = NotDefault
+    AllowDesignChanges = NotDefault
+    ScrollBars =0
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =3100
+    DatasheetFontHeight =11
+    ItemSuffix =2
+    DatasheetGridlinesColor =15062992
+    GUID = Begin
+        0x0c93605885c60342a7d5b19aca635c75
+    End
+    NameMap = Begin
+        0x0acc0e55000000001a2d0fda9670b04db26ae48ae4985dda00000000b5e0456f ,
+        0xb8a5e64000000000000000004d007300790073005f0054004200390039005f00 ,
+        0x540062006c00310036005f00460055004e005a0049004f004e00490000000000 ,
+        0x0000252c12a3eeff314f945a4059e786a714070000001a2d0fda9670b04db26a ,
+        0xe48ae4985dda4f005200440049004e0045005f006e000000000000007c3e79ea ,
+        0x692db046855133c6c0882287070000001a2d0fda9670b04db26ae48ae4985dda ,
+        0x460055004e005a0049004f004e0045005f007300000000000000b54a2140e5aa ,
+        0x11439010c2567a357000070000001a2d0fda9670b04db26ae48ae4985dda5200 ,
+        0x490053004300480049004f005f00730000000000000000000000000000000000 ,
+        0x0000000000000c000000050000000000000000000000000000000000
+    End
+    RecordSource ="SELECT * FROM Msys_TB99_Tbl16_FUNZIONI ORDER BY ORDINE_n; "
+    OnCurrent ="=NAVFRM_Mostra()"
+    DatasheetFontName ="Calibri"
+    NoSaveCTIWhenDisabled =1
+    Begin
+        Begin TextBox
+            FELineBreak = NotDefault
+            TextFontFamily =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontSize =11
+            BorderColor =13750737
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin Section
+            Height =760
+            BackColor =15920360
+            Name ="Corpo"
+            OnClick ="=NAVFRM_Vai()"
+            GUID = Begin
+                0xb8a587ff039acf42a665277c1c344461
+            End
+            Begin
+                Begin TextBox
+                    Locked = NotDefault
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    BackStyle =0
+                    IMESentenceMode =3
+                    Left =80
+                    Top =80
+                    Width =2950
+                    Height =320
+                    FontWeight =700
+                    ForeColor =7224345
+                    Name ="FUNZIONE_s"
+                    ControlSource ="FUNZIONE_s"
+                    OnClick ="=NAVFRM_Vai()"
+                    GUID = Begin
+                        0x6372de6b165f024fa22a9faa490649d0
+                    End
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    BackStyle =0
+                    IMESentenceMode =3
+                    Left =80
+                    Top =410
+                    Width =2950
+                    Height =270
+                    FontSize =9
+                    TabIndex =1
+                    ForeColor =24500
+                    Name ="RISCHIO_s"
+                    ControlSource ="RISCHIO_s"
+                    OnClick ="=NAVFRM_Vai()"
+                    ConditionalFormat = Begin
+                        0x0100000082000000010000000000000002000000000000000f00000001000000 ,
+                        0x00783c00ffffff00000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x220053006f006c006f0020006c00650074007400750072006100220000000000 ,
+                        0x0000
+                    End
+                    GUID = Begin
+                        0xd6b1f5c501b1df44aeee477d3694b09f
+                    End
+                End
+            End
+        End
+    End
+End

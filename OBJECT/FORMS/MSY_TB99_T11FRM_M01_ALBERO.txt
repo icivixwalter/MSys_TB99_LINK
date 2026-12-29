@@ -1,0 +1,1195 @@
+Version =19
+VersionRequired =19
+Checksum =-234827550
+Begin Form
+    RecordSelectors = NotDefault
+    NavigationButtons = NotDefault
+    DividingLines = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =0
+    ScrollBars =0
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =19600
+    DatasheetFontHeight =11
+    ItemSuffix =70
+    Top =480
+    Right =20340
+    Bottom =9624
+    DatasheetGridlinesColor =15062992
+    RecSrcDt = Begin
+        0x1e9f7c72b8a5e640
+    End
+    GUID = Begin
+        0xef7988a31568144facfd103edbb6b682
+    End
+    NameMap = Begin
+        0x0acc0e55000000000c93605885c60342a7d5b19aca635c75010000006969466f ,
+        0xb8a5e64000000000000000004d00530059005f0054004200390039005f005400 ,
+        0x31003100460052004d005f005300300030005f004e0041005600490047004100 ,
+        0x54004f0052004500000000000000584c0eb1a023094d8d3b7e16d7691d110000 ,
+        0x00003cf14db1bba5e64000000000000000004d007300790073005f0054004200 ,
+        0x390039005f00540062006c00310030005f00500052004f004700450054005400 ,
+        0x490000000000000032f3937578f2954598f6b1c7c9ead3fc07000000584c0eb1 ,
+        0xa023094d8d3b7e16d7691d11490044005f00500052004f004700000000000000 ,
+        0xc9f47a9fcda4be4eac3b989e37a63a9507000000584c0eb1a023094d8d3b7e16 ,
+        0xd7691d11500052004f0047004500540054004f005f0073000000000000005cd1 ,
+        0xf23a879e7040a9456d1bedc77594010000008c696ba2daa5e640000000000000 ,
+        0x00004d00530059005f0054004200390039005f00540031003100460052004d00 ,
+        0x5f005300300031005f0044004100540041004200410053004500000000000000 ,
+        0xf9c9a550db73f94ca966b6878bee30c10100000046f5afa2daa5e64000000000 ,
+        0x000000004d00530059005f0054004200390039005f0054003100310046005200 ,
+        0x4d005f005300300038005f004d004900430052004f00500052004f0047004500 ,
+        0x5400540049000000000000005c0026bf56bc564292e7afdaebc022b401000000 ,
+        0xa9beb8a2daa5e64000000000000000004d00530059005f005400420039003900 ,
+        0x5f00540031003100460052004d005f005300300039005f005400410042004500 ,
+        0x4c004c0045005f0046004900530049004300480045000000000000007ca026db ,
+        0x9b952f429f2deeebd79c41de01000000aff1c1a2daa5e6400000000000000000 ,
+        0x4d00530059005f0054004200390039005f00540031003100460052004d005f00 ,
+        0x5300310030005f00530045005200560049005a00490000000000000038a816b1 ,
+        0x1f3b7246aee0dc05860fd74501000000e72fcca2daa5e6400000000000000000 ,
+        0x4d00530059005f0054004200390039005f00540031003100460052004d005f00 ,
+        0x5300310031005f0043004c00490045004e00540049005f0043004f0044000000 ,
+        0x0000000066661f853fada54e82d5466da010f080010000002017d6a2daa5e640 ,
+        0x00000000000000004d00530059005f0054004200390039005f00540031003100 ,
+        0x460052004d005f005300310032005f00530045005200560049005a0049005f00 ,
+        0x43004c00490045004e0054004500000000000000f527bd78a9c8f346b435cd43 ,
+        0x0247e843010000000f1f75a2daa5e64000000000000000004d00530059005f00 ,
+        0x54004200390039005f00540031003100460052004d005f005300300032005f00 ,
+        0x500052004f0050005200490045005400410052004900000000000000b8c0accb ,
+        0xf9afff41aa8f136a035ab5e901000000efc17ea2daa5e6400000000000000000 ,
+        0x4d00530059005f0054004200390039005f00540031003100460052004d005f00 ,
+        0x5300300033005f0043004c00490045004e00540049005f005400410042004500 ,
+        0x4c004c004100000000000000d014c2612c1e0d4487c5f18a607803d501000000 ,
+        0xfaef86a2daa5e64000000000000000004d00530059005f005400420039003900 ,
+        0x5f00540031003100460052004d005f005300300034005f004f00470047004500 ,
+        0x5400540049005f0054004100420045004c004c004100000000000000e3a97a93 ,
+        0x7b0dc04997268e4f9d3f37dc01000000e98d94a2daa5e6400000000000000000 ,
+        0x4d00530059005f0054004200390039005f00540031003100460052004d005f00 ,
+        0x5300300035005f004c0049004e004b0000000000000049f3b6e4178f02468a2e ,
+        0x071d5c442a8c01000000fd8d9ea2daa5e64000000000000000004d0053005900 ,
+        0x5f0054004200390039005f00540031003100460052004d005f00530030003600 ,
+        0x5f004f004700470045005400540049000000000000005c02237d501c4c45a2e0 ,
+        0x859da2a160010100000088e7a6a2daa5e64000000000000000004d0053005900 ,
+        0x5f0054004200390039005f00540031003100460052004d005f00530030003700 ,
+        0x5f00530054004f005200490043004f000000000000005df172f5e2dffc4db521 ,
+        0xb6f2ab9625480000000088597d72b8a5e64000000000000000004d0073007900 ,
+        0x73005f0054004200390039005f00540062006c00310037005f00470055004900 ,
+        0x440041000000000000001422f9cfc07a5449b09d8f8206684bc9070000005df1 ,
+        0x72f5e2dffc4db521b6f2ab962548490044005f00470055004900440041000000 ,
+        0x00000000dc1a1a0d8a192542a345e687b08f0a38070000005df172f5e2dffc4d ,
+        0xb521b6f2ab9625484100520047004f004d0045004e0054004f005f0073000000 ,
+        0x00000000000000000000000000000000000000000c0000000500000000000000 ,
+        0x00000000000000000000
+    End
+    Caption ="TB99 - Navigatore del progetto"
+    DatasheetFontName ="Calibri"
+    OnLoad ="=NAVFRM_Apri()"
+    NoSaveCTIWhenDisabled =1
+    Begin
+        Begin Label
+            BackStyle =0
+            TextFontFamily =0
+            FontSize =11
+            BorderColor =16777215
+            ForeColor =13598509
+            FontName ="Aptos"
+        End
+        Begin CommandButton
+            TextFontFamily =0
+            Width =1701
+            Height =283
+            FontSize =11
+            FontWeight =400
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            TextFontFamily =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontSize =11
+            BorderColor =13750737
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin ListBox
+            TextFontFamily =0
+            BorderLineStyle =0
+            Width =1701
+            Height =1417
+            LabelX =-1701
+            FontSize =11
+            ForeColor =2102279
+            BorderColor =13750737
+            FontName ="Aptos"
+        End
+        Begin ComboBox
+            TextFontFamily =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontSize =11
+            BorderColor =13750737
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin Subform
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+            BorderColor =13750737
+        End
+        Begin Tab
+            TextFontFamily =0
+            Width =5103
+            Height =3402
+            FontSize =11
+            FontName ="Aptos Display"
+        End
+        Begin Page
+            Width =1701
+            Height =1701
+            BorderColor =13750737
+        End
+        Begin Section
+            Height =7984
+            BackColor =16316149
+            Name ="Corpo"
+            GUID = Begin
+                0xfaed1b13f74852438ef0c5edd61bb037
+            End
+            Begin
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =3700
+                    Top =70
+                    Width =1700
+                    Height =400
+                    FontSize =10
+                    Name ="cmdCartella"
+                    Caption ="Cartella master..."
+                    OnClick ="=NAVFRM_Cartella()"
+                    GUID = Begin
+                        0xdc3cc2a5db044148a93ef6adede4e9df
+                    End
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    BackStyle =0
+                    IMESentenceMode =3
+                    Left =5500
+                    Top =110
+                    Width =4300
+                    Height =330
+                    FontSize =10
+                    TabIndex =1
+                    ForeColor =3616040
+                    Name ="txtRadice"
+                    GUID = Begin
+                        0x99905aabd9380c4ead80c48e3416a035
+                    End
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    BackStyle =0
+                    IMESentenceMode =3
+                    Left =9900
+                    Top =100
+                    Width =6200
+                    Height =330
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =2
+                    ForeColor =24500
+                    Name ="txtEsito"
+                    GUID = Begin
+                        0x452e3574a6085443944daa12ba361e43
+                    End
+                End
+                Begin Subform
+                    OverlapFlags =85
+                    Left =100
+                    Top =560
+                    Width =3400
+                    Height =5380
+                    TabIndex =3
+                    Name ="subNavigatore"
+                    SourceObject ="Form.MSY_TB99_T11FRM_S00_NAVIGATORE"
+                    GUID = Begin
+                        0xe9890fe21ef3f64496188b19416b35c3
+                    End
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    ScrollBars =2
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =100
+                    Top =6030
+                    Width =3400
+                    Height =1570
+                    FontSize =9
+                    TabIndex =4
+                    BackColor =15268607
+                    ForeColor =3616040
+                    Name ="txtAiuto"
+                    Tag ="H;100;6030;3400;1570"
+                    GUID = Begin
+                        0x27af87e924d2be4f97ab05eb133a7b88
+                    End
+                End
+                Begin Tab
+                    OverlapFlags =85
+                    Style =2
+                    Left =3600
+                    Top =936
+                    Width =15204
+                    Height =6664
+                    FontSize =10
+                    TabIndex =5
+                    Name ="tabAlbero"
+                    OnChange ="=NAVFRM_DaPagina()"
+                    Tag ="WH;3600;564;15204;7044"
+                    GUID = Begin
+                        0xb10d5883f7779c42a28bb602bfa345b5
+                    End
+                    Begin
+                        Begin Page
+                            OverlapFlags =87
+                            Left =3660
+                            Top =1000
+                            Width =15084
+                            Height =6540
+                            Name ="pagAlbero"
+                            Caption ="1 Albero"
+                            GUID = Begin
+                                0xbc8905702be44a4f80155a001fc61cf7
+                            End
+                            Begin
+                                Begin Subform
+                                    OverlapFlags =247
+                                    Left =3750
+                                    Top =1054
+                                    Width =14900
+                                    Height =5900
+                                    Name ="subDatabase"
+                                    SourceObject ="Form.MSY_TB99_T11FRM_S01_DATABASE"
+                                    OnEnter ="=NAVHLP_Entra(\"subDatabase\")"
+                                    Tag ="WH;3750;1050;14900;5900"
+                                    GUID = Begin
+                                        0xabae203572ade44ab02a3aef08c3a829
+                                    End
+                                End
+                                Begin CommandButton
+                                    OverlapFlags =215
+                                    Left =3750
+                                    Top =7064
+                                    Width =2300
+                                    Height =400
+                                    FontSize =10
+                                    Name ="cmdEsplora"
+                                    Caption ="Esplora l'albero"
+                                    OnClick ="=NAVFRM_Esplora()"
+                                    Tag ="Y;3750;7060;2300;400"
+                                    GUID = Begin
+                                        0x1015c8c8212269499cbd237582045639
+                                    End
+                                End
+                                Begin CommandButton
+                                    OverlapFlags =215
+                                    Left =6200
+                                    Top =7064
+                                    Width =2200
+                                    Height =400
+                                    FontSize =10
+                                    Name ="cmdSimula"
+                                    Caption ="Che cosa cambia"
+                                    OnClick ="=NAVFRM_Simula()"
+                                    Tag ="Y;6200;7060;2200;400"
+                                    GUID = Begin
+                                        0x2031b3a4afdb7242915a44396f0a5621
+                                    End
+                                End
+                                Begin CommandButton
+                                    OverlapFlags =215
+                                    Left =8550
+                                    Top =7064
+                                    Width =2700
+                                    Height =400
+                                    FontSize =10
+                                    Name ="cmdUno"
+                                    Caption ="Sistema il selezionato"
+                                    OnClick ="=NAVFRM_SistemaUno()"
+                                    Tag ="Y;8550;7060;2700;400"
+                                    GUID = Begin
+                                        0xed73856fc2cf5842884b2b2d771ee279
+                                    End
+                                End
+                                Begin CommandButton
+                                    OverlapFlags =215
+                                    Left =11400
+                                    Top =7064
+                                    Width =2000
+                                    Height =400
+                                    FontSize =10
+                                    Name ="cmdTutti"
+                                    Caption ="Sistema tutti"
+                                    OnClick ="=NAVFRM_SistemaTutti()"
+                                    Tag ="Y;11400;7060;2000;400"
+                                    GUID = Begin
+                                        0x4d917bbc9ed16d4fb4826a8fc5fa4094
+                                    End
+                                End
+                                Begin CommandButton
+                                    OverlapFlags =215
+                                    Left =13550
+                                    Top =7064
+                                    Width =3000
+                                    Height =400
+                                    FontSize =10
+                                    Name ="cmdCatalogo"
+                                    Caption ="Aggiorna il catalogo TB99"
+                                    OnClick ="=NAVFRM_Catalogo()"
+                                    Tag ="Y;13550;7060;3000;400"
+                                    GUID = Begin
+                                        0x30c7346dec75c34d92d64d3dfadf294d
+                                    End
+                                End
+                            End
+                        End
+                        Begin Page
+                            OverlapFlags =215
+                            Left =3660
+                            Top =1000
+                            Width =15084
+                            Height =6540
+                            Name ="pagMicro"
+                            Caption ="2 Microprogetti"
+                            GUID = Begin
+                                0xe13372cca15558499f586f7c993d99d5
+                            End
+                            Begin
+                                Begin Label
+                                    OverlapFlags =215
+                                    Left =3750
+                                    Top =1004
+                                    Width =4000
+                                    Height =300
+                                    FontSize =10
+                                    ForeColor =3616040
+                                    Name ="lblM0"
+                                    Caption ="Microprogetti"
+                                    GUID = Begin
+                                        0x2dfe16f2990c1544aa4eaecd0f8af0c1
+                                    End
+                                End
+                                Begin Subform
+                                    OverlapFlags =247
+                                    Left =3750
+                                    Top =1324
+                                    Width =5000
+                                    Height =5630
+                                    Name ="subMicro"
+                                    SourceObject ="Form.MSY_TB99_T11FRM_S08_MICROPROGETTI"
+                                    OnEnter ="=NAVHLP_Entra(\"subMicro\")"
+                                    Tag ="H;3750;1320;5000;5630"
+                                    GUID = Begin
+                                        0xa8cacb96bf5677468fe7230f5e3a571f
+                                    End
+                                End
+                                Begin Label
+                                    OverlapFlags =215
+                                    Left =8850
+                                    Top =1004
+                                    Width =7000
+                                    Height =300
+                                    FontSize =10
+                                    ForeColor =3616040
+                                    Name ="lblM1"
+                                    Caption ="Tabelle fisiche"
+                                    GUID = Begin
+                                        0x322f485c01a79b469a6b7785113636c7
+                                    End
+                                End
+                                Begin Subform
+                                    OverlapFlags =247
+                                    Left =8850
+                                    Top =1324
+                                    Width =9800
+                                    Height =1450
+                                    Name ="subMicroTab"
+                                    SourceObject ="Form.MSY_TB99_T11FRM_S09_TABELLE_FISICHE"
+                                    OnEnter ="=NAVHLP_Entra(\"subMicroTab\")"
+                                    Tag ="W;8850;1320;9800;1450"
+                                    GUID = Begin
+                                        0xd377d4330df99a44955750c7ee8b7c99
+                                    End
+                                End
+                                Begin Label
+                                    OverlapFlags =215
+                                    Left =8850
+                                    Top =2834
+                                    Width =7000
+                                    Height =300
+                                    FontSize =10
+                                    ForeColor =3616040
+                                    Name ="lblM2"
+                                    Caption ="Servizi"
+                                    GUID = Begin
+                                        0x03d246a1f126ee4db2ef6c07562249f0
+                                    End
+                                End
+                                Begin Subform
+                                    OverlapFlags =247
+                                    Left =8850
+                                    Top =3154
+                                    Width =9800
+                                    Height =1750
+                                    Name ="subMicroSer"
+                                    SourceObject ="Form.MSY_TB99_T11FRM_S10_SERVIZI"
+                                    OnEnter ="=NAVHLP_Entra(\"subMicroSer\")"
+                                    Tag ="W;8850;3150;9800;1750"
+                                    GUID = Begin
+                                        0x4c9ebae382a72546ab360b510846254a
+                                    End
+                                End
+                                Begin Label
+                                    OverlapFlags =215
+                                    Left =8850
+                                    Top =4964
+                                    Width =4700
+                                    Height =300
+                                    FontSize =10
+                                    ForeColor =3616040
+                                    Name ="lblM3"
+                                    Caption ="Clienti"
+                                    GUID = Begin
+                                        0x9d65ee47662e814ba3f56e137db3a0d9
+                                    End
+                                End
+                                Begin Subform
+                                    OverlapFlags =247
+                                    Left =8850
+                                    Top =5284
+                                    Width =4850
+                                    Height =1670
+                                    Name ="subMicroCli"
+                                    SourceObject ="Form.MSY_TB99_T11FRM_S11_CLIENTI_COD"
+                                    OnEnter ="=NAVHLP_Entra(\"subMicroCli\")"
+                                    Tag ="hH;8850;5280;4850;1670"
+                                    GUID = Begin
+                                        0x798e3d669ff8a94684e4aca9ee867213
+                                    End
+                                End
+                                Begin Label
+                                    OverlapFlags =215
+                                    Left =13800
+                                    Top =4964
+                                    Width =4800
+                                    Height =300
+                                    FontSize =10
+                                    ForeColor =3616040
+                                    Name ="lblM4"
+                                    Caption ="Servizi nel cliente"
+                                    Tag ="x;13800;4960;4800;300"
+                                    GUID = Begin
+                                        0xecdf32fbdeaff14bb160818cc125051f
+                                    End
+                                End
+                                Begin Subform
+                                    OverlapFlags =247
+                                    Left =13800
+                                    Top =5284
+                                    Width =4850
+                                    Height =1670
+                                    Name ="subMicroCliSer"
+                                    SourceObject ="Form.MSY_TB99_T11FRM_S12_SERVIZI_CLIENTE"
+                                    OnEnter ="=NAVHLP_Entra(\"subMicroCliSer\")"
+                                    Tag ="xhH;13800;5280;4850;1670"
+                                    GUID = Begin
+                                        0xce07b61ac59a594187c4e5a4c9838a1e
+                                    End
+                                End
+                                Begin CommandButton
+                                    OverlapFlags =215
+                                    Left =3750
+                                    Top =7064
+                                    Width =2400
+                                    Height =400
+                                    FontSize =10
+                                    Name ="cmdCodice"
+                                    Caption ="Assegna il codice..."
+                                    OnClick ="=NAVFRM_AssegnaCodice()"
+                                    Tag ="Y;3750;7060;2400;400"
+                                    GUID = Begin
+                                        0x02b7d43e5db7464a86d03941702ca6bf
+                                    End
+                                End
+                                Begin CommandButton
+                                    OverlapFlags =215
+                                    Left =6300
+                                    Top =7064
+                                    Width =3700
+                                    Height =400
+                                    FontSize =10
+                                    Name ="cmdPropCod"
+                                    Caption ="Questo database è il proprietario"
+                                    OnClick ="=NAVFRM_PropCodice()"
+                                    Tag ="Y;6300;7060;3700;400"
+                                    GUID = Begin
+                                        0x3d34d4f30e40974ca6821803869168bd
+                                    End
+                                End
+                                Begin CommandButton
+                                    OverlapFlags =215
+                                    Left =10150
+                                    Top =7064
+                                    Width =3300
+                                    Height =400
+                                    FontSize =10
+                                    Name ="cmdAttivaS"
+                                    Caption ="Attiva / disattiva il servizio"
+                                    OnClick ="=NAVFRM_AttivaServizio()"
+                                    Tag ="Y;10150;7060;3300;400"
+                                    GUID = Begin
+                                        0x3f740cafeff92a4e9c2ea21392624193
+                                    End
+                                End
+                            End
+                        End
+                        Begin Page
+                            OverlapFlags =215
+                            Left =3660
+                            Top =996
+                            Width =15084
+                            Height =6540
+                            Name ="pagProprietari"
+                            Caption ="3 Proprietari"
+                            GUID = Begin
+                                0xebc5dd1719b36248b39a143bbad28b7f
+                            End
+                            Begin
+                                Begin Label
+                                    OverlapFlags =215
+                                    Left =3750
+                                    Top =1004
+                                    Width =9000
+                                    Height =300
+                                    FontSize =10
+                                    ForeColor =3616040
+                                    Name ="lblP1"
+                                    Caption ="Chi possiede: la tabella vera e il suo database"
+                                    GUID = Begin
+                                        0xd0e272d00c7976409ac7b24863937d43
+                                    End
+                                End
+                                Begin Subform
+                                    OverlapFlags =247
+                                    Left =3750
+                                    Top =1324
+                                    Width =14900
+                                    Height =2900
+                                    Name ="subProprietari"
+                                    SourceObject ="Form.MSY_TB99_T11FRM_S02_PROPRIETARI"
+                                    OnEnter ="=NAVHLP_Entra(\"subProprietari\")"
+                                    Tag ="W;3750;1320;14900;2900"
+                                    GUID = Begin
+                                        0x07ddbce6aeb1314d822252f99af869a7
+                                    End
+                                End
+                                Begin Label
+                                    OverlapFlags =215
+                                    Left =3750
+                                    Top =4334
+                                    Width =6000
+                                    Height =300
+                                    FontSize =10
+                                    ForeColor =3616040
+                                    Name ="lblP2"
+                                    Caption ="Chi usa la tabella selezionata"
+                                    GUID = Begin
+                                        0xf81a69f464ee1c459c9f763a0fd73c3e
+                                    End
+                                End
+                                Begin Subform
+                                    OverlapFlags =247
+                                    Left =3750
+                                    Top =4654
+                                    Width =7400
+                                    Height =2850
+                                    Name ="subClientiTab"
+                                    SourceObject ="Form.MSY_TB99_T11FRM_S03_CLIENTI_TABELLA"
+                                    OnEnter ="=NAVHLP_Entra(\"subClientiTab\")"
+                                    Tag ="hH;3750;4650;7400;2850"
+                                    GUID = Begin
+                                        0x7a09bdd95f4c5248b2d0043c6cc721b5
+                                    End
+                                End
+                                Begin Label
+                                    OverlapFlags =215
+                                    Left =11250
+                                    Top =4334
+                                    Width =6000
+                                    Height =300
+                                    FontSize =10
+                                    ForeColor =3616040
+                                    Name ="lblP3"
+                                    Caption ="Oggetti di servizio del proprietario"
+                                    Tag ="x;11250;4330;6000;300"
+                                    GUID = Begin
+                                        0x1e80a6afcfcfd449bd14d9fee447fa5d
+                                    End
+                                End
+                                Begin Subform
+                                    OverlapFlags =247
+                                    Left =11250
+                                    Top =4654
+                                    Width =7400
+                                    Height =2850
+                                    Name ="subOggettiTab"
+                                    SourceObject ="Form.MSY_TB99_T11FRM_S04_OGGETTI_TABELLA"
+                                    OnEnter ="=NAVHLP_Entra(\"subOggettiTab\")"
+                                    Tag ="xhH;11250;4650;7400;2850"
+                                    GUID = Begin
+                                        0x5509130fd383724487810e0f86e4d7e1
+                                    End
+                                End
+                            End
+                        End
+                        Begin Page
+                            OverlapFlags =215
+                            Left =3660
+                            Top =1000
+                            Width =15084
+                            Height =6540
+                            Name ="pagClienti"
+                            Caption ="4 Clienti"
+                            GUID = Begin
+                                0x77bb9c5604cc584c9094c5681cc23f59
+                            End
+                            Begin
+                                Begin Label
+                                    OverlapFlags =215
+                                    Left =3750
+                                    Top =1034
+                                    Width =800
+                                    Height =300
+                                    FontSize =10
+                                    ForeColor =3616040
+                                    Name ="lblcboEsito"
+                                    Caption ="Mostra"
+                                    GUID = Begin
+                                        0x5a7076d5779621408c547875b8208eab
+                                    End
+                                End
+                                Begin ComboBox
+                                    RowSourceTypeInt =1
+                                    OverlapFlags =215
+                                    IMESentenceMode =3
+                                    Left =4600
+                                    Top =1004
+                                    Width =3400
+                                    Height =330
+                                    FontSize =10
+                                    GUID = Begin
+                                        0x0c3e222a6591c846b954885d63768318
+                                    End
+                                    Name ="cboEsito"
+                                    RowSourceType ="Value List"
+                                    RowSource ="Da ricreare;Proposte;Da decidere;Senza proprietario;Esterni;Errori;Tutti"
+                                    AfterUpdate ="=NAVFRM_FiltraLink()"
+                                End
+                                Begin Subform
+                                    OverlapFlags =247
+                                    Left =3750
+                                    Top =1454
+                                    Width =14900
+                                    Height =5500
+                                    Name ="subLink"
+                                    SourceObject ="Form.MSY_TB99_T11FRM_S05_LINK"
+                                    OnEnter ="=NAVHLP_Entra(\"subLink\")"
+                                    Tag ="WH;3750;1450;14900;5500"
+                                    GUID = Begin
+                                        0x0adf61f817ceac4c8391a1655ec8c8a2
+                                    End
+                                End
+                                Begin CommandButton
+                                    OverlapFlags =215
+                                    Left =3750
+                                    Top =7064
+                                    Width =2900
+                                    Height =400
+                                    FontSize =10
+                                    Name ="cmdAssegna"
+                                    Caption ="Scegli il proprietario..."
+                                    OnClick ="=NAVFRM_Assegna()"
+                                    Tag ="Y;3750;7060;2900;400"
+                                    GUID = Begin
+                                        0xcf9da816cc114d4fa1735bda3f966905
+                                    End
+                                End
+                                Begin CommandButton
+                                    OverlapFlags =215
+                                    Left =6800
+                                    Top =7064
+                                    Width =3500
+                                    Height =400
+                                    FontSize =10
+                                    Name ="cmdAttivaL"
+                                    Caption ="Attiva / disattiva la proposta"
+                                    OnClick ="=NAVFRM_Attiva(\"subLink\")"
+                                    Tag ="Y;6800;7060;3500;400"
+                                    GUID = Begin
+                                        0x0085d0c7b8d0a24d9ac83119be14646e
+                                    End
+                                End
+                            End
+                        End
+                        Begin Page
+                            OverlapFlags =247
+                            Left =3660
+                            Top =1000
+                            Width =15084
+                            Height =6540
+                            Name ="pagOggetti"
+                            Caption ="5 Oggetti di servizio"
+                            GUID = Begin
+                                0xb95f13b03d7e884999f890a1abd680ee
+                            End
+                            Begin
+                                Begin Label
+                                    OverlapFlags =247
+                                    Left =3750
+                                    Top =1034
+                                    Width =800
+                                    Height =300
+                                    FontSize =10
+                                    ForeColor =3616040
+                                    Name ="lblcboOggetti"
+                                    Caption ="Mostra"
+                                    GUID = Begin
+                                        0x62087dff864d8e4c8c6d817764760c36
+                                    End
+                                End
+                                Begin ComboBox
+                                    RowSourceTypeInt =1
+                                    OverlapFlags =247
+                                    IMESentenceMode =3
+                                    Left =4600
+                                    Top =1004
+                                    Width =3400
+                                    Height =330
+                                    FontSize =10
+                                    GUID = Begin
+                                        0xa9ed54694d343d43a2afd42ba8f1332c
+                                    End
+                                    Name ="cboOggetti"
+                                    RowSourceType ="Value List"
+                                    RowSource ="Proposte;Da decidere;Diversi dal proprietario;Non inviabili;Tutti"
+                                    AfterUpdate ="=NAVFRM_FiltraOggetti()"
+                                End
+                                Begin Label
+                                    OverlapFlags =247
+                                    Left =8300
+                                    Top =1034
+                                    Width =9000
+                                    Height =300
+                                    FontSize =9
+                                    ForeColor =3616040
+                                    Name ="lblO"
+                                    Caption ="TB99 invia le query attivate. Form e moduli si trasferiscono con TB30."
+                                    GUID = Begin
+                                        0xafc97d0b1bac7b408e6c9883f9acd585
+                                    End
+                                End
+                                Begin Subform
+                                    OverlapFlags =247
+                                    Left =3750
+                                    Top =1454
+                                    Width =14900
+                                    Height =5500
+                                    Name ="subOggetti"
+                                    SourceObject ="Form.MSY_TB99_T11FRM_S06_OGGETTI"
+                                    OnEnter ="=NAVHLP_Entra(\"subOggetti\")"
+                                    Tag ="WH;3750;1450;14900;5500"
+                                    GUID = Begin
+                                        0x365880292d2ab649a7c3904688ec7845
+                                    End
+                                End
+                                Begin CommandButton
+                                    OverlapFlags =247
+                                    Left =3750
+                                    Top =7064
+                                    Width =3500
+                                    Height =400
+                                    FontSize =10
+                                    Name ="cmdAttivaO"
+                                    Caption ="Attiva / disattiva la proposta"
+                                    OnClick ="=NAVFRM_Attiva(\"subOggetti\")"
+                                    Tag ="Y;3750;7060;3500;400"
+                                    GUID = Begin
+                                        0x92f6f22d81335c42ace9b47ca1f642bc
+                                    End
+                                End
+                            End
+                        End
+                        Begin Page
+                            OverlapFlags =247
+                            Left =3660
+                            Top =1000
+                            Width =15084
+                            Height =6540
+                            Name ="pagStorico"
+                            Caption ="6 Storico"
+                            GUID = Begin
+                                0x5cd72779343d054f92cf8a8e0ca0b0e0
+                            End
+                            Begin
+                                Begin Subform
+                                    OverlapFlags =247
+                                    Left =3750
+                                    Top =1054
+                                    Width =14900
+                                    Height =5900
+                                    Name ="subStorico"
+                                    SourceObject ="Form.MSY_TB99_T11FRM_S07_STORICO"
+                                    OnEnter ="=NAVHLP_Entra(\"subStorico\")"
+                                    Tag ="WH;3750;1050;14900;5900"
+                                    GUID = Begin
+                                        0x2deb3cbdb3913d46ae579999eb420e8f
+                                    End
+                                End
+                                Begin CommandButton
+                                    OverlapFlags =247
+                                    Left =3750
+                                    Top =7064
+                                    Width =3500
+                                    Height =400
+                                    FontSize =10
+                                    Name ="cmdRipristina"
+                                    Caption ="Ripristina il backup della riga"
+                                    OnClick ="=NAVFRM_Ripristina()"
+                                    Tag ="Y;3750;7060;3500;400"
+                                    GUID = Begin
+                                        0x169ebd7f03768544a37c361452575fa6
+                                    End
+                                End
+                            End
+                        End
+                        Begin Page
+                            OverlapFlags =247
+                            Left =3660
+                            Top =996
+                            Width =15084
+                            Height =6540
+                            Name ="pagGuida"
+                            Caption ="7 Guida"
+                            GUID = Begin
+                                0x5c70136c5cec8a428ed00989b38817cb
+                            End
+                            Begin
+                                Begin ListBox
+                                    OverlapFlags =247
+                                    IMESentenceMode =3
+                                    ColumnCount =2
+                                    Left =3750
+                                    Top =1054
+                                    Width =4000
+                                    Height =6450
+                                    Name ="lstGuida"
+                                    RowSourceType ="Table/Query"
+                                    RowSource ="SELECT ID_GUIDA, ARGOMENTO_s FROM Msys_TB99_Tbl17_GUIDA ORDER BY ID_GUIDA; "
+                                    ColumnWidths ="0;3900"
+                                    AfterUpdate ="=NAVFRM_Guida()"
+                                    Tag ="H;3750;1050;4000;6450"
+                                    GUID = Begin
+                                        0x971a7c2c14487c4aac7090a95e3c8b27
+                                    End
+                                End
+                                Begin TextBox
+                                    Locked = NotDefault
+                                    TabStop = NotDefault
+                                    ScrollBars =2
+                                    OldBorderStyle =0
+                                    OverlapFlags =247
+                                    IMESentenceMode =3
+                                    Left =7900
+                                    Top =1054
+                                    Width =10750
+                                    Height =6450
+                                    ForeColor =3616040
+                                    Name ="txtGuida"
+                                    Tag ="WH;7900;1050;10750;6450"
+                                    GUID = Begin
+                                        0xd5ef80a33721fc4a895e9cf3a5a30346
+                                    End
+                                End
+                            End
+                        End
+                    End
+                End
+                Begin Label
+                    OverlapFlags =93
+                    Left =100
+                    Top =130
+                    Width =900
+                    Height =300
+                    Name ="lblProgetto"
+                    Caption ="Progetto"
+                    GUID = Begin
+                        0x8b149e2c6d979546bcc0547b43bb078f
+                    End
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    OverlapFlags =87
+                    IMESentenceMode =3
+                    ColumnCount =2
+                    Left =1000
+                    Top =100
+                    Width =2600
+                    Height =330
+                    TabIndex =6
+                    ColumnInfo ="\"\";\"\";\"\";\"\";\"10\";\"100\""
+                    GUID = Begin
+                        0x8334c55c36f98940bd84680ab5424a4c
+                    End
+                    Name ="cboProgetto"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT ID_PROG, PROGETTO_s FROM Msys_TB99_Tbl10_PROGETTI ORDER BY PROGETTO_s; "
+                    ColumnWidths ="0;2600"
+                    AfterUpdate ="=NAVFRM_CambiaProgetto()"
+                    ControlTipText ="Mostra l'ultima lettura del progetto scelto"
+                    BaseInfo ="\"SELECT ID_PROG, PROGETTO_s FROM Msys_TB99_Tbl10_PROGETTI ORDER BY PROGETTO_s; "
+                        "\";\"Msys_TB99_Tbl10_PROGETTI\";\"\";\"ID_PROG\";\"PROGETTO_s\";\"PK\""
+                End
+                Begin Label
+                    BackStyle =1
+                    OldBorderStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =3600
+                    Top =520
+                    Width =1857
+                    Height =400
+                    FontSize =14
+                    FontWeight =700
+                    TopMargin =30
+                    BackColor =8210719
+                    BorderColor =8210719
+                    ForeColor =16777215
+                    Name ="linPagina0"
+                    Caption ="1 Albero"
+                    FontName ="Calibri"
+                    OnClick ="=NAVFRM_Linguetta(0)"
+                    GUID = Begin
+                        0x0f9a2ccdcedc5343adce319f90e2ea63
+                    End
+                End
+                Begin Label
+                    BackStyle =1
+                    OldBorderStyle =1
+                    OverlapFlags =87
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =5457
+                    Top =520
+                    Width =2507
+                    Height =400
+                    FontSize =14
+                    FontWeight =700
+                    TopMargin =30
+                    BackColor =15652797
+                    BorderColor =8210719
+                    ForeColor =8210719
+                    Name ="linPagina1"
+                    Caption ="2 Microprogetti"
+                    FontName ="Calibri"
+                    OnClick ="=NAVFRM_Linguetta(1)"
+                    GUID = Begin
+                        0x8d86aafabfc8734b89dce4ca7f4ee60e
+                    End
+                End
+                Begin Label
+                    BackStyle =1
+                    OldBorderStyle =1
+                    OverlapFlags =87
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =7964
+                    Top =520
+                    Width =2207
+                    Height =400
+                    FontSize =14
+                    FontWeight =700
+                    TopMargin =30
+                    BackColor =15652797
+                    BorderColor =8210719
+                    ForeColor =8210719
+                    Name ="linPagina2"
+                    Caption ="3 Proprietari"
+                    FontName ="Calibri"
+                    OnClick ="=NAVFRM_Linguetta(2)"
+                    GUID = Begin
+                        0x5cba6c4f26ac324c9531079969b27ed6
+                    End
+                End
+                Begin Label
+                    BackStyle =1
+                    OldBorderStyle =1
+                    OverlapFlags =87
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =10171
+                    Top =520
+                    Width =1807
+                    Height =400
+                    FontSize =14
+                    FontWeight =700
+                    TopMargin =30
+                    BackColor =15652797
+                    BorderColor =8210719
+                    ForeColor =8210719
+                    Name ="linPagina3"
+                    Caption ="4 Clienti"
+                    FontName ="Calibri"
+                    OnClick ="=NAVFRM_Linguetta(3)"
+                    GUID = Begin
+                        0xfc0a43d08d8ea24fbfcccb41b25a00a0
+                    End
+                End
+                Begin Label
+                    BackStyle =1
+                    OldBorderStyle =1
+                    OverlapFlags =87
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =11978
+                    Top =520
+                    Width =3107
+                    Height =400
+                    FontSize =14
+                    FontWeight =700
+                    TopMargin =30
+                    BackColor =15652797
+                    BorderColor =8210719
+                    ForeColor =8210719
+                    Name ="linPagina4"
+                    Caption ="5 Oggetti di servizio"
+                    FontName ="Calibri"
+                    OnClick ="=NAVFRM_Linguetta(4)"
+                    GUID = Begin
+                        0x3841782d3b99a74ebc8247d01ba4077b
+                    End
+                End
+                Begin Label
+                    BackStyle =1
+                    OldBorderStyle =1
+                    OverlapFlags =87
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =15085
+                    Top =520
+                    Width =1907
+                    Height =400
+                    FontSize =14
+                    FontWeight =700
+                    TopMargin =30
+                    BackColor =15652797
+                    BorderColor =8210719
+                    ForeColor =8210719
+                    Name ="linPagina5"
+                    Caption ="6 Storico"
+                    FontName ="Calibri"
+                    OnClick ="=NAVFRM_Linguetta(5)"
+                    GUID = Begin
+                        0x58dfce54ba7a96409b7f46309f54a7ba
+                    End
+                End
+                Begin Label
+                    BackStyle =1
+                    OldBorderStyle =1
+                    OverlapFlags =87
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =16992
+                    Top =520
+                    Width =1807
+                    Height =400
+                    FontSize =14
+                    FontWeight =700
+                    TopMargin =30
+                    BackColor =15652797
+                    BorderColor =8210719
+                    ForeColor =8210719
+                    Name ="linPagina6"
+                    Caption ="7 Guida"
+                    FontName ="Calibri"
+                    OnClick ="=NAVFRM_Linguetta(6)"
+                    GUID = Begin
+                        0x1dada6cafe52d94e958e8998b3317d8d
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =16200
+                    Top =50
+                    Width =2600
+                    Height =430
+                    FontWeight =700
+                    TabIndex =7
+                    Name ="cmdSpiega"
+                    Caption ="?  Spiega il campo"
+                    OnClick ="=NAVHLP_Apri()"
+                    ControlTipText ="Fai clic su una casella di una griglia, poi qui: spiega il campo, il valore e ch"
+                        "e cosa fare"
+                    GUID = Begin
+                        0x73b4a077de877e42915c8d6510595d30
+                    End
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = True
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Option Compare Database
+
+Public Sub AdattaFinestra()
+    'la form si allarga allo spazio della pagina, mai sotto la misura di progetto. Tag = cosa cambia;misure di progetto
+    Dim c As Control, a As Variant, dx As Long, dy As Long, giro As Integer
+    On Error Resume Next
+    dx = Me.InsideWidth - 18900: If dx < 0 Then dx = 0
+    dy = Me.InsideHeight - 7700: If dy < 0 Then dy = 0
+    If Me.Width < 18900 + dx Then Me.Width = 18900 + dx
+    If Me.Section(0).Height < 7700 + dy Then Me.Section(0).Height = 7700 + dy
+    With Me!tabAlbero
+        If .Width < 15200 + dx Then .Width = 15200 + dx
+        If .Height < 6664 + dy Then .Height = 6664 + dy
+    End With
+    For Each c In Me.Controls
+        If Len(c.Tag) > 0 And c.Name <> "tabAlbero" Then
+            a = Split(c.Tag, ";")
+            c.Move a(1) + IIf(InStr(1, a(0), "x", 0) > 0, dx \ 2, 0), a(2) + IIf(InStr(1, a(0), "Y", 0) > 0, dy, 0), _
+                   a(3) + IIf(InStr(1, a(0), "W", 0) > 0, dx, IIf(InStr(1, a(0), "h", 0) > 0, dx \ 2, 0)), a(4) + IIf(InStr(1, a(0), "H", 0) > 0, dy, 0)
+        End If
+    Next c
+    Me!tabAlbero.Width = 15200 + dx: Me!tabAlbero.Height = 6664 + dy
+    Me.Section(0).Height = 7700 + dy: Me.Width = 18900 + dx
+End Sub

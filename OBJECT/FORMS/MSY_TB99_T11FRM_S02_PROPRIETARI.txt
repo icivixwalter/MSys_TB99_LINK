@@ -1,0 +1,236 @@
+Version =19
+VersionRequired =19
+Checksum =234827904
+Begin Form
+    AllowDeletions = NotDefault
+    DividingLines = NotDefault
+    AllowAdditions = NotDefault
+    AllowEdits = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =2
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =6994
+    DatasheetFontHeight =11
+    ItemSuffix =10
+    Top =480
+    Right =8784
+    Bottom =8484
+    DatasheetGridlinesColor =15062992
+    RecSrcDt = Begin
+        0x2eb1bc6fb8a5e640
+    End
+    GUID = Begin
+        0xf527bd78a9c8f346b435cd430247e843
+    End
+    NameMap = Begin
+        0x0acc0e550000000078108d1e4d5e0e45a2de0b811d6460ec00000000373941b1 ,
+        0xbba5e64000000000000000004d007300790073005f0054004200390039005f00 ,
+        0x540062006c00310032005f004c0049004e004b000000000000002cadd95b927f ,
+        0x04488d5900307e1a694c0700000078108d1e4d5e0e45a2de0b811d6460ec5000 ,
+        0x52004f00500052004900450054004100520049004f005f007300000000000000 ,
+        0x7a4681077e2c2c48b70088f98464ad910700000078108d1e4d5e0e45a2de0b81 ,
+        0x1d6460ec500052004f00500052005f00440042005f0073000000000000001f13 ,
+        0x25e1635d834186f485541c650bf80700000078108d1e4d5e0e45a2de0b811d64 ,
+        0x60ec54004100420045004c004c0041005f004f0052004900470049004e004500 ,
+        0x5f00730000000000000055c15696f4ce9e4aa87f90b1efca8c5d070000007810 ,
+        0x8d1e4d5e0e45a2de0b811d6460ec45005300490054004f005f00730000000000 ,
+        0x0000728b14ef45edc24792bbbcc1aa1f398c0700000000000000000000000000 ,
+        0x00000000000043004c00490045004e0054004900000000000000c21bf44088ae ,
+        0xd143aa3025a33349883407000000000000000000000000000000000000004e00 ,
+        0x4f004e005f004f004b0000000000000000000000000000000000000000000000 ,
+        0x0c000000050000000000000000000000000000000000
+    End
+    RecordSource ="SELECT PROPRIETARIO_s, PROPR_DB_s, TABELLA_ORIGINE_s, Count(*) AS CLIENTI, Sum(I"
+        "If(ESITO_s='LINK_OK',0,1)) AS NON_OK FROM Msys_TB99_Tbl12_LINK WHERE PROPRIETARI"
+        "O_s Is Not Null GROUP BY PROPRIETARIO_s, PROPR_DB_s, TABELLA_ORIGINE_s ORDER BY "
+        "PROPR_DB_s, TABELLA_ORIGINE_s; "
+    OnCurrent ="=NAVFRM_Tabella()"
+    DatasheetFontName ="Calibri"
+    NoSaveCTIWhenDisabled =1
+    Begin
+        Begin Label
+            BackStyle =0
+            TextFontFamily =0
+            FontSize =11
+            BorderColor =16777215
+            ForeColor =13598509
+            FontName ="Aptos"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            TextFontFamily =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontSize =11
+            BorderColor =13750737
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin Section
+            Height =5952
+            Name ="Corpo"
+            GUID = Begin
+                0x592d1cb2eda8dc459e7035524bb236b6
+            End
+            Begin
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2500
+                    Top =100
+                    Width =4000
+                    Height =300
+                    ColumnWidth =3300
+                    Name ="PROPR_DB_s"
+                    ControlSource ="PROPR_DB_s"
+                    OnDblClick ="=NAVHLP_Cella(\"subProprietari\",\"PROPR_DB_s\")"
+                    OnGotFocus ="=NAVHLP_Campo(\"subProprietari\",\"PROPR_DB_s\")"
+                    GUID = Begin
+                        0xea3bbcc3f575f2418072ced3d9a846a8
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =100
+                            Top =100
+                            Width =2300
+                            Height =300
+                            Name ="Etichetta1"
+                            Caption ="Proprietario"
+                            GUID = Begin
+                                0x73fbcfc13241504093d31779de1267e8
+                            End
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2500
+                    Top =500
+                    Width =4000
+                    Height =300
+                    ColumnWidth =4600
+                    TabIndex =1
+                    Name ="TABELLA_ORIGINE_s"
+                    ControlSource ="TABELLA_ORIGINE_s"
+                    OnDblClick ="=NAVHLP_Cella(\"subProprietari\",\"TABELLA_ORIGINE_s\")"
+                    OnGotFocus ="=NAVHLP_Campo(\"subProprietari\",\"TABELLA_ORIGINE_s\")"
+                    GUID = Begin
+                        0x5a74f3065755c54eaf59d6fa10167796
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =100
+                            Top =500
+                            Width =2300
+                            Height =300
+                            Name ="Etichetta3"
+                            Caption ="Tabella"
+                            GUID = Begin
+                                0x4723263e399cc04aa528d2463e49a3bb
+                            End
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2500
+                    Top =900
+                    Width =4000
+                    Height =300
+                    ColumnWidth =900
+                    TabIndex =2
+                    Name ="CLIENTI"
+                    ControlSource ="CLIENTI"
+                    OnDblClick ="=NAVHLP_Cella(\"subProprietari\",\"CLIENTI\")"
+                    OnGotFocus ="=NAVHLP_Campo(\"subProprietari\",\"CLIENTI\")"
+                    GUID = Begin
+                        0x0d5273b224aeb94c9f1319f5dab6858d
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =100
+                            Top =900
+                            Width =2300
+                            Height =300
+                            Name ="Etichetta5"
+                            Caption ="Clienti"
+                            GUID = Begin
+                                0xffdcaa94e30da64b8e27899e980eff49
+                            End
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2500
+                    Top =1300
+                    Width =4000
+                    Height =300
+                    ColumnWidth =1300
+                    TabIndex =3
+                    Name ="NON_OK"
+                    ControlSource ="NON_OK"
+                    OnDblClick ="=NAVHLP_Cella(\"subProprietari\",\"NON_OK\")"
+                    OnGotFocus ="=NAVHLP_Campo(\"subProprietari\",\"NON_OK\")"
+                    GUID = Begin
+                        0xc131d230235b5a41991efbb779b2d1e7
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =100
+                            Top =1300
+                            Width =2300
+                            Height =300
+                            Name ="Etichetta7"
+                            Caption ="Da sistemare"
+                            GUID = Begin
+                                0x9662085ab628904689cdf74faf6b5508
+                            End
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2500
+                    Top =1700
+                    Width =4000
+                    Height =300
+                    ColumnWidth =6500
+                    TabIndex =4
+                    Name ="PROPRIETARIO_s"
+                    ControlSource ="PROPRIETARIO_s"
+                    OnDblClick ="=NAVHLP_Cella(\"subProprietari\",\"PROPRIETARIO_s\")"
+                    OnGotFocus ="=NAVHLP_Campo(\"subProprietari\",\"PROPRIETARIO_s\")"
+                    GUID = Begin
+                        0x3ad795404ebde447bfc110dcff6bbc6d
+                    End
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =100
+                            Top =1700
+                            Width =2300
+                            Height =300
+                            Name ="Etichetta9"
+                            Caption ="Percorso"
+                            GUID = Begin
+                                0x963f58d4bda2614fa672ea588b26da96
+                            End
+                        End
+                    End
+                End
+            End
+        End
+    End
+End
